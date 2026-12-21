@@ -26,4 +26,4 @@ The 1.7K to 100K+ figure is switched off and the approved fallback text is showi
 ## For whoever works on the code
 - Astro builds plain HTML pages. GSAP handles scroll motion. `npm run build` writes the finished site to `dist/`.
 - `npm run inspect` screenshots every page at four sizes and reports layout problems. Keep `npm run dev` running while you use it.
-- `public/_redirects` holds the old-site redirects for Netlify or Cloudflare Pages. Other hosts need them set up their own way.
+- Hosted on Vercel, which redeploys on every push to `main`. `vercel.json` makes `/podcasts` serve `podcasts.html` (`cleanUrls`) and holds the old-site redirects. Keep internal links without `.html` or a trailing slash.

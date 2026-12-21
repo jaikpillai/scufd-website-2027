@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/contact", "destination": "/book", "statusCode": 301 },
+    { "source": "/about-us", "destination": "/about", "statusCode": 301 },
+    { "source": "/case-studies", "destination": "/work", "statusCode": 301 },
+    { "source": "/other-work", "destination": "/work", "statusCode": 301 },
+    { "source": "/copy-of-contact", "destination": "/", "statusCode": 301 }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Marketing site for Scufd Studio, a post-production team for podcasts and live shows. Its one job is to get the right visitor to book a call. The owner, Hardik, doesn't code, so explain choices in plain English.
 
-**Status (2026-12-20):** v1 of every page is built with Astro and GSAP (see `README.md`) and is waiting for Hardik's review. Not published. Hosting is not chosen. Media slots are empty.
+**Status (2026-12-20):** v1 of every page is built with Astro and GSAP (see `README.md`) and is waiting for Hardik's review. Test deploy on Vercel at scufd-website-2027.vercel.app (auto-deploys from `main`). Not on scufdstudio.com yet. Media slots are empty.
 
 ## Read before building
 | File | Use it for |
