@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Slot from '../components/Slot.astro';
+import Button from '../components/Button.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+const faq: [string, string][] = [
+  ['How do packages work?', 'We plan in blocks of four episodes. On a weekly schedule, that’s your whole month.'],
+  ['How fast is it?', 'Seven days for the episode and everything that comes with it.'],
+  ['How do revisions work?', 'Leave comments in Frame.io. Two rounds are included on everything, and extra rounds are priced pro rata.'],
+  ['Do we need regular calls?', 'No. After the first call, everything can run in writing.'],
+  ['Can you edit just one or two episodes?', 'We focus on ongoing shows. Setting up a new show takes real groundwork, and it pays off over a longer run.'],
+];
+---
+<Base title="Podcast Post-Production | Scufd Studio"
+  description="Podcast post-production in seven days: full edit, audio, a teaser, a custom guest intro and four social clips for every episode. Start with one episode.">
+  <section class="hero">
+    <div class="frame wide-only">
+      <Slot id="P-01" fill eager />
+      <div class="frame-text">
+        <h1>Your podcast, finished in seven days.</h1>
+        <div class="frame-foot">
+          <div class="txt"><p class="lead">You bring the conversation. We handle everything between the recording and the upload.</p>
+          <div class="btns"><Button href="/book">Book a call</Button><Button href="#included" kind="secondary">See what’s included</Button></div></div>
+          <p class="proof">Podcast post-production<br /><strong>300+ podcast episodes edited</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="included">
+    <h2 data-rise>Every episode comes with</h2>
+    <div class="inc">
+      <div class="t1"><div data-cut><Slot id="P-02" /></div><h3>A teaser</h3><p>A graphic-heavy trailer, 45 to 60 seconds long, that gives people a reason to watch.</p></div>
+      <div class="t2"><div data-cut="110"><Slot id="P-03" /></div><h3>A full edit</h3><p>Camera switching that keeps up with the conversation.</p></div>
+      <div class="t3"><div><Slot id="P-04" /></div><h3>Clean audio</h3><p>Mixed, then mastered for each platform you publish on.</p></div>
+      <div class="t4"><div><Slot id="P-05" /></div><h3>A guest intro</h3><p>Custom graphics that tell new viewers who they’re about to hear from.</p></div>
+      <div class="t5"><div class="four">{[1, 2, 3, 4].map((n) => <Slot id={`P-06-${n}`} />)}</div><h3>Four social clips</h3><p>Cut from the episode and ready to post.</p></div>
+      <div class="t6"><div><Slot id="P-07" mode="still" /></div><h3>One shared tracker</h3><p>Every file and link for your show, whenever you need it.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap addons">
+    <h2>Add what you need</h2>
+    <div>
+      <div><h3>Graphic kit</h3><p>A branded intro and outro, name titles, a subscribe graphic and an animated end card for reels. A one-time setup.</p></div>
+      <div><h3>Social kit</h3><p>Two YouTube clips of 5 to 10 minutes and five advanced social clips per episode, with titles and descriptions for the YouTube clips.</p></div>
+      <div><h3>Distribution</h3><p>We publish to the major platforms and write the episode title and show notes.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap one">
+    <h2 data-rise>Stop managing editors.</h2>
+    <div>
+      <div><p class="lead">Before Scufd, Sammi Cohen worked with three or four freelancers to get <em>Social Currency</em> out. Now one team handles the whole episode, with one point of contact.</p>
+      <Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
+      <blockquote><p>“Their team consistently (and quickly) delivers top-tier editing services.”</p><footer>Deanna C., Trustpilot</footer></blockquote>
+    </div>
+  </section>
+
+  <section class="section first-ep">
+    <div class="wrap">
+      <h2 class="display">Like the first episode, or don’t pay for it.</h2>
+      <div><p>Start with one. If you like it, it becomes the first of your four.</p><Button href="/book" kind="dark">Book a call</Button></div>
+    </div>
+  </section>
+
+  <section class="section wrap who">
+    <h2 data-rise>For hosts with an audience to look after.</h2>
+    <ul class="lead"><li>You already have a following, or a business the show supports.</li><li>You release weekly, or plan to.</li><li>You want post-production off your plate completely.</li></ul>
+    <p>New shows are welcome too.</p>
+  </section>
+
+  <section class="section wrap"><figure><div data-cut><Slot id="R-02" mode="player" /></div><figcaption>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure></section>
+
+  <Faq items={faq} />
+  <Close slot="after" title="Got an episode ready to edit?" />
+</Base>
+<style>
+  h1 { max-width: 9em; }
+  .txt .btns { margin-top: 24px; }
+  .proof { color: #d6d6dc; font-size: 1rem; }
+  .proof strong { color: var(--white); font-weight: 500; }
+  .inc { display: grid; gap: 48px var(--gap); margin-top: clamp(40px, 5vw, 72px); }
+  .inc h3 { margin: 20px 0 6px; } .inc p { color: var(--fog); max-width: 44ch; }
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); }
+  @media (min-width: 900px) {
+    .inc { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 88px; align-items: end; }
+    .t1 { grid-column: span 8; } .t2 { grid-column: span 4; } .t3 { grid-column: span 5; } .t4 { grid-column: span 7; } .t5 { grid-column: span 7; } .t6 { grid-column: span 5; }
+  }
+  .addons > div { display: grid; margin-top: 48px; }
+  .addons > div > div { padding: 28px 0; border-top: 1px solid var(--line); }
+  .addons p { margin-top: 12px; color: var(--fog); }
+  @media (min-width: 900px) { .addons > div { grid-template-columns: repeat(3, 1fr); } .addons > div > div { border-top: 0; border-left: 1px solid var(--line); padding: 4px 32px 8px; } .addons > div > div:first-child { border-left: 0; padding-left: 0; } }
+  .one h2 { font-size: clamp(3.25rem, 11.4vw, 11rem); line-height: 0.94; letter-spacing: -0.05em; }
+  .one > div { display: grid; gap: 56px var(--gap); margin-top: clamp(32px, 4vw, 64px); }
+  .one .lead { margin-bottom: 28px; max-width: 44ch; }
+  @media (min-width: 900px) { .one > div { grid-template-columns: 7fr 5fr; } }
+  .first-ep { color: var(--night); --focus: var(--night); background: radial-gradient(60% 90% at 100% 0%, #ff7a45, transparent), radial-gradient(70% 110% at 0% 100%, #e8648f, transparent), var(--ember); }
+  .first-ep .wrap { min-height: min(92svh, 900px); padding-block: clamp(72px, 9vw, 128px); display: flex; flex-direction: column; justify-content: space-between; gap: 56px; }
+  .first-ep h2 { max-width: 8.5em; font-size: clamp(2.75rem, 8vw, 8rem); }
+  .first-ep .wrap > div { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+  .first-ep p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; max-width: 32ch; }
+  .who h2 { max-width: 10em; }
+  .who ul { margin: 36px 0 28px; display: grid; gap: 10px; color: var(--fog); }
+  @media (min-width: 900px) { .who ul, .who > p { margin-left: 41.6%; } }
+  figcaption { margin-top: 14px; color: var(--fog); font-size: 1rem; }
+</style>

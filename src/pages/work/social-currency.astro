@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Slot from '../../components/Slot.astro';
+import Button from '../../components/Button.astro';
+import Close from '../../components/Close.astro';
+import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
+---
+<Base title="Social Currency Podcast Case Study | Scufd Studio"
+  description={ok
+    ? 'How one post-production team finished every episode of Sammi Cohen’s Social Currency, as her YouTube channel grew from 1.7K to 100K+ subscribers.'
+    : 'How one post-production team finished every episode of Sammi Cohen’s Social Currency, from the teaser to the social cuts.'}>
+  <section class="hero">
+    <div class="frame wide-only">
+      <Slot id="C-01" mode="still" fill eager />
+      <div class="frame-text">
+        <h1>One team behind every episode of Social Currency</h1>
+        <p class="who">Social Currency with Sammi Cohen <span class="data">Podcast</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap nums">
+    <ul class="figures three">
+      {ok ? <li><b>1.7K to 100K+</b><span>YouTube subscribers, August 2025 to March 2026</span></li> : <li><b>Every</b><span>episode since August 2025</span></li>}
+      <li><b>60+</b><span>episodes finished</span></li>
+      <li><b>0</b><span>missed uploads</span></li>
+    </ul>
+  </section>
+  <section class="section wrap prob">
+    <h2 data-rise>Too many editors to manage.</h2>
+    <p class="lead">Sammi Cohen had the voice, the point of view and the guests. Getting each episode out meant coordinating three or four freelancers.</p>
+  </section>
+  <section class="section wrap did">
+    <div class="did-text">
+      <h2>One team took over all of it.</h2>
+      <p class="lead">We started in August 2025. The first episode was with Pinterest CEO Bill Ready, and we’ve finished every episode since.</p>
+      <ol>
+        <li><h3><span class="step-n">01</span> Teasers</h3><p>A trailer of about a minute for each episode, built around its strongest moment.</p></li>
+        <li><h3><span class="step-n">02</span> Full episodes</h3><p>Edited, mixed and sound designed by the same team every time.</p></li>
+        <li><h3><span class="step-n">03</span> Social cuts</h3><p>Short moments from each conversation, ready to post.</p></li>
+      </ol>
+    </div>
+    <div class="did-media" data-cut>
+      {[['T-01', 'Gary Vee'], ['T-02', 'Evan Spiegel'], ['T-03', 'Jim McKelvey'], ['T-04', 'Dan Clancy']].map(([id, who]) => (
+        <figure><Slot id={id} mode="player" /><figcaption class="data">{who}</figcaption></figure>
+      ))}
+    </div>
+  </section>
+  {ok && <section class="section wrap result">
+    <h2>1.7K to 100K+ in about seven months.</h2>
+    <ul class="figures"><li><b>1.7K</b></li><li><b>100K+</b></li></ul>
+    <p class="lead">Sammi’s ideas, guests and short-form videos drove that growth. We helped by having every release ready on time.</p>
+  </section>}
+  <section class="section wrap next">
+    <h2 class="display" data-rise>Then came a live show.</h2>
+    <p class="lead">When Sammi launched Social Commerce Network, our team took on its post-production too.</p>
+    <Button href="/live-shows" kind="secondary">Explore live shows</Button>
+  </section>
+  <section class="section wrap"><figure><div data-cut><Slot id="R-01" mode="player" /></div><figcaption class="cap">Sammi Cohen, host of <em>Social Currency</em></figcaption></figure></section>
+  <Close slot="after" title="Ready to hand over the edit?" />
+</Base>
+<style>
+  h1 { max-width: 11em; }
+  .who { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  .nums { margin-top: clamp(40px, 5vw, 72px); }
+  .prob { display: grid; gap: 28px var(--gap); }
+  @media (min-width: 900px) { .prob { grid-template-columns: 7fr 5fr; align-items: end; } .prob h2 { max-width: 7em; } }
+  .did { display: grid; gap: 56px var(--gap); }
+  .did h2 { max-width: 8em; } .did .lead { margin-top: 24px; max-width: 42ch; }
+  .did ol { margin-top: 48px; } .did li { padding: 24px 0; border-top: 1px solid var(--line); }
+  .did li p { margin-top: 8px; color: var(--fog); max-width: 42ch; } .did h3 { display: flex; gap: 16px; }
+  .did-media { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--gap); align-self: start; }
+  .did-media figcaption { margin-top: 12px; color: var(--fog); }
+  @media (min-width: 1024px) { .did { grid-template-columns: 6fr 6fr; column-gap: clamp(24px, 6vw, 96px); } .did-text { position: sticky; top: calc(var(--head) + 32px); align-self: start; } }
+  .result .figures { grid-template-columns: 1fr 1fr; margin: 40px 0 28px; }
+  .next h2 { max-width: 7em; } .next .lead { margin: 28px 0; max-width: 44ch; }
+  .cap { margin-top: 14px; color: var(--fog); font-size: 1rem; }
+</style>

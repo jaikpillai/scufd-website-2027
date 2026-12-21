@@ -1,0 +1,18 @@
+---
+// The morning. Every page except Book ends here, and the footer sits in the same light.
+import Button from './Button.astro';
+import Footer from './Footer.astro';
+import { EMAIL } from '../data/site';
+interface Props { title: string; text?: string; email?: boolean }
+const { title, text, email } = Astro.props;
+---
+<div class="dawn" data-dawn>
+  <div class="sky" aria-hidden="true"><i class="sun"></i></div>
+  <section class="close wrap">
+    <h2 class="display">{title}</h2>
+    {text && <p>{text}</p>}
+    <Button href="/book" kind="dark">Book a call</Button>
+    {email && <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>}
+  </section>
+  <Footer />
+</div>

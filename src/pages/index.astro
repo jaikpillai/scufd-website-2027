@@ -1,0 +1,234 @@
+---
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import Slot from '../components/Slot.astro';
+import Button from '../components/Button.astro';
+import Shows from '../components/Shows.astro';
+import Teaser from '../components/Teaser.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+import Icon from '../components/Icon.astro';
+import { SAMMI_FIGURE_APPROVED } from '../data/site';
+
+const SC = 'Social Currency', TYT = 'Take Your Time';
+const teasers = [
+  ['T-01', 'Gary Vee', SC], ['T-02', 'Evan Spiegel, Snap,', SC], ['T-03', 'Jim McKelvey, co-founder of Square,', SC],
+  ['T-04', 'Dan Clancy, Twitch,', SC], ['T-05', 'Dianna Cohen, founder of Crown Affair,', SC],
+  ['T-06', 'Bobbi Brown', TYT], ['T-07', 'David and Kavi Moltz, D.S. & Durga,', TYT],
+];
+const faq: [string, string][] = [
+  ['What does it cost?', 'It depends on what your show needs. You get a price range on the call and an itemized breakdown by email a few hours later.'],
+  ['Is my show a good fit?', 'We do our best work on ongoing shows that support a business or an audience you already have. If the podcast has to pay for itself from the first episode, we’re probably not the right choice yet.'],
+  ['What if I don’t like the edit?', 'Podcasts start with one episode. If you like it, it becomes the first of your four. If you don’t, you don’t pay for it.'],
+  ['Will the time difference be a problem?', 'It shouldn’t be. Files, feedback and messages all run in writing, and we’re online until at least 1:30pm Eastern, 10:30am Pacific.'],
+];
+---
+<Base title="Podcast and Live Show Post-Production | Scufd Studio"
+  description="Post-production for podcasts and live shows. Send the raw recording and get back a finished episode, a teaser and social clips within seven days.">
+  <style is:inline slot="head">html { background: #0a0a0c; } html.intro-on { background: #000; }</style>
+  <script is:inline slot="head">
+    // Decides about the intro before anything is painted. Blocked storage, reduced motion or a deep link all skip it.
+    try {
+      // ?intro=1 replays it on every load, for testing. It ignores the once-per-session memory and nothing else.
+      var replay = new URLSearchParams(location.search).get('intro') === '1';
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && (replay || !sessionStorage.getItem('scufd-intro'))) {
+        if (replay) history.scrollRestoration = 'manual'; else sessionStorage.setItem('scufd-intro', '1');
+        document.documentElement.classList.add('intro-on');
+        addEventListener('pagereveal', function (e) { if (e.viewTransition) e.viewTransition.skipTransition(); });
+      }
+    } catch (e) {}
+  </script>
+  <Intro slot="intro" />
+
+  <div class="first">
+    <section class="hero bleed">
+      <div class="frame">
+        <div class="only-wide"><Slot id="H-01" fill eager /></div>
+        <div class="only-tall"><Slot id="H-02" fill eager /></div>
+        <div class="frame-text">
+          <h1 data-intro="h1">Post-production for podcasts and live shows <span>that need to look as good as they sound.</span></h1>
+          <div class="frame-foot">
+            <p class="lead" data-intro="p">Send us the recording. Podcasts come back finished in seven days, live shows overnight.</p>
+            <div class="btns" data-intro="b"><Button href="/book">Book a call</Button><Button href="/work" kind="secondary">See the work</Button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <Shows />
+  </div>
+
+  <section class="teasers">
+    <div class="wrap">
+      <h2 class="display" data-focus>The first minute sells the next sixty.</h2>
+      <p class="lead">Every podcast episode we finish gets its own trailer. We find the moment that makes people want the rest, then build it out with graphics and sound design.</p>
+    </div>
+    <div class="row" data-teasers role="group" aria-label="Teasers">
+      <div data-cut>
+        <ul class="track" data-track>
+          {teasers.map(([id, who, show]) => <Teaser id={id} who={who} show={show} />)}
+        </ul>
+      </div>
+      <div class="arrows wrap">
+        <button type="button" data-prev aria-label="Previous teaser"><Icon name="left" /></button>
+        <button type="button" data-next aria-label="Next teaser"><Icon name="right" /></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap services">
+    <article class="panel dusk" data-cut="0">
+      <div class="panel-text">
+        <p class="title">01 Podcasts</p>
+        <h2>Finished episodes in seven days.</h2>
+        <p>The edit, the sound, the teaser, the guest intro and the social clips, all from one team.</p>
+        <Button href="/podcasts" kind="ink" class="cover">Explore podcasts</Button>
+      </div>
+      <Slot id="S-01" mode="loop" />
+    </article>
+    <article class="panel indigo" data-cut="110">
+      <div class="panel-text">
+        <p class="title">02 Live shows</p>
+        <h2>Live today. Ready to post by morning.</h2>
+        <p>Reels, shorts and graphics from each broadcast, delivered overnight.</p>
+        <Button href="/live-shows" kind="secondary" class="cover">Explore live shows</Button>
+      </div>
+      <Slot id="S-02" mode="loop" />
+    </article>
+  </section>
+
+  <section class="section case">
+    <div class="case-still" data-cut>
+      <Slot id="C-01" mode="still" />
+      <button type="button" class="play" data-theatre="sammi" aria-label="Play Sammi Cohen’s testimonial"><Icon name="play" /></button>
+    </div>
+    <div class="case-text wrap">
+      <div class="case-head">
+        <h2>One team behind every episode.</h2>
+        <div><p>Social Currency with Sammi Cohen</p><Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
+      </div>
+      <ul class="figures three">
+        {SAMMI_FIGURE_APPROVED
+          ? <li><b>1.7K to 100K+</b><span>YouTube subscribers in about seven months</span></li>
+          : <li><b>Every</b><span>episode since the first</span></li>}
+        <li><b>60+</b><span>episodes finished</span></li>
+        <li><b>0</b><span>missed uploads</span></li>
+      </ul>
+    </div>
+    <dialog class="theatre" id="sammi" aria-label="Sammi Cohen’s testimonial">
+      <button type="button" data-close aria-label="Close video"><Icon name="close" /></button>
+      <Slot id="R-01" mode="player" />
+    </dialog>
+  </section>
+
+  <section class="section wrap reviews">
+    <h2>What clients say</h2>
+    <figure class="v1"><Slot id="R-02" mode="player" /><figcaption>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure>
+    <figure class="v2"><Slot id="R-03" mode="player" /><figcaption>Seth Kniep, JODcast and Enduring Legacy Mentors</figcaption></figure>
+    <blockquote class="q1"><p>“I previously hired freelance editors for one-off projects on various sites, but they always fell short. Scufd Studio is now my go-to for any editing project.”</p><footer>Tyler McMurray, Trustpilot</footer></blockquote>
+    <blockquote class="q2"><p>“I’m just one person wearing all the hats, so having them jump in and handle my podcast... felt like a huge weight lifted.”</p><footer>Puneet Datta, Trustpilot</footer></blockquote>
+    <blockquote class="q3"><p>“I’ve sent footage off for editing to dozens of video editors over the years, and Scufd studios was the first one to use creativity and artistry to elevate our image.”</p><footer>Dance Houston, Trustpilot</footer></blockquote>
+  </section>
+
+  <section class="section wrap how">
+    <h2>From raw files to release day</h2>
+    <div class="how-video"><div data-cut><Slot id="V-01" mode="player" /></div></div>
+    <ol>
+      <li><h3><span class="step-n">01</span> Book a call</h3><p>Tell us about your show. You leave with a price range, and a full breakdown reaches your inbox a few hours later.</p></li>
+      <li><h3><span class="step-n">02</span> Send the recording</h3><p>We handle the rest. Your files, links and deadlines stay in one shared tracker.</p></li>
+      <li><h3><span class="step-n">03</span> Review and publish</h3><p>Comment on the exact frame and we make the change. Two rounds of revisions are included.</p></li>
+    </ol>
+  </section>
+
+  <Faq items={faq} />
+  <Close slot="after" title="Let’s talk about your show." text="We take on a limited number of shows at a time." email />
+</Base>
+
+<style>
+  .first { --strip: 76px; }
+  @media (min-width: 640px) { .first { --strip: 88px; } .first :global(.hero) { padding-bottom: 0; } .first :global(.frame) { min-height: calc(100svh - var(--inset) - var(--strip)); } }
+  h1 { font-size: clamp(2.5rem, 5.5vw, 6rem); max-width: 17.5em; }
+  @media (max-width: 380px) { h1 { font-size: 2.25rem; } }
+  h1 span { color: #b4b4bd; }
+
+  .teasers { padding-top: clamp(140px, 22vw, 320px); }
+  .teasers h2 { max-width: 9.5em; }
+  .teasers .lead { margin-top: 28px; max-width: 46ch; }
+  .row { margin-top: clamp(56px, 7vw, 104px); }
+  .track { --h: min(78svh, 760px); display: flex; gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); scroll-padding-inline: var(--gutter); }
+  .track::-webkit-scrollbar { display: none; }
+  .track :global(.tile) { flex: none; width: calc(var(--h) * 9 / 16); }
+  .track :global(.tile-media) { position: relative; transform: scale(0.9); transform-origin: 50% 100%; transition: transform 400ms var(--out); }
+  .track :global(.tile-media)::after { content: ''; position: absolute; inset: 0; border-radius: var(--r); background: var(--night); opacity: 0.55; pointer-events: none; transition: opacity 300ms ease; }
+  .track :global([data-active] .tile-media) { transform: none; }
+  .track :global([data-active] .tile-media)::after { opacity: 0; }
+  .track :global(.ctl) { opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+  .track :global([data-active] .ctl) { opacity: 1; pointer-events: auto; }
+  .track :global(.hit) { position: absolute; inset: 0 0 72px; z-index: 1; border-radius: var(--r) var(--r) 0 0; }
+  .track :global(.hit:focus-visible) { outline-offset: -4px; }
+  .track :global(.tile p) { margin-top: 16px; padding-right: 8px; color: var(--fog); transition: color 200ms ease; max-width: 34ch; }
+  .track :global([data-active] p) { color: var(--white); }
+  .arrows { display: flex; gap: 8px; margin-top: 24px; }
+  .arrows button { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55); transition: transform 120ms var(--out), background-color 160ms ease, color 160ms ease, opacity 160ms ease; }
+  .arrows button:active:not(:disabled) { transform: scale(0.95); }
+  .arrows button:disabled { opacity: 0.35; }
+  @media (hover: hover) { .arrows button:hover:not(:disabled) { background: var(--white); color: var(--night); } }
+  @media (max-width: 639px) {
+    .track { scroll-snap-type: x mandatory; }
+    .track :global(.tile) { width: 72vw; scroll-snap-align: start; }
+  }
+
+  .services { display: grid; gap: var(--gap); }
+  .panel { position: relative; border-radius: var(--r); padding: clamp(20px, 2.6vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow: hidden; }
+  .panel h2 { font-size: clamp(2.25rem, 4vw, 3.75rem); margin: 20px 0 16px; max-width: 9em; }
+  .panel .panel-text > p:not(.title) { max-width: 38ch; margin-bottom: 28px; }
+  .panel :global(.cover) { position: static; overflow: visible; }
+  .panel :global(.cover)::before { display: none; }
+  .panel :global(.cover)::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
+  .panel :global(.cover:focus-visible) { outline: none; }
+  .panel:has(:global(.cover:focus-visible)) { outline: 2px solid var(--white); outline-offset: 3px; }
+  .panel :global(.pause) { z-index: 3; }
+  .dusk { color: var(--night); background: radial-gradient(90% 70% at 100% 100%, #7c2f6b, transparent), radial-gradient(90% 80% at 0% 100%, var(--rose), transparent), var(--ember); }
+  .indigo { background: radial-gradient(100% 60% at 0% 100%, #1b1a52, transparent), radial-gradient(80% 60% at 100% 60%, #5a4fe0, transparent), var(--indigo); }
+  .indigo :global(.slot) { width: 62%; max-width: 250px; margin-left: auto; }
+  @media (hover: hover) {
+    .dusk:hover :global(.btn) { background: var(--night); color: var(--white); }
+    .indigo:hover :global(.btn) { background: var(--white); color: var(--night); }
+  }
+  @media (min-width: 1024px) { .services { grid-template-columns: 7fr 5fr; } .indigo :global(.slot) { margin-top: -84px; } }
+
+  .case { position: relative; }
+  .case-still { position: relative; }
+  .case-still :global(.slot) { border-radius: 0; }
+  .case-still::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(10 10 12 / 0.55) 40%, var(--night)); pointer-events: none; }
+  .play { position: absolute; z-index: 2; right: var(--gutter); top: var(--gutter); width: 72px; height: 72px; border-radius: 50%; background: var(--white); color: var(--night); display: grid; place-items: center; transition: transform 160ms var(--out); }
+  .play:active { transform: scale(0.96); }
+  .play :global(svg) { width: 32px; height: 32px; }
+  .case-still :global(.slot-id) { justify-content: flex-start; padding: var(--gutter); gap: 12px; }
+  .case-text { position: relative; z-index: 2; margin-top: 24px; display: grid; gap: clamp(32px, 4vw, 56px); }
+  .case-head { display: grid; gap: 24px; align-items: end; }
+  .case-head p { margin-bottom: 16px; }
+  @media (max-width: 639px) { .play { width: 56px; height: 56px; top: 16px; } .case-still::after { display: none; } }
+  @media (min-width: 900px) { .case-text { margin-top: clamp(-380px, -24vw, -220px); } .case-head { grid-template-columns: 1fr auto; } .case-head h2 { max-width: 8em; } }
+
+  .reviews { display: grid; gap: 40px var(--gap); }
+  figure :global(.slot) { margin-bottom: 14px; }
+  figcaption { color: var(--fog); font-size: 1rem; }
+  @media (min-width: 900px) {
+    .reviews { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 72px; }
+    .reviews h2 { grid-column: 1 / -1; margin-bottom: -24px; }
+    .v1 { grid-column: 1 / 8; } .v2 { grid-column: 8 / -1; align-self: end; }
+    .q1 { grid-column: 1 / 7; margin-top: 24px; } .q2 { grid-column: 6 / 12; } .q3 { grid-column: 3 / 9; }
+  }
+
+  .how { display: grid; gap: 40px var(--gap); }
+  .how li { padding: 28px 0; border-top: 1px solid var(--line); }
+  .how li p { margin-top: 12px; color: var(--fog); max-width: 44ch; }
+  .how h3 { display: flex; gap: 16px; }
+  @media (min-width: 1024px) {
+    .how { grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); }
+    .how h2 { grid-column: 1 / -1; margin-bottom: 24px; }
+    .how-video { position: sticky; top: calc(var(--head) + 24px); align-self: start; }
+    .how li { min-height: 46svh; } .how li:last-child { min-height: 0; padding-bottom: 12svh; }
+  }
+</style>

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+.next/
+out/
+.astro/
+.inspect/
+
+# System and secrets
+.DS_Store
+.env*
+
+# Heavy video files (keep media out of git; see ASSET-CHECKLIST.md)
+*.mp4
+*.mov
+*.MP4
+*.MOV
+
+# Local tool settings
+.impeccable/config.local.json
+.claude/settings.local.json
+
+# Private business notes: pricing, revenue goals, client status. Never commit.
+2027-Growth-Blueprint.md
+CONTEXT-AND-AUDIT.md

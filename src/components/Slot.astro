@@ -1,0 +1,52 @@
+---
+import { slots, type Tone } from '../data/slots';
+import { findMedia } from '../lib/media';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+interface Props {
+  id: string;
+  /** loop: silent background. player: sound and controls. hover: plays on hover or tap. still: picture only. */
+  mode?: 'loop' | 'player' | 'hover' | 'still';
+  tone?: Tone;
+  eager?: boolean;
+  fill?: boolean;
+  class?: string;
+  [k: string]: any;
+}
+const { id, mode = 'loop', tone, eager, fill, class: c, ...rest } = Astro.props;
+const info = slots[id];
+if (!info) throw new Error(`Unknown media slot: ${id}`);
+const { video, image, captions } = findMedia(id);
+const empty = !video && !image;
+const n = [...id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 5;
+const player = mode === 'player';
+---
+<div class:list={['slot', c, fill && 'slot-fill', empty && 'is-empty']} data-slot={id} data-mode={mode}
+  data-shape={info.shape} data-tone={tone ?? info.tone} data-seed={n} {...rest}>
+  {video ? (
+    <video src={video} poster={image} muted playsinline loop={!player} preload="none" aria-label={info.label}>
+      {captions && <track kind="captions" srclang="en" label="English" src={captions} />}
+    </video>
+  ) : image ? (
+    <img src={image} alt={info.label} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+  ) : (
+    <div class="empty" role="img" aria-label={`Empty slot ${id}. ${info.label}`}>
+      <div class="field"><i></i><i></i></div>
+      <Mark />
+      <span class="slot-id data">{id}<em>{info.shape}</em></span>
+    </div>
+  )}
+  {player && (video || empty) && (
+    <div class="ctl">
+      <input type="range" class="seek" min="0" max="1000" value="0" aria-label="Position" disabled={empty} data-a="seek" />
+      <button type="button" data-a="play" aria-label="Play" disabled={empty}><Icon name="play" /><Icon name="pause" /></button>
+      <span class="data time" data-time>{info.time ?? '0:00'}</span>
+      <button type="button" data-a="mute" aria-label="Sound" aria-pressed="false" disabled={empty}><Icon name="muted" /><Icon name="sound" /></button>
+      <button type="button" data-a="cc" aria-label="Captions" aria-pressed="false" disabled={empty || !captions}><Icon name="cc" /></button>
+      <button type="button" data-a="full" aria-label="Full screen" disabled={empty}><Icon name="full" /></button>
+    </div>
+  )}
+  {video && mode !== 'player' && (
+    <button type="button" class="pause" data-a="play" aria-label="Play"><Icon name="play" /><Icon name="pause" /></button>
+  )}
+</div>

@@ -1,0 +1,18 @@
+---
+import { EMAIL } from '../data/site';
+import Mark from './Mark.astro';
+---
+<footer class="footer wrap">
+  <div class="foot-studio">
+    <a href="/" aria-label="Scufd Studio, home"><Mark /></a>
+    <p><strong>Scufd Studio</strong><br />Post-production for podcasts and live shows.</p>
+  </div>
+  <nav aria-label="Services"><strong>Services</strong>
+    <a href="/podcasts">Podcasts</a><a href="/live-shows">Live Shows</a></nav>
+  <nav aria-label="Work"><strong>Work</strong>
+    <a href="/work/social-currency">Social Currency</a><a href="/work#social-commerce-network">Social Commerce Network</a>
+    <a href="/work#take-your-time">Take Your Time</a><a href="/work">All work</a></nav>
+  <nav aria-label="Contact"><strong>Contact</strong>
+    <a href="/book">Book a call</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></nav>
+  <p class="legal">Scufd Studio Private Limited. All rights reserved.</p>
+</footer>

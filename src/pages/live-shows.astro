@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Slot from '../components/Slot.astro';
+import Button from '../components/Button.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+const faq: [string, string][] = [
+  ['How many days a week can you cover?', 'Three or four show days.'],
+  ['How many pieces will we get?', 'Up to 15 per show day. The right number depends on how much detail you want in each one.'],
+  ['What do you need from us?', 'The recording as soon as you wrap, and a note on anything that has to go out first.'],
+];
+---
+<Base title="Live Show Post-Production | Scufd Studio"
+  description="Live show post-production, delivered overnight. Scufd Studio turns each broadcast into up to 15 reels, shorts and graphics, ready to post by morning.">
+  <section class="hero">
+    <div class="live">
+      <div class="live-text">
+        <h1>Live today. Ready to post by morning.</h1>
+        <div><p class="kind">Live-show post-production</p><p>Up to 15 reels, shorts and graphics from every broadcast, delivered overnight.</p>
+        <div class="btns"><Button href="/book">Book a call</Button><Button href="#how" kind="secondary">See how it works</Button></div></div>
+      </div>
+      <div class="stage" data-pieces>
+        <div class="main" data-main><Slot id="L-01" /></div>
+        {['L-02', 'L-03', 'L-04', 'L-05', 'L-06'].map((id, i) => <div class={`p p${i}`} data-piece><Slot id={id} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap scn">
+    <h2 data-rise>Built on a live news schedule.</h2>
+    <p class="lead">SCN is a live business news show hosted by Sammi Cohen and Alaina Hartley. We’ve been its post-production team since launch.</p>
+    <ul class="figures">
+      <li><b>15+</b><span>finished pieces per show day at launch</span></li>
+      <li><b>Overnight</b><span>delivery, three show days a week</span></li>
+    </ul>
+    <div class="scn-media">
+      <figure><div data-cut><Slot id="L-01" mode="player" /></div><figcaption>Social Commerce Network</figcaption></figure>
+      <div class="made">{['L-04', 'L-05', 'L-06'].map((id) => <Slot id={id} />)}</div>
+    </div>
+    <p class="today">Today we make 25 pieces a week for SCN, with more custom graphics in each one.</p>
+  </section>
+
+  <section class="section wrap get">
+    <h2>From every broadcast</h2>
+    <div class="tiles">
+      <div><Slot id="L-02" /><h3>Reels and shorts</h3><p>The moments that still make sense without the rest of the show.</p></div>
+      <div><Slot id="L-07" /><h3>Graphics</h3><p>The numbers and quotes people will share.</p></div>
+      <div><Slot id="L-03" /><h3>Captions</h3><p>Styled to match your show.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap off" id="how">
+    <h2>While you’re off air</h2>
+    <div class="night">
+      <div class="track"><i data-night-line></i></div>
+      <ol>
+        <li><h3><span class="step-n">01</span> You wrap</h3><p>Upload the recording and flag anything urgent.</p></li>
+        <li><h3><span class="step-n">02</span> We work overnight</h3><p>Our team is in India, so your night is our workday.</p></li>
+        <li><h3><span class="step-n">03</span> You post</h3><p>Finished pieces are waiting in the morning.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap vol">
+    <h2>More pieces, or more polish?</h2>
+    <p class="lead">Fifteen quick cuts a day keep you everywhere. Fewer pieces leave time for <span style="white-space:nowrap">b-roll</span> and custom graphics. We’ve done both for SCN, and we’ll help you pick.</p>
+  </section>
+
+  <section class="section wrap weekly">
+    <h2 class="display" data-rise>For shows that go live every week.</h2>
+    <p class="lead">You’re on air at least twice a week and the show already earns money. Most of what you broadcast never gets posted.</p>
+  </section>
+
+  <Faq items={faq} />
+  <Close slot="after" title="What did your last show leave unposted?" text="Bring it to the call. We’ll tell you what we’d make from it." />
+</Base>
+<style>
+  .live { position: relative; border-radius: var(--r); overflow: hidden; padding: calc(var(--head) + 28px) calc(var(--gutter) - 8px) 40px; min-height: calc(100svh - 2 * var(--inset)); display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    background: radial-gradient(70% 80% at 62% 105%, #5a4fe0, transparent), radial-gradient(80% 60% at 0% 100%, #1b1a52, transparent), linear-gradient(#23216f, var(--indigo)); }
+  .live-text { display: grid; gap: 24px; }
+  h1 { max-width: 8.6em; }
+  .live-text p { max-width: 38ch; } .live-text .btns { margin-top: 24px; } .kind { font-weight: 500; margin-bottom: 6px; }
+  .stage { position: relative; isolation: isolate; }
+  .main { position: relative; z-index: 2; }
+  @media (min-width: 900px) {
+    .live-text { grid-template-columns: 1fr auto; align-items: end; }
+    .stage { --mw: min(48vw, 74svh); height: calc(var(--mw) * 0.5625 + 76px); }
+    .main { position: absolute; width: var(--mw); left: 50%; translate: -50% 0; top: 38px; }
+    .p { position: absolute; z-index: 1; width: calc(var(--mw) * 0.235); }
+    /* Each step out from the centre also steps along the slash: lower on the left, higher on the right. */
+    .p0 { left: calc(50% - var(--mw) * 0.755); bottom: 8px; } .p1 { left: calc(50% - var(--mw) * 1.01); bottom: -22px; }
+    .p2 { left: calc(50% + var(--mw) * 0.52); top: 8px; } .p3 { left: calc(50% + var(--mw) * 0.775); top: -22px; }
+    .p4 { display: none; }
+  }
+  @media (min-width: 900px) and (min-aspect-ratio: 17/10) { .p4 { display: block; left: calc(50% + var(--mw) * 1.03); top: -52px; } .p1 { bottom: -22px; } }
+  @media (max-width: 899px) { .stage { display: flex; flex-wrap: wrap; gap: 8px; } .main { width: 100%; } .p { flex: 1 1 0; min-width: 0; } .live { justify-content: flex-start; } }
+
+  .scn { display: grid; gap: 28px var(--gap); }
+  .scn h2 { max-width: 9em; } .scn .lead { max-width: 42ch; }
+  .scn .figures { margin-top: 24px; }
+  .scn .figures b { font-size: clamp(4rem, 13vw, 13rem); }
+  .scn-media { display: grid; gap: var(--gap); margin-top: 32px; }
+  .made { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-self: start; }
+  figcaption { margin-top: 14px; color: var(--fog); font-size: 1rem; }
+  @media (min-width: 900px) { .scn { grid-template-columns: 7fr 5fr; align-items: end; } .scn .figures, .scn-media, .today { grid-column: 1 / -1; } .scn .figures { grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 96px); } .scn-media { grid-template-columns: 1.053fr 1fr; } }
+
+  .tiles { display: grid; gap: 40px var(--gap); margin-top: 48px; }
+  .tiles h3 { margin: 20px 0 6px; } .tiles p { color: var(--fog); max-width: 30ch; }
+  @media (max-width: 639px) { .tiles { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; } .tiles > div { flex: 0 0 72vw; scroll-snap-align: start; } }
+  @media (min-width: 640px) { .tiles { grid-template-columns: 4fr 3fr 3fr; align-items: end; } }
+  @media (min-width: 1024px) { .get { display: grid; grid-template-columns: 3fr 9fr; gap: var(--gap); } .get h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); } .tiles { margin-top: 0; } }
+
+  .off { padding-block: clamp(16px, 4vw, 64px); }
+  .night { position: relative; margin-top: clamp(48px, 6vw, 96px); }
+  .track { position: absolute; background: var(--line); left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px; overflow: hidden; }
+  .track i { display: block; width: 100%; height: 100%; transform-origin: 0 0; background: linear-gradient(to bottom, #5f5bf0, var(--rose) 60%, var(--daybreak)); }
+  .night ol { display: grid; gap: 56px var(--gap); padding-left: 32px; }
+  .night p { margin-top: 10px; color: var(--fog); max-width: 30ch; }
+  @media (min-width: 900px) {
+    .track { right: 0; bottom: auto; width: auto; height: 6px; } .track i { background: linear-gradient(to right, #5f5bf0, var(--rose) 60%, var(--daybreak)); }
+    .night ol { grid-template-columns: 5fr 5fr 3fr; padding: 48px 0 0; }
+  }
+  .vol { display: grid; gap: 28px var(--gap); }
+  .vol h2 { font-size: clamp(2.25rem, 4vw, 3.75rem); max-width: 8em; }
+  @media (min-width: 900px) { .vol { grid-template-columns: 7fr 5fr; } .vol .lead { padding-top: 10px; } }
+  .weekly h2 { max-width: 9em; } .weekly .lead { margin-top: 32px; max-width: 46ch; }
+</style>

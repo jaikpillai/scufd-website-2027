@@ -1,0 +1,13 @@
+---
+import Slot from './Slot.astro';
+import { slots } from '../data/slots';
+interface Props { id: string; who: string; show: string }
+const { id, who, show } = Astro.props;
+---
+<li data-tile class="tile">
+  <div class="tile-media">
+    <Slot id={id} mode="player" />
+    <button type="button" class="hit" data-hit aria-label={`Play with sound: ${slots[id].label.replace('Teaser: ', '')}`}></button>
+  </div>
+  <p class="data">{who} on <em>{show}</em></p>
+</li>

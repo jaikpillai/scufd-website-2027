@@ -1,0 +1,23 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+const { bare } = Astro.props;
+const links = [['/podcasts', 'Podcasts'], ['/live-shows', 'Live Shows'], ['/work', 'Work'], ['/about', 'About']];
+const here = Astro.url.pathname.replace(/\.html$/, '');
+const cur = (h: string) => (here === h ? 'page' : here.startsWith(h + '/') ? 'true' : undefined);
+---
+<header class:list={['header', 'quiet', bare && 'bare']} data-header>
+  <a class="home" href="/" aria-label="Scufd Studio, home"><Mark /></a>
+  {!bare && <><nav aria-label="Main">{links.map(([h, t]) => <a href={h} aria-current={cur(h)}>{t}</a>)}</nav>
+  <div class="head-end">
+    <Button href="/book" small>Book a call</Button>
+    <button type="button" class="menu-btn" aria-label="Open menu" aria-haspopup="dialog" data-menu-open><Icon name="menu" /></button>
+  </div></>}
+</header>
+{!bare && <dialog class="menu" aria-label="Menu" data-menu>
+  <div class="menu-top"><a class="home" href="/" aria-label="Scufd Studio, home"><Mark /></a>
+    <button type="button" class="menu-btn" aria-label="Close menu" data-menu-close><Icon name="close" /></button></div>
+  <nav aria-label="Menu">{links.map(([h, t]) => <a href={h} aria-current={cur(h)}>{t}</a>)}</nav>
+  <Button href="/book">Book a call</Button>
+</dialog>}

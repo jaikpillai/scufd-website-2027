@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Slot from '../../components/Slot.astro';
+import Button from '../../components/Button.astro';
+import Footer from '../../components/Footer.astro';
+---
+<Base title="Nickolas Natali Show Case Study | Scufd Studio"
+  description="Scufd Studio ran post-production for Season 3 of the Nickolas Natali Show in 2024. Listeners rose 258%, streams 92% and followers 24%.">
+  <section class="page-top wrap top">
+    <h1>A season that brought in 258% more listeners</h1>
+    <p class="who">Nickolas Natali Show <span class="data">Podcast</span></p>
+    <ul class="figures three">
+      <li><b>+258%</b><span>listeners</span></li><li><b>+92%</b><span>streams</span></li><li><b>+24%</b><span>followers</span></li>
+    </ul>
+    <p class="src"><em>Spotify Wrapped, 2024</em></p>
+    <div class="txt"><p class="lead">We ran post-production for all of Season 3, from raw recordings to finished episodes. Nickolas and his guests brought the audience in, and we helped make each episode worth staying for.</p>
+    <Button href="/book">Book a call</Button></div>
+  </section>
+  <section class="wrap clips"><Slot id="N-01" mode="player" /><Slot id="N-02" mode="player" /></section>
+  <div class="section" slot="after"><Footer /></div>
+</Base>
+<style>
+  .top { padding-top: calc(var(--head) + clamp(40px, 5vw, 72px)); }
+  h1 { max-width: 11em; }
+  .who { margin-top: 20px; display: flex; gap: 16px; align-items: baseline; }
+  .figures { margin-top: clamp(40px, 4.5vw, 64px); }
+  .figures b { font-size: clamp(3.5rem, 8vw, 7.5rem); }
+  .src { margin-top: 20px; color: var(--fog); font-size: 1rem; }
+  .txt { margin-top: 40px; display: grid; gap: 28px; justify-items: start; } .txt .lead { max-width: 52ch; }
+  .clips { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(56px, 7vw, 96px); }
+  @media (min-width: 900px) { .txt { grid-template-columns: 1fr auto; align-items: end; } .clips { grid-template-columns: 4fr 4fr 4fr; } .clips :global(.slot:first-child) { grid-column: 2; } }
+</style>

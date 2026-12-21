@@ -1,0 +1,126 @@
+---
+// The 2.3 second opening (DESIGN.md, "The intro"). Self-contained on purpose: it starts before any other
+// script loads, the real page sits underneath, and a timer removes the cover at 2.39s whatever happens.
+// Replay it any time with ?intro=1 on the homepage address.
+---
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="half l"></div><div class="half r"></div>
+  <canvas></canvas>
+  <svg class="s" viewBox="135 241 595 382.5" fill="currentColor"><use href="#mark"></use></svg>
+</div>
+<script is:inline>
+(function () {
+  var root = document.documentElement, box = document.getElementById('intro');
+  if (!root.classList.contains('intro-on')) { box.remove(); return; }
+  // Milliseconds from the first drawn frame: black, grains, sharp S, hold, split, done.
+  var BLACK = 150, CLEAR = 1190, SPLIT = 1420, END = 2300;
+  var T0 = 0, cap = 0, guard = 0, done = false, anims = [], raf = 0;
+  var S = box.querySelector('.s'), cv = box.querySelector('canvas'), g = cv.getContext('2d');
+  var W = innerWidth, H = innerHeight, phone = W < 640, dpr = Math.min(devicePixelRatio || 1, 2);
+  var mw = Math.min(W * 0.5, 400), mh = mw * 382.5 / 595, mx = (W - mw) / 2, my = (H - mh) / 2;
+  S.style.width = mw + 'px';
+  var evs = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+
+  function finish() {
+    if (done) return; done = true;
+    cancelAnimationFrame(raf); clearTimeout(cap); clearTimeout(guard);
+    evs.forEach(function (e) { removeEventListener(e, skip); });
+    root.classList.remove('intro-on'); box.remove();
+    anims.forEach(function (a) { a.cancel(); });
+    window.__introEnd = T0 ? performance.now() - T0 : 0;
+  }
+  function skip() {
+    if (done || box.dataset.skip) return; box.dataset.skip = 1;
+    anims.forEach(function (a) { a.finish(); });
+    root.classList.remove('intro-on');
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' });
+    setTimeout(finish, 150);
+  }
+  evs.forEach(function (e) { addEventListener(e, skip, { passive: true }); });
+
+  // Place grains from the real logo drawing.
+  var sc = 0.4, o = document.createElement('canvas'); o.width = 595 * sc; o.height = 382 * sc;
+  var ox = o.getContext('2d', { willReadFrequently: true });
+  var ps = document.querySelectorAll('#mark path');
+  function pts(p, n, foot) {
+    ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, o.width, o.height);
+    ox.setTransform(sc, 0, 0, sc, -135 * sc, -241 * sc); ox.fill(new Path2D(p.getAttribute('d')));
+    var d = ox.getImageData(0, 0, o.width, o.height).data, hit = [], i;
+    for (i = 3; i < d.length; i += 4) if (d[i] > 128) hit.push((i - 3) / 4);
+    for (i = 0; i < n; i++) {
+      var h = hit[(Math.random() * hit.length) | 0];
+      var tx = mx + ((h % o.width) + Math.random()) / o.width * mw, ty = my + (((h / o.width) | 0) + Math.random()) / o.height * mh;
+      var a = Math.random() * 6.283, r = Math.sqrt(-2 * Math.log(1 - Math.random() * 0.999)) * mw * 0.3;
+      var slide = (foot ? -1 : 1) * mw * 0.42; // along the slash: body from the upper right, foot from the lower left
+      G.push(tx, ty, (foot ? mx + mw * 0.15 : mx + mw * 0.52) + slide * 0.588 + Math.cos(a) * r,
+        (foot ? my + mh * 0.87 : my + mh * 0.5) - slide * 0.809 + Math.sin(a) * r * 0.85,
+        (foot ? 110 : 0) + Math.random() * 80, Math.random() * 6.283, 0.45 + Math.random() * 0.55);
+    }
+  }
+  var G = [], N = phone ? 2500 : 6000;
+  pts(ps[0], N * 0.84 | 0, false); pts(ps[1], N * 0.16 | 0, true);
+
+  cv.width = W * dpr; cv.height = H * dpr; g.scale(dpr, dpr);
+  var sz = phone ? 1.3 : 1.5;
+  function frame() {
+    var t = performance.now() - T0;
+    g.clearRect(0, 0, W, H);
+    if (t > CLEAR) return;
+    if (t > BLACK) {
+      g.fillStyle = '#fff';
+      for (var i = 0; i < G.length; i += 7) {
+        var p = (t - BLACK - G[i + 4]) / 660; p = p < 0 ? 0 : p > 1 ? 1 : p;
+        var e = 1 - Math.pow(1 - p, 3), q = 1 - e, w = Math.sin(G[i + 5] + t / 190) * 16 * q;
+        g.globalAlpha = Math.min(1, (t - BLACK) / 220) * (G[i + 6] + (1 - G[i + 6]) * e);
+        g.fillRect(G[i] * e + G[i + 2] * q + w, G[i + 1] * e + G[i + 3] * q + w * 0.7, sz, sz);
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  // delay is measured from T0, however late this is called
+  function an(el, kf, delay, dur, ease) {
+    if (el) anims.push(el.animate(kf, { delay: delay - (performance.now() - T0), duration: dur, easing: ease || 'linear', fill: 'both' }));
+  }
+  var CUT = 'cubic-bezier(.76,0,.24,1)', RISE = 'cubic-bezier(.16,1,.3,1)';
+
+  // The clock starts on the first frame the browser actually draws, never before.
+  function start() {
+    if (done || box.dataset.skip) return;
+    T0 = performance.now();
+    cap = setTimeout(finish, END + 90);
+    frame();
+    an(S, [{ opacity: 0 }, { opacity: 1 }], 1000, 160);
+    an(cv, [{ opacity: 1 }, { opacity: 0 }], 1060, 120);
+    var off = W / 2 + H * 0.3633 + 4;
+    an(box.querySelector('.l'), [{ transform: 'none' }, { transform: 'translateX(' + -off + 'px)' }], SPLIT, 680, CUT);
+    an(box.querySelector('.r'), [{ transform: 'none' }, { transform: 'translateX(' + off + 'px)' }], SPLIT, 680, CUT);
+    // The header and hero exist once the document is parsed.
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', land); else land();
+  }
+  function land() {
+    var m = document.querySelector('.header .mark');
+    if (done || box.dataset.skip || !m) return;
+    var r = m.getBoundingClientRect(), k = r.width / mw;
+    an(S, [{ transform: 'none' }, { transform: 'translate(' + (r.left - mx) + 'px,' + (r.top - my) + 'px) scale(' + k + ')' }], SPLIT, 680, CUT);
+    [['h1', 1640, 600, 24], ['p', 1690, 600, 16], ['b', 1730, 570, 12]].forEach(function (x) {
+      an(document.querySelector('[data-intro=' + x[0] + ']'), [{ opacity: 0, transform: 'translateY(' + x[3] + 'px)' }, { opacity: 1, transform: 'none' }], x[1], x[2], RISE);
+    });
+    setTimeout(finish, END - (performance.now() - T0));
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(start); });
+  // If the browser never draws while the tab is visible, give up and show the page.
+  guard = setTimeout(function () { if (!T0 && !document.hidden) finish(); }, 1000);
+})();
+</script>
+<style is:global>
+  .intro { display: none; }
+  .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 90; overflow: hidden; color: #fff; }
+  .intro-on .header { z-index: 40; }
+  .intro-on .header .mark { visibility: hidden; }
+  .intro .half { position: absolute; inset: 0 -60vh; background: #000; will-change: transform; }
+  .intro .l { clip-path: polygon(0 0, calc(50% + 36.4vh) 0, calc(50% - 36.2vh) 100%, 0 100%); }
+  .intro .r { clip-path: polygon(calc(50% + 36.2vh) 0, 100% 0, 100% 100%, calc(50% - 36.4vh) 100%); }
+  .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .intro .s { position: absolute; left: 50%; top: 50%; translate: -50% -50%; transform-origin: 0 0; max-width: none; opacity: 0; }
+</style>

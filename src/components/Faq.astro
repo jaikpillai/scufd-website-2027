@@ -1,0 +1,19 @@
+---
+import Button from './Button.astro';
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<section class="wrap faq">
+  <div class="faq-head">
+    <h2>Before you book a call</h2>
+    <Button href="/book">Book a call</Button>
+  </div>
+  <div class="faq-list">
+    {items.map(([q, a]) => (
+      <details>
+        <summary><h3>{q}</h3><span class="plus" aria-hidden="true"></span></summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
