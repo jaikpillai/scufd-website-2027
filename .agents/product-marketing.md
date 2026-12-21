@@ -30,7 +30,7 @@
 **How podcasts are sold:** Blocks of 4 episodes, about a month on a weekly schedule. Custom packages are available.
 **Turnaround:** 7 days for podcast deliverables (may move to 10 later). Live shows overnight.
 **Revisions:** 2 rounds on everything, then pro-rata pricing.
-**Sample episode:** current offer, podcasts only. One episode; if they like it, it becomes the first of the four. If not, they don't pay.
+**Sample episode:** current offer, podcasts only. One episode; if they like it, it becomes the first of the four. If not, they don't pay. On the site: "Try one episode. Pay only if you like it."
 
 **Business model:** Pricing is not shown on the site and is discussed on the call [Approved].
 - [INTERNAL] Podcasts: officially $750-1,000 per episode, actual rates vary. Standard email quotes $2,800 per 4 episodes, plus $500 graphic kit, $1,000 social kit, $250 distribution.
@@ -225,7 +225,9 @@ We say we helped. Your ideas and guests did the growing.
 **Permissions:** Client names and clips are approved for use [Hardik]. Get each client's OK before publishing private numbers. Sammi reviews her case study before it goes live.
 
 **Testimonials**
-- Video: Sammi Cohen (live on the current site). Jay Moon Fields and Seth ready, files coming. Seth hosted JODcast; Scufd has since worked on other projects with him, including his YouTube channel Enduring Legacy Mentors. He is a long-time supporter and reference. Antonio not ready. Ask Dianna Cohen for a teaser quote in February 2027
+- Video, all four ready with captions: Sammi Cohen, host of *Social Currency*. Jay Moon Fields (she), host of *hey, wait*. Seth Kniep, founder of Enduring Legacy Mentors; his earlier company was Just One Dime (JODcast was its podcast), and he is a long-time supporter and reference. Antonio Corsi, Marketing Director at North Creative (website and screen videos, not podcasts; not placed yet). The videos mention Hardik by name; Hardik accepted that on 2026-12-21. The written quotes chosen from them are in `WEBSITE-COPY.md`; full transcripts stay out of this repo.
+- Sammi on camera: "We had 100,000 followers in nine months from when we started working together." Approved for the site.
+- Scufd edits the main *Social Currency* podcast. Another editor made the solo episodes, so never claim every episode. Ask Dianna Cohen for a teaser quote in February 2027
 - Written, all five-star Trustpilot, July 2024 to July 2025:
 
 > "I previously hired freelance editors for one-off projects on various sites, but they always fell short. Scufd Studio is now my go-to for any editing project." (Tyler McMurray)
@@ -259,12 +261,12 @@ The other five, with best use, are in audit section 5.
 ## Company Facts
 - Hardik and Jai met in engineering college in 2016, started working together in 2020, registered Scufd in 2023
 - Neither wanted a regular job; making and editing video appealed to both
-- Team of 7. Based in India. Leave the meaning of the name off the site
+- Team of 7 today, but never state a headcount on the site. Based in India. Leave the meaning of the name off the site
 
 ## Site Decisions Already Made
 - Homepage headline: "Post-production for podcasts and live shows that need to look as good as they sound."
 - Main button: "Book a call"
-- Gary Vee's teaser plays first. Nickolas Natali Show goes last among featured shows
+- Gary Vee's teaser plays first. Just For Today goes last among featured shows; Nickolas Natali Show is in "Also worked with", linked to its case study
 - Pages: Home, Podcasts, Live Shows, Work, About, Book a Call
 - Testimonials are spread across pages, not on their own page
 - India appears on About as the reason US clients get work back overnight
@@ -283,6 +285,7 @@ The other five, with best use, are in audit section 5.
 
 ## Changelog
 *Newest first.*
+- v5 (2026-12-21): Testimonial videos and quotes from Sammi, Jay, Seth and Antonio; Sammi's "100K followers in nine months" approved; new first-episode wording; no headcount on the site; Just For Today featured.
 - v4 (2026-12-20): Moved the voice from founder-led to studio-led and added Metro Media House as the style reference, after Hardik's copy review.
 - v3 (2026-12-20): Brought back the sample episode, raised the episode count to 300+, confirmed working hours, overnight delivery for new live shows, and Seth's details.
 - v2 (2026-12-20): Added package contents, turnaround, objections, ICP, company story, voice notes and proof corrections from Hardik's answers.

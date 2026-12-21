@@ -9,7 +9,7 @@ const shows = [
   ['W-03', 'Social Commerce Network', 'Live show', 'Business news with Sammi Cohen and Alaina Hartley, turned into social content overnight.', 'Explore live shows', '/live-shows'],
   ['W-04', 'Brydge Club', 'Podcast', 'Ruffin Mitchener with the female founders and investors behind well-known companies.'],
   ['W-05', 'Good Job with Hanna Goefft', 'Podcast', 'A six-episode season on building a career you want.'],
-  ['W-06', 'Nickolas Natali Show', 'Podcast', 'Season 3, with listeners up 258%.', 'Read the case study', '/work/nickolas-natali'],
+  ['W-06', 'Just For Today', 'Podcast', 'Adriana Sansam on grief after losing her husband, and on moving forward.'],
 ];
 const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
 ---
@@ -31,7 +31,10 @@ const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
   </section>
   <section class="section wrap also">
     <h2>Also worked with</h2>
-    <ul>{['Creators & Coffee', 'SmartAF', 'Just For Today', 'hey, wait with Jay Moon Fields', 'JODcast', 'The Breadwinners'].map((n) => <li>{n}</li>)}</ul>
+    <ul>
+      <li><a href="/work/nickolas-natali">Nickolas Natali Show <span class="data">Case study</span></a></li>
+      {['Creators & Coffee', 'SmartAF', 'hey, wait with Jay Moon Fields', 'JODcast', 'The Breadwinners'].map((n) => <li>{n}</li>)}
+    </ul>
   </section>
   <Close slot="after" title="Your show could be next." />
 </Base>
@@ -52,5 +55,8 @@ const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
   .also { display: grid; gap: 32px var(--gap); }
   .also h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
   .also li { font-size: clamp(1.375rem, 2.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.5; color: var(--fog); }
+  .also a { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--line); transition: text-decoration-color 160ms ease; }
+  .also a .data { font-size: 0.875rem; letter-spacing: 0; vertical-align: middle; margin-left: 8px; color: var(--fog); }
+  @media (hover: hover) { .also a:hover { text-decoration-color: currentColor; } }
   @media (min-width: 900px) { .also { grid-template-columns: 5fr 7fr; } }
 </style>

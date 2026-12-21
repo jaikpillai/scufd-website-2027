@@ -275,7 +275,7 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 | 1.3 Teasers | Headline alone in a lot of black space, then the teaser row at full width. Gary Vee first. | Focus, then Cut on the row | T-01 to T-07 |
 | 1.4 Services | Two tall panels. Podcasts takes 7 columns in dusk color with a 16:9 slot. Live Shows takes 5 in indigo with a 9:16 slot. | Cut, 110ms apart | S-01, S-02 |
 | 1.5 Case study | Edge-to-edge still. Three very large figures across the bottom. Sammi's video opens from the same still. | Cut | C-01, R-01 |
-| 1.6 Reviews | Two 16:9 videos of unequal size, then three written quotes in a staggered column | None | R-02, R-03 |
+| 1.6 Reviews | Two 16:9 videos of unequal size, each with the client's quote beneath, then three written quotes in a staggered column | None | R-02, R-03 |
 | 1.7 How it works | Process video on the left stays in view while three steps pass on the right. Stacked on phones. | Cut on the video | V-01 |
 | 1.8 Questions | Heading and button left, questions right | Open and close only | None |
 | 1.9 Close | Night gives way to a full screen of Sky and Daybreak. Centered headline in Night, one dark button. | Background shifts as you scroll in | None |
@@ -305,7 +305,7 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 **Signature of this page:** one broadcast becoming many pieces. It has to use a real broadcast and the real pieces made from it.
 
 ### Work
-Large stills at varied widths in the approved order, each with show, format and one line. Hover or tap plays a preview. "Also worked with" is a plain list of names. Slots W-01 to W-06.
+Large stills at varied widths in the approved order, each with show, format and one line. Hover or tap plays a preview. "Also worked with" is a plain list of names. Only Nickolas Natali Show links, to its case study. Slots W-01 to W-06.
 
 ### Case studies
 Full-width still with the headline bottom left, figures beneath, then problem, work, result. Social Currency places four teasers beside "What we did" (T-01 to T-04). Nickolas Natali fits one screen plus two clips (N-01, N-02).
@@ -363,7 +363,7 @@ Captured live on 2026-12-20 at 1440x900 and 390x844. Screenshots are in `referen
 - The homepage opens on the S mark alone, without the white circle, as a clean transparent SVG
 - Intro inspired by the X video, opening on a dead-black frame and finished in 2.3 seconds (2.2 to 2.4), once per session through `sessionStorage`
 - Realistic 16:9 and 9:16 media slots, with client imagery added later
-- Gary Vee's teaser first. Nickolas Natali Show last among the featured shows
+- Gary Vee's teaser first. Just For Today last among the featured shows. Nickolas Natali Show moved to "Also worked with" (Hardik, 2026-12-21)
 - The studio leads. Hardik and Jai appear on About only, as equals
 - Homepage headline as written in `WEBSITE-COPY.md`
 
@@ -380,6 +380,6 @@ Captured live on 2026-12-20 at 1440x900 and 390x844. Screenshots are in `referen
 |---|---|
 | Framework and hosting | Propose one in plain English before building. Hardik must never need to code |
 | Shorter homepage headline, "Post-production for podcasts and live shows." | Suggested, never answered. Use the full headline |
-| Sammi's growth figure (1.7K to 100K+) | Use the fallback text in `WEBSITE-COPY.md` until the screenshots and her approval arrive |
+| Sammi's growth figure | "100K followers in nine months" is live, in her words. The 1.7K to 100K+ YouTube figure waits for her approval of the case study |
 | Whether clients can publish a sample episode they didn't pay for | Doesn't affect the site. Belongs in the pricing email |
 | All client media | Use labeled empty slots, as described under Media slots |

@@ -5,12 +5,12 @@ import Close from '../components/Close.astro';
 const founders = [['A-02', 'Jai Krishnan Pillai', 'Storytelling and motion graphics'], ['A-03', 'Hardik Mishra', 'Editing and quality']];
 ---
 <Base title="About the Studio | Scufd Studio"
-  description="Scufd Studio is a team of seven in India that finishes podcasts and live shows for clients in the US. Meet the studio behind 300+ podcast episodes.">
+  description="Scufd Studio is a post-production team in India that finishes podcasts and live shows for clients in the US. Meet the studio behind 300+ podcast episodes.">
   <section class="hero edge">
     <div class="frame wide-only">
       <Slot id="A-01" mode="still" fill eager />
       <div class="frame-text">
-        <h1>Seven people who finish shows for a living.</h1>
+        <h1>A team that finishes shows for a living.</h1>
         <div class="frame-foot"><p class="lead">Scufd is a post-production studio in India, working with podcasts and live shows in the US.</p></div>
       </div>
     </div>
@@ -31,6 +31,7 @@ const founders = [['A-02', 'Jai Krishnan Pillai', 'Storytelling and motion graph
       <li><strong>You get the credit.</strong> It’s your show and they’re your guests.</li>
     </ul>
     <p class="hours">We’re online until at least 1:30pm Eastern, 10:30am Pacific.</p>
+    <blockquote><p>“The communication back and forth was always really timely and really compassionate.”</p><footer>Jay Moon Fields, host of <em>hey, wait</em></footer></blockquote>
   </section>
   <Close slot="after" title="Come and meet the team." />
 </Base>
@@ -46,5 +47,6 @@ const founders = [['A-02', 'Jai Krishnan Pillai', 'Storytelling and motion graph
   .count ul { margin-top: 40px; }
   .count li { padding: 28px 0; border-top: 1px solid var(--line); font-size: clamp(1.375rem, 2.4vw, 2.25rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--fog); text-wrap: pretty; }
   .count strong { color: var(--white); font-weight: 600; }
+  .count blockquote { margin-top: clamp(48px, 6vw, 80px); }
   .hours { max-width: none; padding-top: 28px; border-top: 1px solid var(--line); }
 </style>

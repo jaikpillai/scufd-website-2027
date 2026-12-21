@@ -49,7 +49,8 @@ Marketing site for Scufd Studio, a post-production team for podcasts and live sh
 - No em dashes, buzzwords or placeholder text
 - The studio speaks as "we." Name Hardik and Jai on About only, as equals. Never say who a client will talk to
 - No prices. Never call Scufd a clipping studio
-- **Sammi's 1.7K to 100K+ figure stays off any live page** until Hardik has dated screenshots and her approval. Use the fallback text
+- **Sammi's growth:** her own words, "100K followers in nine months", are approved for the site (Hardik, 2026-12-21). The 1.7K to 100K+ YouTube figure stays off until she approves the case study. Never say we made "every episode" of *Social Currency*
+- **Testimonials are word for word.** Written quotes never name Hardik or Jai. The client videos can. Raw transcripts never go in this repo, because it is public
 
 ### Quality
 - Keyboard access, visible focus, captions, 4.5:1 text contrast, and a pause button on loops over 5 seconds

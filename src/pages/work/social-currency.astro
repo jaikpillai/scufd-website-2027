@@ -7,20 +7,20 @@ import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
 ---
 <Base title="Social Currency Podcast Case Study | Scufd Studio"
   description={ok
-    ? 'How one post-production team finished every episode of Sammi Cohen’s Social Currency, as her YouTube channel grew from 1.7K to 100K+ subscribers.'
-    : 'How one post-production team finished every episode of Sammi Cohen’s Social Currency, from the teaser to the social cuts.'}>
+    ? 'How one post-production team has finished Sammi Cohen’s Social Currency since August 2025, as her YouTube channel grew from 1.7K to 100K+ subscribers.'
+    : 'How one post-production team has finished Sammi Cohen’s Social Currency since August 2025, from the teaser to the social cuts.'}>
   <section class="hero">
     <div class="frame wide-only">
       <Slot id="C-01" mode="still" fill eager />
       <div class="frame-text">
-        <h1>One team behind every episode of Social Currency</h1>
+        <h1>One team behind Social Currency since August 2025</h1>
         <p class="who">Social Currency with Sammi Cohen <span class="data">Podcast</span></p>
       </div>
     </div>
   </section>
   <section class="wrap nums">
     <ul class="figures three">
-      {ok ? <li><b>1.7K to 100K+</b><span>YouTube subscribers, August 2025 to March 2026</span></li> : <li><b>Every</b><span>episode since August 2025</span></li>}
+      {ok ? <li><b>1.7K to 100K+</b><span>YouTube subscribers, August 2025 to March 2026</span></li> : <li><b>100K</b><span>followers in nine months</span></li>}
       <li><b>60+</b><span>episodes finished</span></li>
       <li><b>0</b><span>missed uploads</span></li>
     </ul>
@@ -32,7 +32,7 @@ import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
   <section class="section wrap did">
     <div class="did-text">
       <h2>One team took over all of it.</h2>
-      <p class="lead">We started in August 2025. The first episode was with Pinterest CEO Bill Ready, and we’ve finished every episode since.</p>
+      <p class="lead">We started in August 2025. Our first episode was with Pinterest CEO Bill Ready, and we’ve edited the main podcast ever since.</p>
       <ol>
         <li><h3><span class="step-n">01</span> Teasers</h3><p>A trailer of about a minute for each episode, built around its strongest moment.</p></li>
         <li><h3><span class="step-n">02</span> Full episodes</h3><p>Edited, mixed and sound designed by the same team every time.</p></li>
@@ -45,17 +45,18 @@ import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
       ))}
     </div>
   </section>
-  {ok && <section class="section wrap result">
-    <h2>1.7K to 100K+ in about seven months.</h2>
-    <ul class="figures"><li><b>1.7K</b></li><li><b>100K+</b></li></ul>
+  <section class="section wrap result">
+    {ok ? <h2>1.7K to 100K+ in about seven months.</h2> : <h2>100K followers in nine months.</h2>}
+    {ok ? <ul class="figures"><li><b>1.7K</b></li><li><b>100K+</b></li></ul> : <ul class="figures"><li><b>100K</b></li></ul>}
     <p class="lead">Sammi’s ideas, guests and short-form videos drove that growth. We helped by having every release ready on time.</p>
-  </section>}
+    <blockquote><p>“We had 100,000 followers in nine months from when we started working together.”</p><footer>Sammi Cohen, host of <em>Social Currency</em></footer></blockquote>
+  </section>
   <section class="section wrap next">
     <h2 class="display" data-rise>Then came a live show.</h2>
     <p class="lead">When Sammi launched Social Commerce Network, our team took on its post-production too.</p>
     <Button href="/live-shows" kind="secondary">Explore live shows</Button>
   </section>
-  <section class="section wrap"><figure><div data-cut><Slot id="R-01" mode="player" /></div><figcaption class="cap">Sammi Cohen, host of <em>Social Currency</em></figcaption></figure></section>
+  <section class="section wrap"><figure><div data-cut><Slot id="R-01" mode="player" /></div><figcaption class="cap"><p class="vq">“They make me look good and they make my life easier.”</p>Sammi Cohen, host of <em>Social Currency</em></figcaption></figure></section>
   <Close slot="after" title="Ready to hand over the edit?" />
 </Base>
 <style>
@@ -72,6 +73,9 @@ import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
   .did-media figcaption { margin-top: 12px; color: var(--fog); }
   @media (min-width: 1024px) { .did { grid-template-columns: 6fr 6fr; column-gap: clamp(24px, 6vw, 96px); } .did-text { position: sticky; top: calc(var(--head) + 32px); align-self: start; } }
   .result .figures { grid-template-columns: 1fr 1fr; margin: 40px 0 28px; }
+  .result .figures:has(li:only-child) { grid-template-columns: 1fr; }
+  .result blockquote { margin-top: clamp(40px, 5vw, 64px); }
+  .vq { color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; text-indent: -0.42em; padding-left: 0.42em; max-width: 46ch; margin: 6px 0 10px; }
   .next h2 { max-width: 7em; } .next .lead { margin: 28px 0; max-width: 44ch; }
   .cap { margin-top: 14px; color: var(--fog); font-size: 1rem; }
 </style>

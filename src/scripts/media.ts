@@ -46,6 +46,17 @@ const near = new IntersectionObserver((es) => es.forEach((e) => {
   near.unobserve(e.target);
 }), { rootMargin: '400px' });
 
+// Only one video is ever heard. When one starts making sound, the others are muted, and players pause.
+function hush(except: HTMLVideoElement) {
+  document.querySelectorAll<HTMLVideoElement>('video').forEach((o) => {
+    if (o === except || o.muted || o.paused) return;
+    o.muted = true;
+    if (o.closest('.slot')?.getAttribute('data-mode') === 'player') o.pause();
+  });
+}
+document.addEventListener('play', (e) => { const v = e.target as HTMLVideoElement; if (!v.muted) hush(v); }, true);
+document.addEventListener('volumechange', (e) => { const v = e.target as HTMLVideoElement; if (!v.muted && !v.paused) hush(v); }, true);
+
 export function withSound(s: Element) {
   const v = videoOf(s);
   if (!v) return;

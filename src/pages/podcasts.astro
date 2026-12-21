@@ -54,14 +54,15 @@ const faq: [string, string][] = [
     <div>
       <div><p class="lead">Before Scufd, Sammi Cohen worked with three or four freelancers to get <em>Social Currency</em> out. Now one team handles the whole episode, with one point of contact.</p>
       <Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
-      <blockquote><p>“Their team consistently (and quickly) delivers top-tier editing services.”</p><footer>Deanna C., Trustpilot</footer></blockquote>
+      <blockquote><p>“I was managing timelines, explaining my style and chasing down revisions. I felt like I was project managing more than creating.”</p><footer>Sammi Cohen, host of <em>Social Currency</em></footer></blockquote>
     </div>
   </section>
 
   <section class="section first-ep">
     <div class="wrap">
-      <h2 class="display">Like the first episode, or don’t pay for it.</h2>
-      <div><p>Start with one. If you like it, it becomes the first of your four.</p><Button href="/book" kind="dark">Book a call</Button></div>
+      <h2 class="display">Try one episode. Pay only if you like it.</h2>
+      <div><p>If you do, it counts as the first of your four.</p><Button href="/book" kind="dark">Book a call</Button></div>
+      <blockquote><p>“I’m a bit of a control freak about my content. So handing off my editing wasn’t an easy decision for me. Nine months in, it is one of the best calls I’ve ever made.”</p><footer>Sammi Cohen, host of <em>Social Currency</em></footer></blockquote>
     </div>
   </section>
 
@@ -69,9 +70,10 @@ const faq: [string, string][] = [
     <h2 data-rise>For hosts with an audience to look after.</h2>
     <ul class="lead"><li>You already have a following, or a business the show supports.</li><li>You release weekly, or plan to.</li><li>You want post-production off your plate completely.</li></ul>
     <p>New shows are welcome too.</p>
+    <blockquote><p>“If you’re looking for the cheapest price on the block, then they are not for you. They are not the cheapest because they focus on excellence.”</p><footer>Seth Kniep, founder of Enduring Legacy Mentors</footer></blockquote>
   </section>
 
-  <section class="section wrap"><figure><div data-cut><Slot id="R-02" mode="player" /></div><figcaption>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure></section>
+  <section class="section wrap"><figure><div data-cut><Slot id="R-02" mode="player" /></div><figcaption><div class="jq"><p>“They were able to listen to my episodes and pull out the most interesting or salient parts without me having to coach them at all.”</p><p>“They made a really cool animated intro and they were able to create more interesting visuals during the episodes so that people watching on YouTube had something a lot more compelling to watch.”</p></div>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure></section>
 
   <Faq items={faq} />
   <Close slot="after" title="Got an episode ready to edit?" />
@@ -100,7 +102,14 @@ const faq: [string, string][] = [
   .first-ep .wrap { min-height: min(92svh, 900px); padding-block: clamp(72px, 9vw, 128px); display: flex; flex-direction: column; justify-content: space-between; gap: 56px; }
   .first-ep h2 { max-width: 8.5em; font-size: clamp(2.75rem, 8vw, 8rem); }
   .first-ep .wrap > div { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
-  .first-ep p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; max-width: 32ch; }
+  .first-ep blockquote p { font-size: clamp(1.25rem, 1.8vw, 1.625rem); max-width: 36ch; }
+  .first-ep blockquote footer { color: rgb(10 10 12 / 0.78); }
+  .who blockquote { margin-top: clamp(48px, 6vw, 88px); }
+  @media (min-width: 900px) { .who blockquote { margin-left: 41.6%; } }
+  .jq { display: grid; gap: 20px var(--gap); margin: 8px 0 16px; color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; }
+  .jq p { text-indent: -0.42em; padding-left: 0.42em; max-width: 46ch; }
+  @media (min-width: 900px) { .jq { grid-template-columns: 1fr 1fr; } }
+  .first-ep > .wrap > div p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; max-width: 32ch; }
   .who h2 { max-width: 10em; }
   .who ul { margin: 36px 0 28px; display: grid; gap: 10px; color: var(--fog); }
   @media (min-width: 900px) { .who ul, .who > p { margin-left: 41.6%; } }

@@ -8,7 +8,6 @@ import Teaser from '../components/Teaser.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
 import Icon from '../components/Icon.astro';
-import { SAMMI_FIGURE_APPROVED } from '../data/site';
 
 const SC = 'Social Currency', TYT = 'Take Your Time';
 const teasers = [
@@ -19,7 +18,7 @@ const teasers = [
 const faq: [string, string][] = [
   ['What does it cost?', 'It depends on what your show needs. You get a price range on the call and an itemized breakdown by email a few hours later.'],
   ['Is my show a good fit?', 'We do our best work on ongoing shows that support a business or an audience you already have. If the podcast has to pay for itself from the first episode, we’re probably not the right choice yet.'],
-  ['What if I don’t like the edit?', 'Podcasts start with one episode. If you like it, it becomes the first of your four. If you don’t, you don’t pay for it.'],
+  ['What if I don’t like the edit?', 'Try one episode, and pay only if you like it. If you do, it counts as the first of your four.'],
   ['Will the time difference be a problem?', 'It shouldn’t be. Files, feedback and messages all run in writing, and we’re online until at least 1:30pm Eastern, 10:30am Pacific.'],
 ];
 ---
@@ -103,16 +102,15 @@ const faq: [string, string][] = [
     </div>
     <div class="case-text wrap">
       <div class="case-head">
-        <h2>One team behind every episode.</h2>
+        <h2>One team behind Social Currency since August 2025.</h2>
         <div><p>Social Currency with Sammi Cohen</p><Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
       </div>
       <ul class="figures three">
-        {SAMMI_FIGURE_APPROVED
-          ? <li><b>1.7K to 100K+</b><span>YouTube subscribers in about seven months</span></li>
-          : <li><b>Every</b><span>episode since the first</span></li>}
+        <li><b>100K</b><span>followers in nine months</span></li>
         <li><b>60+</b><span>episodes finished</span></li>
         <li><b>0</b><span>missed uploads</span></li>
       </ul>
+      <blockquote class="case-q"><p>“Now I send over the raw footage and it comes back sharper than I pictured it.”</p><footer>Sammi Cohen, host of <em>Social Currency</em></footer></blockquote>
     </div>
     <dialog class="theatre" id="sammi" aria-label="Sammi Cohen’s testimonial">
       <button type="button" data-close aria-label="Close video"><Icon name="close" /></button>
@@ -122,8 +120,8 @@ const faq: [string, string][] = [
 
   <section class="section wrap reviews">
     <h2>What clients say</h2>
-    <figure class="v1"><Slot id="R-02" mode="player" /><figcaption>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure>
-    <figure class="v2"><Slot id="R-03" mode="player" /><figcaption>Seth Kniep, JODcast and Enduring Legacy Mentors</figcaption></figure>
+    <figure class="v1"><Slot id="R-02" mode="player" /><figcaption><p class="vq">“Once we started working together, I never once had to tell them a clip wasn’t good enough and that they had to find a new one. I never worried about the episodes getting out on time.”</p>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure>
+    <figure class="v2"><Slot id="R-03" mode="player" /><figcaption><p class="vq">“I built a $50 million company, and a huge part of what we did was video production. I have worked with over 20 different video editors in the last ten years, and I can tell you right now, hands down, Scufd Studio.”</p>Seth Kniep, founder of Enduring Legacy Mentors</figcaption></figure>
     <blockquote class="q1"><p>“I previously hired freelance editors for one-off projects on various sites, but they always fell short. Scufd Studio is now my go-to for any editing project.”</p><footer>Tyler McMurray, Trustpilot</footer></blockquote>
     <blockquote class="q2"><p>“I’m just one person wearing all the hats, so having them jump in and handle my podcast... felt like a huge weight lifted.”</p><footer>Puneet Datta, Trustpilot</footer></blockquote>
     <blockquote class="q3"><p>“I’ve sent footage off for editing to dozens of video editors over the years, and Scufd studios was the first one to use creativity and artistry to elevate our image.”</p><footer>Dance Houston, Trustpilot</footer></blockquote>
@@ -214,6 +212,8 @@ const faq: [string, string][] = [
   .reviews { display: grid; gap: 40px var(--gap); }
   figure :global(.slot) { margin-bottom: 14px; }
   figcaption { color: var(--fog); font-size: 1rem; }
+  .vq { color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; text-indent: -0.42em; padding-left: 0.42em; max-width: 46ch; margin: 20px 0 12px; }
+  .case-q { max-width: 40ch; }
   @media (min-width: 900px) {
     .reviews { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 72px; }
     .reviews h2 { grid-column: 1 / -1; margin-bottom: -24px; }

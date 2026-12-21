@@ -21,7 +21,7 @@ Drop the file into `Assets/media/` with its slot number first. The site picks it
 - Run `npm run media` to see which slots are filled and which are empty.
 
 ## Sammi's growth figure
-The 1.7K to 100K+ figure is switched off and the approved fallback text is showing. Once the dated screenshots and her approval are in, change `SAMMI_FIGURE_APPROVED` to `true` in `src/data/site.ts`.
+The site shows Sammi's own words, "100K followers in nine months". The 1.7K to 100K+ YouTube figure on the case study is switched off. Once she approves the case study, change `SAMMI_FIGURE_APPROVED` to `true` in `src/data/site.ts`.
 
 ## For whoever works on the code
 - Astro builds plain HTML pages. GSAP handles scroll motion. `npm run build` writes the finished site to `dist/`.

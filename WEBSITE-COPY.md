@@ -134,13 +134,18 @@ Button: **Explore live shows**
 
 Social Currency with Sammi Cohen
 
-## One team behind every episode.
+## One team behind Social Currency since August 2025.
 
-- **1.7K to 100K+** YouTube subscribers in about seven months
+- **100K** followers in nine months
 - **60+** episodes finished
 - **0** missed uploads
 
+> "Now I send over the raw footage and it comes back sharper than I pictured it."
+> Sammi Cohen, host of *Social Currency*
+
 Button: **Read the case study**
+
+The first figure is Sammi's own, from her testimonial video. The 1.7K to 100K+ YouTube figure stays off the homepage.
 
 ### 1.6 Reviews
 **Layout:** Two testimonial videos, then three written reviews as real text.
@@ -149,9 +154,13 @@ Button: **Read the case study**
 
 ## What clients say
 
-**Video captions**
-- Jay Moon Fields, host of *hey, wait*
-- Seth Kniep, JODcast and Enduring Legacy Mentors
+**Video cards**
+
+> "Once we started working together, I never once had to tell them a clip wasn't good enough and that they had to find a new one. I never worried about the episodes getting out on time."
+> Jay Moon Fields, host of *hey, wait*
+
+> "I built a $50 million company, and a huge part of what we did was video production. I have worked with over 20 different video editors in the last ten years, and I can tell you right now, hands down, Scufd Studio."
+> Seth Kniep, founder of Enduring Legacy Mentors
 
 > "I previously hired freelance editors for one-off projects on various sites, but they always fell short. Scufd Studio is now my go-to for any editing project."
 > Tyler McMurray, Trustpilot
@@ -192,7 +201,7 @@ It depends on what your show needs. You get a price range on the call and an ite
 We do our best work on ongoing shows that support a business or an audience you already have. If the podcast has to pay for itself from the first episode, we're probably not the right choice yet.
 
 **What if I don't like the edit?**
-Podcasts start with one episode. If you like it, it becomes the first of your four. If you don't, you don't pay for it.
+Try one episode, and pay only if you like it. If you do, it counts as the first of your four.
 
 **Will the time difference be a problem?**
 It shouldn't be. Files, feedback and messages all run in writing, and we're online until at least 1:30pm Eastern, 10:30am Pacific.
@@ -285,17 +294,22 @@ Before Scufd, Sammi Cohen worked with three or four freelancers to get *Social C
 
 Button: **Read the case study**
 
-> "Their team consistently (and quickly) delivers top-tier editing services."
-> Deanna C., Trustpilot
+> "I was managing timelines, explaining my style and chasing down revisions. I felt like I was project managing more than creating."
+> Sammi Cohen, host of *Social Currency*
+
+Trimmed: "really" removed from the second sentence.
 
 ### 2.5 First episode
 **Layout:** Full-width band in the accent color.
 
 **Copy**
 
-## Like the first episode, or don't pay for it.
+## Try one episode. Pay only if you like it.
 
-Start with one. If you like it, it becomes the first of your four.
+If you do, it counts as the first of your four.
+
+> "I'm a bit of a control freak about my content. So handing off my editing wasn't an easy decision for me. Nine months in, it is one of the best calls I've ever made."
+> Sammi Cohen, host of *Social Currency*
 
 Button: **Book a call**
 
@@ -310,10 +324,17 @@ You already have a following, or a business the show supports. You release weekl
 
 New shows are welcome too.
 
+> "If you're looking for the cheapest price on the block, then they are not for you. They are not the cheapest because they focus on excellence."
+> Seth Kniep, founder of Enduring Legacy Mentors
+
 ### 2.7 Client video
 **Layout:** Full-width player.
 
 **Copy**
+
+> "They were able to listen to my episodes and pull out the most interesting or salient parts without me having to coach them at all."
+
+> "They made a really cool animated intro and they were able to create more interesting visuals during the episodes so that people watching on YouTube had something a lot more compelling to watch."
 
 Jay Moon Fields, host of *hey, wait*
 
@@ -491,19 +512,18 @@ Ruffin Mitchener with the female founders and investors behind well-known compan
 Podcast
 A six-episode season on building a career you want.
 
-**Nickolas Natali Show**
+**Just For Today**
 Podcast
-Season 3, with listeners up 258%.
-Button: **Read the case study**
+Adriana Sansam on grief after losing her husband, and on moving forward.
 
 ### 4.3 Also worked with
-**Layout:** A plain list of names. Nothing to click.
+**Layout:** A plain list of names. Only Nickolas Natali Show is a link, to its case study.
 
 **Copy**
 
 ## Also worked with
 
-Creators & Coffee, SmartAF, Just For Today, hey, wait with Jay Moon Fields, JODcast, The Breadwinners
+Nickolas Natali Show, Creators & Coffee, SmartAF, hey, wait with Jay Moon Fields, JODcast, The Breadwinners
 
 ### 4.4 Final call to action
 **Copy**
@@ -517,7 +537,7 @@ Button: **Book a call**
 # 5. Case Study: Social Currency
 
 **Page title:** Social Currency Podcast Case Study | Scufd Studio
-**Search description:** How one post-production team finished every episode of Sammi Cohen's Social Currency, as her YouTube channel grew from 1.7K to 100K+ subscribers.
+**Search description:** How one post-production team has finished Sammi Cohen's Social Currency since August 2025, from the teaser to the social cuts.
 
 ### 5.1 Opening
 **Layout:** Full-width still of Sammi. Tag and headline at the bottom left, three figures beneath.
@@ -526,9 +546,9 @@ Button: **Book a call**
 
 Social Currency with Sammi Cohen | Podcast
 
-# One team behind every episode of Social Currency
+# One team behind Social Currency since August 2025
 
-- **1.7K to 100K+** YouTube subscribers, August 2025 to March 2026
+- **100K** followers in nine months
 - **60+** episodes finished
 - **0** missed uploads
 
@@ -546,7 +566,7 @@ Sammi Cohen had the voice, the point of view and the guests. Getting each episod
 
 ## One team took over all of it.
 
-We started in August 2025. The first episode was with Pinterest CEO Bill Ready, and we've finished every episode since.
+We started in August 2025. Our first episode was with Pinterest CEO Bill Ready, and we've edited the main podcast ever since.
 
 **01 Teasers**
 A trailer of about a minute for each episode, built around its strongest moment.
@@ -562,9 +582,14 @@ Short moments from each conversation, ready to post.
 
 **Copy**
 
-## 1.7K to 100K+ in about seven months.
+## 100K followers in nine months.
 
 Sammi's ideas, guests and short-form videos drove that growth. We helped by having every release ready on time.
+
+> "We had 100,000 followers in nine months from when we started working together."
+> Sammi Cohen, host of *Social Currency*
+
+When the dated screenshots are in and Sammi approves the page, this section can switch to **1.7K to 100K+** YouTube subscribers, August 2025 to March 2026.
 
 ### 5.5 What came next
 **Copy**
@@ -579,6 +604,8 @@ Button: **Explore live shows**
 **Layout:** Full-width player.
 
 **Copy**
+
+> "They make me look good and they make my life easier."
 
 Sammi Cohen, host of *Social Currency*
 
@@ -620,14 +647,14 @@ Button: **Book a call**
 # 7. About
 
 **Page title:** About the Studio | Scufd Studio
-**Search description:** Scufd Studio is a team of seven in India that finishes podcasts and live shows for clients in the US. Meet the studio behind 300+ podcast episodes.
+**Search description:** Scufd Studio is a post-production team in India that finishes podcasts and live shows for clients in the US. Meet the studio behind 300+ podcast episodes.
 
 ### 7.1 Opening
 **Layout:** The photo of the team at work, full width, with the headline over it.
 
 **Copy**
 
-# Seven people who finish shows for a living.
+# A team that finishes shows for a living.
 
 Scufd is a post-production studio in India, working with podcasts and live shows in the US.
 
@@ -668,6 +695,9 @@ Editing and quality
 
 We're online until at least 1:30pm Eastern, 10:30am Pacific.
 
+> "The communication back and forth was always really timely and really compassionate."
+> Jay Moon Fields, host of *hey, wait*
+
 ### 7.5 Final call to action
 **Copy**
 
@@ -700,7 +730,7 @@ A full breakdown follows by email within a few hours.
 
 **Open now:** room for two new podcasts or one new live show.
 
-Podcasts are planned in blocks of four episodes. If you don't like the first one, you don't pay for it.
+Podcasts are planned in blocks of four episodes. Try the first one, and pay only if you like it.
 
 Prefer email? Send a link to your show to hello@scufdstudio.com. We usually reply within a day.
 
@@ -741,7 +771,7 @@ Is there an episode or broadcast you'd like to talk through? Reply to this email
 | 0:31 | Tracker, then a Frame.io comment being typed | "Your files live in one tracker. If you want a change, comment on the frame. Two rounds are included." |
 | 0:41 | SCN broadcast, then a grid of finished pieces | "Live shows come back overnight. When Social Commerce Network launched, we delivered fifteen or more pieces for every show day." |
 | 0:53 | Team at work | "It's one team for the whole show, so you can stop managing editors." |
-| 1:00 | Finished episode playing | "Start with one podcast episode. If you don't like it, you don't pay for it." |
+| 1:00 | Finished episode playing | "Try one podcast episode, and pay only if you like it." |
 | 1:07 | Logo and button | "Book a call. You'll leave with a price range." |
 
 ---
@@ -769,19 +799,19 @@ Is there an episode or broadcast you'd like to talk through? Reply to this email
 # INTERNAL: Before You Publish
 
 ### Social Currency growth figure
-**The 1.7K to 100K+ figure can't go live until you have the dated screenshots and Sammi has approved the page.** If the site launches first, make these swaps:
+- **Live now:** "100K followers in nine months." These are Sammi's own words from her testimonial video, approved by Hardik on 2026-12-21.
+- **Still held back:** "1.7K to 100K+ YouTube subscribers, August 2025 to March 2026." Hardik has the dated screenshots. It goes live once Sammi approves the case study (switch `SAMMI_FIGURE_APPROVED` in `src/data/site.ts`).
+- Never say "every episode" of *Social Currency*. Another editor made the solo episodes. We joined in August 2025, about 10 to 12 episodes in, and edit the main podcast.
 
-| Where | Change |
-|---|---|
-| Home 1.5, first figure | **Every** episode since the first |
-| Case study 5.1, first figure | **Every** episode since August 2025 |
-| Case study 5.4 | Remove the section |
-| Case study search description | How one post-production team finished every episode of Sammi Cohen's Social Currency, from the teaser to the social cuts. |
+### Testimonials
+- Quotes are word for word. Only filler words may be trimmed, and each trim is noted next to the quote.
+- Written quotes never name Hardik or Jai. The videos can, because the clients recorded them that way.
+- Antonio Corsi, Marketing Director at North Creative, has a video ready. It isn't placed yet: his work was website and screen videos, not podcasts or live shows.
+- Full transcripts stay out of this repo. The repo is public.
 
 ### Please confirm
 | Item | What I did |
 |---|---|
-| Seth's surname | Used "Seth Kniep," from his Trustpilot review |
 | Sammi's earlier freelancers and "0 missed uploads" | It's her story, so include both in what she approves |
 | "Editing and quality" and "Storytelling and motion graphics" | Kept your and Jai's lines equal in length and weight. Check with Jai |
 
@@ -793,7 +823,7 @@ Is there an episode or broadcast you'd like to talk through? Reply to this email
 ### Files needed
 1. Sammi's dated screenshots
 2. Original teaser files, with Gary Vee first
-3. Testimonial videos: Sammi, Jay Moon Fields, Seth
+3. Testimonial videos with caption files: Sammi, Jay Moon Fields, Seth, Antonio Corsi
 4. One SCN segment and the pieces made from it
 5. Portraits of Jai and Hardik in the same style, plus a team photo
 6. Show logos
@@ -801,7 +831,7 @@ Is there an episode or broadcast you'd like to talk through? Reply to this email
 
 ### Keep current
 - **Open slots (8.1):** update whenever one fills. It has to be true.
-- **First-episode offer:** appears in 1.8, 2.5, 8.1, the Podcasts search description and the video.
+- **First-episode offer:** "Try one episode. Pay only if you like it." Appears in 1.8, 2.5, 8.1, the Podcasts search description and the video.
 - **Seven days:** appears on Home, Podcasts and in the video. Change all of them if you move to 10.
 - **Live delivery:** say "overnight" or "by morning," never an hour count. SCN's window can reach 15.5 hours.
 - **On the current site today:** the Social Commerce Network page still says "30+ daily deliverables" and "14-hour turnaround." Correct it now.

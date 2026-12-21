@@ -39,9 +39,10 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 | [ ] | S-01 | Podcasts panel loop | 16:9 | 6 to 8 seconds, silent, multicam interview | A |
 | [ ] | S-02 | Live Shows panel loop | 9:16 | 6 to 8 seconds, silent, an SCN reel | A |
 | [ ] | C-01 | Sammi on the *Social Currency* set | 16:9 | Still, 2400px or wider. Leave space along the bottom for figures | A |
-| [ ] | R-01 | Testimonial: Sammi Cohen | 16:9 | Full video with sound. Tell me if it was shot vertically | A |
-| [ ] | R-02 | Testimonial: Jay Moon Fields | 16:9 | Full video with sound. Also used on Podcasts | A |
-| [ ] | R-03 | Testimonial: Seth Kniep | 16:9 | Full video with sound | B |
+| [ ] | R-01 | Testimonial: Sammi Cohen | 16:9 | Full video with sound, plus a caption file. Tell me if it was shot vertically | A |
+| [ ] | R-02 | Testimonial: Jay Moon Fields | 16:9 | Full video with sound, plus a caption file. Also used on Podcasts | A |
+| [ ] | R-03 | Testimonial: Seth Kniep, founder of Enduring Legacy Mentors | 16:9 | Full video with sound, plus a caption file | B |
+| [ ] | R-04 | Testimonial: Antonio Corsi, North Creative | 16:9 | Video ready. Not placed on a page yet | B |
 | [ ] | V-01 | "How we work" video | 16:9 | About 75 seconds. Script is in `WEBSITE-COPY.md`, section 9 | B |
 
 ### Show logos
@@ -85,7 +86,7 @@ SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
 | [ ] | W-03 | Social Commerce Network | 16:9 | Same | A |
 | [ ] | W-04 | Brydge Club | 16:9 | Same | A |
 | [ ] | W-05 | Good Job with Hanna Goefft | 16:9 | Same | A |
-| [ ] | W-06 | Nickolas Natali Show | 16:9 | Same | A |
+| [ ] | W-06 | Just For Today | 16:9 | Same | A |
 | [ ] | N-01, N-02 | Two Nickolas Natali Show clips | 16:9 or 9:16 | From Season 3 | B |
 
 ## About
