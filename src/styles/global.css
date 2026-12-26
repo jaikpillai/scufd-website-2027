@@ -151,7 +151,7 @@ p { max-width: 60ch; text-wrap: pretty; }
 .ctl button:disabled { opacity: 0.5; }
 .ctl .time { margin-right: auto; padding-left: 2px; }
 .ctl [data-a='cc'][aria-pressed='true'] { background: var(--white); color: var(--night); }
-@container (max-width: 240px) { .ctl .time { display: none; } .ctl button { flex: 1 1 0; width: auto; } }
+@container (max-width: 240px) { .ctl .time { display: none; } .ctl button { flex: 1 1 20%; width: auto; } }
 .seek { appearance: none; flex: 0 0 calc(100% - 20px); margin: 0 10px; height: 16px; background: none; cursor: pointer; --p: 0%; }
 .seek:disabled { cursor: default; }
 .seek::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #fff var(--p), rgb(255 255 255 / 0.35) var(--p)); }

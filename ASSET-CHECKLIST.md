@@ -14,6 +14,10 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 
 ---
 
+**Show order:** Social Currency, Take Your Time, Good Job!, then the rest. Tables follow the order on the page, so slot numbers can look out of sequence. Hosting for each video is listed in `src/data/videos.ts`.
+
+---
+
 ## Start with these five
 1. H-01 and H-02, the hero cut in both shapes
 2. T-01, the original Gary Vee teaser
@@ -30,12 +34,14 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 | [ ] | H-01 | Hero cut for desktop, opening on Gary Vee | 16:9 | 12 to 15 seconds, works silently, loops cleanly. Use wide episode footage, not a cropped vertical teaser. Keep the lower left calm, because the headline sits there | A |
 | [ ] | H-02 | Hero cut for phones | 9:16 | 12 to 15 seconds. Can come straight from the Gary Vee teaser. Keep the lower half calm | A |
 | [ ] | T-01 | Teaser: Gary Vee, *Social Currency* | 9:16 | Full teaser with sound, 1:05 | A |
+| [ ] | T-06 | Teaser: Bobbi Brown, *Take Your Time* | 9:16 | Full teaser with sound | A |
+| [ ] | T-08 | Teaser: Anna Mackenzie, *Good Job!* | 9:16 | Full teaser with sound, plus a caption file. Also used on Podcasts | A |
 | [ ] | T-02 | Teaser: Evan Spiegel, *Social Currency* | 9:16 | Full teaser with sound, 1:14 | A |
-| [ ] | T-03 | Teaser: Jim McKelvey, *Social Currency* | 9:16 | Full teaser with sound, 0:57 | A |
-| [ ] | T-04 | Teaser: Dan Clancy, *Social Currency* | 9:16 | Full teaser with sound, 1:08 | A |
-| [ ] | T-05 | Teaser: Dianna Cohen, *Social Currency* | 9:16 | Full teaser with sound, 1:04 | B |
-| [ ] | T-06 | Teaser: Bobbi Brown, *Take Your Time* | 9:16 | Full teaser with sound | B |
-| [ ] | T-07 | Teaser: David and Kavi Moltz, *Take Your Time* | 9:16 | Full teaser with sound | B |
+| [ ] | T-07 | Teaser: David and Kavi Moltz, *Take Your Time* | 9:16 | Full teaser with sound | A |
+| [ ] | T-09 | Teaser: Deepica Mutyala, *Good Job!* | 9:16 | Full teaser with sound, plus a caption file. Also used on Podcasts | A |
+| [ ] | T-03 | Teaser: Jim McKelvey, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 0:57 | A |
+| [ ] | T-04 | Teaser: Dan Clancy, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:08 | A |
+| [ ] | T-05 | Teaser: Dianna Cohen, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:04 | A |
 | [ ] | S-01 | Podcasts panel loop | 16:9 | 6 to 8 seconds, silent, multicam interview | A |
 | [ ] | S-02 | Live Shows panel loop | 9:16 | 6 to 8 seconds, silent, an SCN reel | A |
 | [ ] | C-01 | Sammi on the *Social Currency* set | 16:9 | Still, 2400px or wider. Leave space along the bottom for figures | A |
@@ -52,9 +58,10 @@ SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
 |---|---|---|---|
 | [ ] | LOGO-01 | Social Currency | A |
 | [ ] | LOGO-02 | Take Your Time | A |
-| [ ] | LOGO-03 | Social Commerce Network | A |
+| [ ] | LOGO-05 | Good Job! | A |
 | [ ] | LOGO-04 | Brydge Club | A |
-| [ ] | LOGO-05 | Good Job with Hanna Goefft | A |
+| [ ] | LOGO-03 | Social Commerce Network | A |
+| [ ] | LOGO-07 | Just For Today | A |
 | [ ] | LOGO-06 | Nickolas Natali Show | A |
 
 ## Podcasts
@@ -62,10 +69,10 @@ SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
 | Done | Slot | What it is | Shape | Details | Priority |
 |---|---|---|---|---|---|
 | [ ] | P-01 | Hero loop from a finished episode | 16:9 | 10 to 15 seconds, silent | A |
-| [ ] | P-02 | Teaser example | 16:9 | 6 to 10 seconds. A Brydge Club teaser is ideal, since those are already widescreen | A |
+| [ ] | P-02 | Teaser example | 16:9 | 6 to 10 seconds. A Brydge Club teaser, since those are already widescreen | A |
 | [ ] | P-03 | Multicam edit example | 16:9 | 6 to 10 seconds with several camera switches | A |
 | [ ] | P-04 | Audio before and after | Audio | The same 10 seconds raw and mastered. I'll build the visual from the real sound | B |
-| [ ] | P-05 | Guest intro example | 16:9 | 5 to 10 seconds | A |
+| [ ] | P-05 | Guest intro from *Good Job!* | 16:9 | 5 to 10 seconds. Any of the six guests | A |
 | [ ] | P-06 | Four clips from one episode | 9:16 | Four files, 5 seconds each | A |
 | [ ] | P-07 | Shared tracker screenshot | 16:9 | Use a sample show, or remove client names, links and private notes | B |
 
@@ -83,9 +90,9 @@ SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
 |---|---|---|---|---|---|
 | [ ] | W-01 | Social Currency | 16:9 | Still plus a 6 second silent preview | A |
 | [ ] | W-02 | Take Your Time | 16:9 | Same | A |
-| [ ] | W-03 | Social Commerce Network | 16:9 | Same | A |
+| [ ] | W-05 | Good Job! with Hanna Goefft | 16:9 | Same | A |
 | [ ] | W-04 | Brydge Club | 16:9 | Same | A |
-| [ ] | W-05 | Good Job with Hanna Goefft | 16:9 | Same | A |
+| [ ] | W-03 | Social Commerce Network | 16:9 | Same | A |
 | [ ] | W-06 | Just For Today | 16:9 | Same | A |
 | [ ] | N-01, N-02 | Two Nickolas Natali Show clips | 16:9 or 9:16 | From Season 3 | B |
 

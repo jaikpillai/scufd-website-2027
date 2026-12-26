@@ -4,6 +4,8 @@ import Slot from '../components/Slot.astro';
 import Button from '../components/Button.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
+import { homeTeasers } from '../data/videos';
+const goodJob = homeTeasers.filter((t) => t.show === 'Good Job!');
 const faq: [string, string][] = [
   ['How do packages work?', 'We plan in blocks of four episodes. On a weekly schedule, that’s your whole month.'],
   ['How fast is it?', 'Seven days for the episode and everything that comes with it.'],
@@ -40,6 +42,18 @@ const faq: [string, string][] = [
     </div>
   </section>
 
+  <section class="section wrap gj">
+    <div class="gj-text">
+      <h2>Six conversations, each cut to its own pace.</h2>
+      <p class="lead">On <em>Good Job!</em>, Hanna Goefft talks to a beauty founder, a chef, an investor and a career coach about how they got there. Each one needed its own rhythm and its own opening minute.</p>
+      <p>A six-episode series with Robert Half.</p>
+      <Button href="/work" kind="secondary">See all our work</Button>
+    </div>
+    <div class="gj-media" data-cut>
+      {goodJob.map(({ slot, who }) => <figure><Slot id={slot} mode="player" /><figcaption>{who.replace(/,$/, '')}</figcaption></figure>)}
+    </div>
+  </section>
+
   <section class="section wrap addons">
     <h2>Add what you need</h2>
     <div>
@@ -52,7 +66,7 @@ const faq: [string, string][] = [
   <section class="section wrap one">
     <h2 data-rise>Stop managing editors.</h2>
     <div>
-      <div><p class="lead">Before Scufd, Sammi Cohen worked with three or four freelancers to get <em>Social Currency</em> out. Now one team handles the whole episode, with one point of contact.</p>
+      <div><p class="lead">One team handles the edit, the sound, the teaser and the clips, with one point of contact.</p>
       <Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
       <blockquote><p>“I was managing timelines, explaining my style and chasing down revisions. I felt like I was project managing more than creating.”</p><footer>Sammi Cohen, host of <em>Social Currency</em></footer></blockquote>
     </div>
@@ -90,6 +104,11 @@ const faq: [string, string][] = [
     .inc { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 88px; align-items: end; }
     .t1 { grid-column: span 8; } .t2 { grid-column: span 4; } .t3 { grid-column: span 5; } .t4 { grid-column: span 7; } .t5 { grid-column: span 7; } .t6 { grid-column: span 5; }
   }
+  .gj { display: grid; gap: 48px var(--gap); }
+  .gj-text { display: grid; gap: 24px; justify-items: start; align-content: center; }
+  .gj-text h2 { max-width: 9em; } .gj-text .lead { max-width: 40ch; }
+  .gj-media { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.4vw, 20px); }
+  @media (min-width: 900px) { .gj { grid-template-columns: 6fr 6fr; align-items: center; } }
   .addons > div { display: grid; margin-top: 48px; }
   .addons > div > div { padding: 28px 0; border-top: 1px solid var(--line); }
   .addons p { margin-top: 12px; color: var(--fog); }

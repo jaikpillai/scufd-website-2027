@@ -271,8 +271,8 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 | Section | What it looks like | Motion | Slots |
 |---|---|---|---|
 | 1.1 Hero | Full screen. Footage fills an inset rounded panel with a 16px margin. Headline bottom left, text and buttons beneath. On phones the vertical cut fills the screen. | Intro, then Rise | H-01, H-02 |
-| 1.2 Shows | Single strip of white logos under the hero, visible on the first screen | Slow drift | LOGO-01 to 06 |
-| 1.3 Teasers | Headline alone in a lot of black space, then the teaser row at full width. Gary Vee first. | Focus, then Cut on the row | T-01 to T-07 |
+| 1.2 Shows | Single strip of white logos under the hero, visible on the first screen | Slow drift | LOGO-01 to 07 |
+| 1.3 Teasers | Headline alone in a lot of black space, then the teaser row at full width. Gary Vee first, then two teasers per show taking turns: Social Currency, Take Your Time, Good Job! | Focus, then Cut on the row | T-01, T-06, T-08, T-02, T-07, T-09 |
 | 1.4 Services | Two tall panels. Podcasts takes 7 columns in dusk color with a 16:9 slot. Live Shows takes 5 in indigo with a 9:16 slot. | Cut, 110ms apart | S-01, S-02 |
 | 1.5 Case study | Edge-to-edge still. Three very large figures across the bottom. Sammi's video opens from the same still. | Cut | C-01, R-01 |
 | 1.6 Reviews | Two 16:9 videos of unequal size, each with the client's quote beneath, then three written quotes in a staggered column | None | R-02, R-03 |
@@ -285,6 +285,7 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 |---|---|---|
 | 2.1 Hero | Same frame as Home, with a finished episode playing. "300+ podcast episodes edited" sits by the buttons. | P-01 |
 | 2.2 What's included | Uneven grid of six. The teaser tile is double width. | P-02 to P-07 |
+| 2.2b Good Job! | Text left, two vertical teasers right. Stacked on phones | T-08, T-09 |
 | 2.3 Add-ons | Three plain text columns with dividers | None |
 | 2.4 One team | Type only, very large, on black | None |
 | 2.5 First episode | The page's one full-bleed dusk field. The boldest color moment on the site. | None |
@@ -308,7 +309,7 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 Large stills at varied widths in the approved order, each with show, format and one line. Hover or tap plays a preview. "Also worked with" is a plain list of names. Only Nickolas Natali Show links, to its case study. Slots W-01 to W-06.
 
 ### Case studies
-Full-width still with the headline bottom left, figures beneath, then problem, work, result. Social Currency places four teasers beside "What we did" (T-01 to T-04). Nickolas Natali fits one screen plus two clips (N-01, N-02).
+Full-width still with the headline bottom left, figures beneath, then problem, work, result. Social Currency places four teasers beside "What we did" (T-01, T-03, T-04, T-05). Nickolas Natali fits one screen plus two clips (N-01, N-02).
 
 ### About
 Team photo edge to edge with the headline over it. One narrow column of story. Two founder portraits, identical in size, crop and text length. Slots A-01 to A-03.
@@ -363,6 +364,7 @@ Captured live on 2026-12-20 at 1440x900 and 390x844. Screenshots are in `referen
 - The homepage opens on the S mark alone, without the white circle, as a clean transparent SVG
 - Intro inspired by the X video, opening on a dead-black frame and finished in 2.3 seconds (2.2 to 2.4), once per session through `sessionStorage`
 - Realistic 16:9 and 9:16 media slots, with client imagery added later
+- Show order everywhere: Social Currency, Take Your Time, Good Job!, then the rest (Hardik, 2026-12-26)
 - Gary Vee's teaser first. Just For Today last among the featured shows. Nickolas Natali Show moved to "Also worked with" (Hardik, 2026-12-21)
 - The studio leads. Hardik and Jai appear on About only, as equals
 - Homepage headline as written in `WEBSITE-COPY.md`

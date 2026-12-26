@@ -4,6 +4,8 @@ import Slot from '../../components/Slot.astro';
 import Button from '../../components/Button.astro';
 import Close from '../../components/Close.astro';
 import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
+import { homeTeasers, caseStudyTeasers } from '../../data/videos';
+const teasers = [homeTeasers[0], ...caseStudyTeasers];
 ---
 <Base title="Social Currency Podcast Case Study | Scufd Studio"
   description={ok
@@ -40,8 +42,8 @@ import { SAMMI_FIGURE_APPROVED as ok } from '../../data/site';
       </ol>
     </div>
     <div class="did-media" data-cut>
-      {[['T-01', 'Gary Vee'], ['T-02', 'Evan Spiegel'], ['T-03', 'Jim McKelvey'], ['T-04', 'Dan Clancy']].map(([id, who]) => (
-        <figure><Slot id={id} mode="player" /><figcaption class="data">{who}</figcaption></figure>
+      {teasers.map(({ slot, who }) => (
+        <figure><Slot id={slot} mode="player" /><figcaption class="data">{who}</figcaption></figure>
       ))}
     </div>
   </section>

@@ -8,13 +8,8 @@ import Teaser from '../components/Teaser.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
 import Icon from '../components/Icon.astro';
+import { homeTeasers } from '../data/videos';
 
-const SC = 'Social Currency', TYT = 'Take Your Time';
-const teasers = [
-  ['T-01', 'Gary Vee', SC], ['T-02', 'Evan Spiegel, Snap,', SC], ['T-03', 'Jim McKelvey, co-founder of Square,', SC],
-  ['T-04', 'Dan Clancy, Twitch,', SC], ['T-05', 'Dianna Cohen, founder of Crown Affair,', SC],
-  ['T-06', 'Bobbi Brown', TYT], ['T-07', 'David and Kavi Moltz, D.S. & Durga,', TYT],
-];
 const faq: [string, string][] = [
   ['What does it cost?', 'It depends on what your show needs. You get a price range on the call and an itemized breakdown by email a few hours later.'],
   ['Is my show a good fit?', 'We do our best work on ongoing shows that support a business or an audience you already have. If the podcast has to pay for itself from the first episode, we’re probably not the right choice yet.'],
@@ -64,7 +59,7 @@ const faq: [string, string][] = [
     <div class="row" data-teasers role="group" aria-label="Teasers">
       <div data-cut>
         <ul class="track" data-track>
-          {teasers.map(([id, who, show]) => <Teaser id={id} who={who} show={show} />)}
+          {homeTeasers.map((t) => <Teaser id={t.slot} who={t.who} show={t.show} />)}
         </ul>
       </div>
       <div class="arrows wrap">
@@ -103,14 +98,14 @@ const faq: [string, string][] = [
     <div class="case-text wrap">
       <div class="case-head">
         <h2>One team behind Social Currency since August 2025.</h2>
-        <div><p>Social Currency with Sammi Cohen</p><Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
+        <div><p>Podcast with Sammi Cohen</p><Button href="/work/social-currency" kind="secondary">Read the case study</Button></div>
       </div>
       <ul class="figures three">
         <li><b>100K</b><span>followers in nine months</span></li>
         <li><b>60+</b><span>episodes finished</span></li>
         <li><b>0</b><span>missed uploads</span></li>
       </ul>
-      <blockquote class="case-q"><p>“Now I send over the raw footage and it comes back sharper than I pictured it.”</p><footer>Sammi Cohen, host of <em>Social Currency</em></footer></blockquote>
+      <blockquote class="case-q"><p>“Now I send over the raw footage and it comes back sharper than I pictured it.”</p><footer>Sammi Cohen</footer></blockquote>
     </div>
     <dialog class="theatre" id="sammi" aria-label="Sammi Cohen’s testimonial">
       <button type="button" data-close aria-label="Close video"><Icon name="close" /></button>

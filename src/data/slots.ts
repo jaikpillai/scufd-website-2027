@@ -15,16 +15,18 @@ const s = (
   shape: Shape, kind: SlotInfo['kind'], priority: 'A' | 'B', tone: Tone, label: string, time?: string,
 ): SlotInfo => ({ shape, kind, priority, tone, label, time });
 
-export const slots: Record<string, SlotInfo> = {
+const list = {
   'H-01': s('16:9', 'video', 'A', 'late', 'Moments from episodes we finished, opening on Gary Vee'),
   'H-02': s('9:16', 'video', 'A', 'late', 'Moments from episodes we finished, opening on Gary Vee'),
   'T-01': s('9:16', 'video', 'A', 'dusk', 'Teaser: Gary Vee on Social Currency', '1:05'),
   'T-02': s('9:16', 'video', 'A', 'late', 'Teaser: Evan Spiegel on Social Currency', '1:14'),
   'T-03': s('9:16', 'video', 'A', 'night', 'Teaser: Jim McKelvey on Social Currency', '0:57'),
   'T-04': s('9:16', 'video', 'A', 'dusk', 'Teaser: Dan Clancy on Social Currency', '1:08'),
-  'T-05': s('9:16', 'video', 'B', 'late', 'Teaser: Dianna Cohen on Social Currency', '1:04'),
-  'T-06': s('9:16', 'video', 'B', 'night', 'Teaser: Bobbi Brown on Take Your Time'),
-  'T-07': s('9:16', 'video', 'B', 'dusk', 'Teaser: David and Kavi Moltz on Take Your Time'),
+  'T-05': s('9:16', 'video', 'A', 'late', 'Teaser: Dianna Cohen on Social Currency', '1:04'),
+  'T-06': s('9:16', 'video', 'A', 'night', 'Teaser: Bobbi Brown on Take Your Time'),
+  'T-07': s('9:16', 'video', 'A', 'dusk', 'Teaser: David and Kavi Moltz on Take Your Time'),
+  'T-08': s('9:16', 'video', 'A', 'late', 'Teaser: Anna Mackenzie on Good Job!'),
+  'T-09': s('9:16', 'video', 'A', 'dusk', 'Teaser: Deepica Mutyala on Good Job!'),
   'S-01': s('16:9', 'video', 'A', 'dusk', 'A multicam podcast interview'),
   'S-02': s('9:16', 'video', 'A', 'night', 'A Social Commerce Network reel'),
   'C-01': s('16:9', 'image', 'A', 'late', 'Sammi Cohen on the Social Currency set'),
@@ -33,10 +35,10 @@ export const slots: Record<string, SlotInfo> = {
   'R-03': s('16:9', 'video', 'B', 'night', 'Testimonial from Seth Kniep, founder of Enduring Legacy Mentors'),
   'V-01': s('16:9', 'video', 'B', 'night', 'How we work, a short video'),
   'P-01': s('16:9', 'video', 'A', 'dusk', 'A finished podcast episode'),
-  'P-02': s('16:9', 'video', 'A', 'dusk', 'Example of a podcast teaser'),
+  'P-02': s('16:9', 'video', 'A', 'dusk', 'A teaser from Brydge Club'),
   'P-03': s('16:9', 'video', 'A', 'late', 'Example of a multicam edit'),
   'P-04': s('16:9', 'either', 'B', 'night', 'Audio before and after mastering'),
-  'P-05': s('16:9', 'video', 'A', 'dusk', 'Example of a guest intro'),
+  'P-05': s('16:9', 'video', 'A', 'dusk', 'A guest intro from Good Job! with Hanna Goefft'),
   'P-06-1': s('9:16', 'video', 'A', 'late', 'Social clip, one of four from the same episode'),
   'P-06-2': s('9:16', 'video', 'A', 'dusk', 'Social clip, two of four from the same episode'),
   'P-06-3': s('9:16', 'video', 'A', 'night', 'Social clip, three of four from the same episode'),
@@ -53,20 +55,23 @@ export const slots: Record<string, SlotInfo> = {
   'W-02': s('16:9', 'either', 'A', 'late', 'Take Your Time'),
   'W-03': s('16:9', 'either', 'A', 'night', 'Social Commerce Network'),
   'W-04': s('16:9', 'either', 'A', 'dusk', 'Brydge Club'),
-  'W-05': s('16:9', 'either', 'A', 'late', 'Good Job with Hanna Goefft'),
+  'W-05': s('16:9', 'either', 'A', 'late', 'Good Job! with Hanna Goefft'),
   'W-06': s('16:9', 'either', 'A', 'night', 'Just For Today'),
   'N-01': s('9:16', 'video', 'B', 'night', 'Clip from Season 3 of the Nickolas Natali Show'),
   'N-02': s('9:16', 'video', 'B', 'late', 'Clip from Season 3 of the Nickolas Natali Show'),
   'A-01': s('16:9', 'image', 'A', 'late', 'The Scufd Studio team at work'),
   'A-02': s('4:5', 'image', 'A', 'late', 'Jai Krishnan Pillai'),
   'A-03': s('4:5', 'image', 'A', 'late', 'Hardik Mishra'),
-};
+} satisfies Record<string, SlotInfo>;
+export type SlotId = keyof typeof list;
+export const slots: Record<string, SlotInfo> = list;
 
 export const logos = [
   ['LOGO-01', 'Social Currency'],
   ['LOGO-02', 'Take Your Time'],
-  ['LOGO-03', 'Social Commerce Network'],
+  ['LOGO-05', 'Good Job!'],
   ['LOGO-04', 'Brydge Club'],
-  ['LOGO-05', 'Good Job with Hanna Goefft'],
+  ['LOGO-03', 'Social Commerce Network'],
+  ['LOGO-07', 'Just For Today'],
   ['LOGO-06', 'Nickolas Natali Show'],
 ] as const;

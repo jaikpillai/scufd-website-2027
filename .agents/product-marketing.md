@@ -218,9 +218,9 @@ We say we helped. Your ideas and guests did the growing.
 
 **Claims that must not appear:** "30+ daily deliverables," "14-hour turnaround," teasers caused growth, any SCN viewership, SCN volume as a standard promise, "our clients love our teasers," Danny Jones Clips view count, why *hey, wait* ended, or that Scufd made all of *hey, wait*.
 
-**Shows:** Social Commerce Network, Take Your Time, Social Currency, Brydge Club, Good Job with Hanna Goefft, Just For Today, The Breadwinners, Nickolas Natali Show, Creators & Coffee, Magic Mind, Just One Dime, *hey, wait* with Jay Moon Fields (episode counts differ: 16 and 20-25, so publish none)
+**Shows, in ranked order:** Social Currency, Take Your Time, Good Job! (Hanna Goefft with Robert Half; six episodes, full post-production including teasers and guest intros, not ongoing), Brydge Club, Social Commerce Network, Just For Today, The Breadwinners, Nickolas Natali Show, Creators & Coffee, Magic Mind, Just One Dime, *hey, wait* with Jay Moon Fields (episode counts differ: 16 and 20-25, so publish none)
 
-**Teaser guests:** Evan Spiegel, Jim McKelvey, Dan Clancy, Gary Vee, Dianna Cohen, Bobbi Brown, David and Kavi Moltz. They were guests on clients' shows. Never imply they are Scufd clients.
+**Teaser guests:** Evan Spiegel, Jim McKelvey, Dan Clancy, Gary Vee, Dianna Cohen, Bobbi Brown, David and Kavi Moltz, Anna Mackenzie, Deepica Mutyala. They were guests on clients' shows. Never imply they are Scufd clients.
 
 **Permissions:** Client names and clips are approved for use [Hardik]. Get each client's OK before publishing private numbers. Sammi reviews her case study before it goes live.
 
@@ -285,6 +285,7 @@ The other five, with best use, are in audit section 5.
 
 ## Changelog
 *Newest first.*
+- v6 (2026-12-26): Rebalanced away from Sammi. Show order set: Social Currency, Take Your Time, Good Job!.
 - v5 (2026-12-21): Testimonial videos and quotes from Sammi, Jay, Seth and Antonio; Sammi's "100K followers in nine months" approved; new first-episode wording; no headcount on the site; Just For Today featured.
 - v4 (2026-12-20): Moved the voice from founder-led to studio-led and added Metro Media House as the style reference, after Hardik's copy review.
 - v3 (2026-12-20): Brought back the sample episode, raised the episode count to 300+, confirmed working hours, overnight delivery for new live shows, and Seth's details.

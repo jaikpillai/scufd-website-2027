@@ -12,6 +12,7 @@ Marketing site for Scufd Studio, a post-production team for podcasts and live sh
 | `ASSET-CHECKLIST.md` | Slot numbers, file specs, what's still missing |
 | `.agents/product-marketing.md` | Audience, offer, voice and proof. Use it as the product brief (there is no PRODUCT.md) |
 | `CONTEXT-AND-AUDIT.md` | Background, old-site audit, redirects. **Some facts are out of date** |
+| `src/data/videos.ts` | Teaser order and captions, and where each video is hosted. Mux and R2 aren't connected yet |
 | `Assets/` | `scufd-mark.svg` is the logo to use. Client media goes in `Assets/media/` |
 | `references/` | Screenshots of the three reference sites, intro keyframes and videos, and `intro/scufd-intro-storyboard.png` |
 
@@ -50,6 +51,7 @@ Marketing site for Scufd Studio, a post-production team for podcasts and live sh
 - The studio speaks as "we." Name Hardik and Jai on About only, as equals. Never say who a client will talk to
 - No prices. Never call Scufd a clipping studio
 - **Sammi's growth:** her own words, "100K followers in nine months", are approved for the site (Hardik, 2026-12-21). The 1.7K to 100K+ YouTube figure stays off until she approves the case study. Never say we made "every episode" of *Social Currency*
+- **Show order everywhere:** Social Currency, Take Your Time, Good Job!, then the rest (Hardik, 2026-12-26). Don't let Sammi's shows crowd out the others. *Good Job!* was six episodes with full post-production, never an ongoing client
 - **Testimonials are word for word.** Written quotes never name Hardik or Jai. The client videos can. Raw transcripts never go in this repo, because it is public
 
 ### Quality

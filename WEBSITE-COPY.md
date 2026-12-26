@@ -52,8 +52,9 @@ Live Shows
 
 **Work**
 Social Currency
-Social Commerce Network
 Take Your Time
+Good Job!
+Brydge Club
 All work
 
 **Contact**
@@ -86,7 +87,7 @@ Second button: **See the work**
 
 **Copy**
 
-Social Currency, Take Your Time, Social Commerce Network, Brydge Club, Good Job with Hanna Goefft, Nickolas Natali Show
+Social Currency, Take Your Time, Good Job!, Brydge Club, Social Commerce Network, Just For Today, Nickolas Natali Show
 
 ### 1.3 Teasers
 **Layout:** One large player with the other teasers in a row beneath. Sound on click. Show and guest name beside each one.
@@ -99,12 +100,11 @@ Every podcast episode we finish gets its own trailer. We find the moment that ma
 
 **Captions**
 - Gary Vee on *Social Currency*
-- Evan Spiegel, Snap, on *Social Currency*
-- Jim McKelvey, co-founder of Square, on *Social Currency*
-- Dan Clancy, Twitch, on *Social Currency*
-- Dianna Cohen, founder of Crown Affair, on *Social Currency*
 - Bobbi Brown on *Take Your Time*
+- Anna Mackenzie, startup advisor, on *Good Job!*
+- Evan Spiegel, Snap, on *Social Currency*
 - David and Kavi Moltz, D.S. & Durga, on *Take Your Time*
+- Deepica Mutyala, founder of Live Tinted, on *Good Job!*
 
 ### 1.4 Services
 **Layout:** Two tall panels, numbered. Podcasts first and wider. Each has a moving still from a real show.
@@ -132,7 +132,7 @@ Button: **Explore live shows**
 
 **Copy**
 
-Social Currency with Sammi Cohen
+Podcast with Sammi Cohen
 
 ## One team behind Social Currency since August 2025.
 
@@ -141,7 +141,7 @@ Social Currency with Sammi Cohen
 - **0** missed uploads
 
 > "Now I send over the raw footage and it comes back sharper than I pictured it."
-> Sammi Cohen, host of *Social Currency*
+> Sammi Cohen
 
 Button: **Read the case study**
 
@@ -267,6 +267,21 @@ Cut from the episode and ready to post.
 **One shared tracker**
 Every file and link for your show, whenever you need it.
 
+### 2.2b Good Job!
+**Layout:** Text left, the two *Good Job!* teasers right. Stacked on phones.
+
+**Copy**
+
+## Six conversations, each cut to its own pace.
+
+On *Good Job!*, Hanna Goefft talks to a beauty founder, a chef, an investor and a career coach about how they got there. Each one needed its own rhythm and its own opening minute.
+
+A six-episode series with Robert Half.
+
+Button: **See all our work**
+
+**Captions:** Anna Mackenzie, startup advisor. Deepica Mutyala, founder of Live Tinted.
+
 ### 2.3 Add-ons
 **Layout:** Three columns. No prices.
 
@@ -290,7 +305,7 @@ We publish to the major platforms and write the episode title and show notes.
 
 ## Stop managing editors.
 
-Before Scufd, Sammi Cohen worked with three or four freelancers to get *Social Currency* out. Now one team handles the whole episode, with one point of contact.
+One team handles the edit, the sound, the teaser and the clips, with one point of contact.
 
 Button: **Read the case study**
 
@@ -395,7 +410,7 @@ Social Commerce Network
 
 ## Built on a live news schedule.
 
-SCN is a live business news show hosted by Sammi Cohen and Alaina Hartley. We've been its post-production team since launch.
+SCN is a live business news show. We've been its post-production team since launch.
 
 - **15+** finished pieces per show day at launch
 - **Overnight** delivery, three show days a week
@@ -476,7 +491,7 @@ Button: **Book a call**
 # 4. Work
 
 **Page title:** Our Work: Podcasts and Live Shows | Scufd Studio
-**Search description:** Podcasts and live shows finished by Scufd Studio, including Social Currency, Take Your Time, Social Commerce Network and Brydge Club.
+**Search description:** Podcasts and live shows finished by Scufd Studio, including Social Currency, Take Your Time, Good Job! and Brydge Club.
 
 ### 4.1 Opening
 **Copy**
@@ -499,18 +514,18 @@ Button: **Read the case study**
 Podcast
 Crown Affair founder Dianna Cohen on making things and defining success for yourself.
 
-**Social Commerce Network**
-Live show
-Business news with Sammi Cohen and Alaina Hartley, turned into social content overnight.
-Button: **Explore live shows**
+**Good Job! with Hanna Goefft**
+Podcast
+Hanna Goefft on career decisions, with guests including Live Tinted founder Deepica Mutyala. A six-episode series with Robert Half.
 
 **Brydge Club**
 Podcast
 Ruffin Mitchener with the female founders and investors behind well-known companies.
 
-**Good Job with Hanna Goefft**
-Podcast
-A six-episode season on building a career you want.
+**Social Commerce Network**
+Live show
+Business news with Sammi Cohen and Alaina Hartley, turned into social content overnight.
+Button: **Explore live shows**
 
 **Just For Today**
 Podcast
@@ -560,7 +575,7 @@ Social Currency with Sammi Cohen | Podcast
 Sammi Cohen had the voice, the point of view and the guests. Getting each episode out meant coordinating three or four freelancers.
 
 ### 5.3 What we did
-**Layout:** The Gary Vee, Evan Spiegel, Jim McKelvey and Dan Clancy teasers sit alongside.
+**Layout:** The Gary Vee, Jim McKelvey, Dan Clancy and Dianna Cohen teasers sit alongside.
 
 **Copy**
 
@@ -689,7 +704,7 @@ Editing and quality
 
 **The whole show matters.** The sound and the guest's name title get the same attention as the clips.
 
-**Uploads go out on time.** We've never missed one for *Social Currency*.
+**You know when it's coming back.** Podcasts in seven days, live shows overnight.
 
 **You get the credit.** It's your show and they're your guests.
 
@@ -803,6 +818,11 @@ Is there an episode or broadcast you'd like to talk through? Reply to this email
 - **Still held back:** "1.7K to 100K+ YouTube subscribers, August 2025 to March 2026." Hardik has the dated screenshots. It goes live once Sammi approves the case study (switch `SAMMI_FIGURE_APPROVED` in `src/data/site.ts`).
 - Never say "every episode" of *Social Currency*. Another editor made the solo episodes. We joined in August 2025, about 10 to 12 episodes in, and edit the main podcast.
 
+### Show order
+Set by Hardik on 2026-12-26 for every page and list: 1. *Social Currency*, 2. *Take Your Time*, 3. *Good Job!*. Then Brydge Club, Social Commerce Network, Just For Today.
+- *Good Job!* was six episodes, co-produced by Hanna Goefft and Robert Half. We did all the post-production: full episodes, teasers and guest intros. Never imply it's ongoing. Hanna approved showing the footage.
+- Spell the guests Anna Mackenzie and Deepica Mutyala, as published.
+
 ### Testimonials
 - Quotes are word for word. Only filler words may be trimmed, and each trim is noted next to the quote.
 - Written quotes never name Hardik or Jai. The videos can, because the clients recorded them that way.
@@ -832,7 +852,7 @@ Is there an episode or broadcast you'd like to talk through? Reply to this email
 ### Keep current
 - **Open slots (8.1):** update whenever one fills. It has to be true.
 - **First-episode offer:** "Try one episode. Pay only if you like it." Appears in 1.8, 2.5, 8.1, the Podcasts search description and the video.
-- **Seven days:** appears on Home, Podcasts and in the video. Change all of them if you move to 10.
+- **Seven days:** appears on Home, Podcasts, About and in the video. Change all of them if you move to 10.
 - **Live delivery:** say "overnight" or "by morning," never an hour count. SCN's window can reach 15.5 hours.
 - **On the current site today:** the Social Commerce Network page still says "30+ daily deliverables" and "14-hour turnaround." Correct it now.
 
