@@ -83,7 +83,7 @@ Button: **Book a call**
 Second button: **See the work**
 
 ### 1.2 Shows
-**Layout:** One slow-moving strip of show logos at the bottom of the hero.
+**Layout:** One slow-moving strip of show logos at the bottom of the hero. Each logo links to that show's page. Nickolas Natali Show is set in type.
 
 **Copy**
 

@@ -1,3 +1,5 @@
+import { stop } from './media';
+
 const header = document.querySelector<HTMLElement>('[data-header]');
 if (header) {
   const hero = document.querySelector<HTMLElement>('.hero, .page-top');
@@ -41,10 +43,13 @@ document.querySelectorAll<HTMLElement>('[data-theatre]').forEach((btn) => {
   });
   box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => e.target === box && box.close());
-  box.addEventListener('close', () => box.querySelector('video')?.pause());
+  box.addEventListener('close', () => { const v = box.querySelector('video'); if (v) stop(v); });
 });
 
 document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
+  // Tabbing to a logo scrolls it into view. Put the bar back once focus leaves.
+  const view = strip.querySelector<HTMLElement>('.strip-view')!;
+  view.addEventListener('focusout', (e) => { if (!view.contains(e.relatedTarget as Node)) view.scrollLeft = 0; });
   strip.querySelector('button')!.addEventListener('click', (e) => {
     const off = strip.classList.toggle('stopped');
     (e.currentTarget as HTMLElement).setAttribute('aria-label', off ? 'Play logo strip' : 'Pause logo strip');

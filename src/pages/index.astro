@@ -151,7 +151,7 @@ const faq: [string, string][] = [
     padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); scroll-padding-inline: var(--gutter); }
   .track::-webkit-scrollbar { display: none; }
   .track :global(.tile) { flex: none; width: calc(var(--h) * 9 / 16); }
-  .track :global(.tile-media) { position: relative; transform: scale(0.9); transform-origin: 50% 100%; transition: transform 400ms var(--out); }
+  .track :global(.tile-media) { position: relative; transform: scale(0.9); transform-origin: 0 100%; transition: transform 400ms var(--out); }
   .track :global(.tile-media)::after { content: ''; position: absolute; inset: 0; border-radius: var(--r); background: var(--night); opacity: 0.55; pointer-events: none; transition: opacity 300ms ease; }
   .track :global([data-active] .tile-media) { transform: none; }
   .track :global([data-active] .tile-media)::after { opacity: 0; }
@@ -201,18 +201,21 @@ const faq: [string, string][] = [
   .case-head { display: grid; gap: 24px; align-items: end; }
   .case-head p { margin-bottom: 16px; }
   @media (max-width: 639px) { .play { width: 56px; height: 56px; top: 16px; } .case-still::after { display: none; } }
-  @media (min-width: 900px) { .case-text { margin-top: clamp(-380px, -24vw, -220px); } .case-head { grid-template-columns: 1fr auto; } .case-head h2 { max-width: 8em; } }
+  @media (min-width: 900px) { .case-text { margin-top: clamp(-380px, -24vw, -220px); } .case-head { grid-template-columns: 1fr auto; } .case-head h2 { max-width: 8em; } .case-head > div { text-align: right; } }
 
   .reviews { display: grid; gap: 40px var(--gap); }
   figure :global(.slot) { margin-bottom: 14px; }
   figcaption { color: var(--fog); font-size: 1rem; }
-  .vq { color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; text-indent: -0.42em; padding-left: 0.42em; max-width: 46ch; margin: 20px 0 12px; }
+  .vq { color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; text-indent: -0.42em; max-width: 46ch; margin: 20px 0 12px; }
   .case-q { max-width: 40ch; }
   @media (min-width: 900px) {
-    .reviews { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 72px; }
-    .reviews h2 { grid-column: 1 / -1; margin-bottom: -24px; }
-    .v1 { grid-column: 1 / 8; } .v2 { grid-column: 8 / -1; align-self: end; }
-    .q1 { grid-column: 1 / 7; margin-top: 24px; } .q2 { grid-column: 6 / 12; } .q3 { grid-column: 3 / 9; }
+    .reviews { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 0; }
+    .reviews h2 { grid-column: 1 / -1; margin-bottom: 48px; }
+    /* Two rows shared by both videos: the pictures end on one line and the quotes start on the next. */
+    .reviews figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; } .reviews figure :global(.slot) { align-self: end; }
+    .v1 { grid-column: 1 / 8; } .v2 { grid-column: 8 / -1; }
+    .reviews blockquote { margin-top: 72px; } .reviews .q1 { margin-top: 96px; }
+    .q1 { grid-column: 1 / 7; } .q2 { grid-column: 6 / 12; } .q3 { grid-column: 3 / 9; }
   }
 
   .how { display: grid; gap: 40px var(--gap); }
@@ -220,9 +223,10 @@ const faq: [string, string][] = [
   .how li p { margin-top: 12px; color: var(--fog); max-width: 44ch; }
   .how h3 { display: flex; gap: 16px; }
   @media (min-width: 1024px) {
-    .how { grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); }
+    .how { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .how h2 { grid-column: 1 / -1; margin-bottom: 24px; }
-    .how-video { position: sticky; top: calc(var(--head) + 24px); align-self: start; }
+    .how ol { grid-column: 9 / -1; }
+    .how-video { grid-column: 1 / 8; position: sticky; top: calc(var(--head) + 24px); align-self: start; }
     .how li { min-height: 46svh; } .how li:last-child { min-height: 0; padding-bottom: 12svh; }
   }
 </style>

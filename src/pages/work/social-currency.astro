@@ -66,18 +66,18 @@ const teasers = [homeTeasers[0], ...caseStudyTeasers];
   .who { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
   .nums { margin-top: clamp(40px, 5vw, 72px); }
   .prob { display: grid; gap: 28px var(--gap); }
-  @media (min-width: 900px) { .prob { grid-template-columns: 7fr 5fr; align-items: end; } .prob h2 { max-width: 7em; } }
+  @media (min-width: 900px) { .prob { grid-template-columns: var(--c7) 1fr; align-items: end; } .prob h2 { max-width: 9em; } }
   .did { display: grid; gap: 56px var(--gap); }
   .did h2 { max-width: 8em; } .did .lead { margin-top: 24px; max-width: 42ch; }
   .did ol { margin-top: 48px; } .did li { padding: 24px 0; border-top: 1px solid var(--line); }
   .did li p { margin-top: 8px; color: var(--fog); max-width: 42ch; } .did h3 { display: flex; gap: 16px; }
   .did-media { display: grid; grid-template-columns: 1fr 1fr; gap: 24px var(--gap); align-self: start; }
   .did-media figcaption { margin-top: 12px; color: var(--fog); }
-  @media (min-width: 1024px) { .did { grid-template-columns: 6fr 6fr; column-gap: clamp(24px, 6vw, 96px); } .did-text { position: sticky; top: calc(var(--head) + 32px); align-self: start; } }
+  @media (min-width: 1024px) { .did { grid-template-columns: repeat(12, minmax(0, 1fr)); } .did-media { grid-column: 7 / -1; } .did-text { grid-column: 1 / 6; position: sticky; top: calc(var(--head) + 32px); align-self: start; } }
   .result .figures { grid-template-columns: 1fr 1fr; margin: 40px 0 28px; }
   .result .figures:has(li:only-child) { grid-template-columns: 1fr; }
   .result blockquote { margin-top: clamp(40px, 5vw, 64px); }
-  .vq { color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; text-indent: -0.42em; padding-left: 0.42em; max-width: 46ch; margin: 6px 0 10px; }
+  .vq { color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; text-indent: -0.42em; max-width: 46ch; margin: 6px 0 10px; }
   .next h2 { max-width: 7em; } .next .lead { margin: 28px 0; max-width: 44ch; }
   .cap { margin-top: 14px; color: var(--fog); font-size: 1rem; }
 </style>

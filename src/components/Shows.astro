@@ -1,6 +1,5 @@
 ---
 import { logos } from '../data/slots';
-import { findMedia } from '../lib/media';
 import Icon from './Icon.astro';
 ---
 <div class="strip" data-strip>
@@ -8,8 +7,13 @@ import Icon from './Icon.astro';
     <div class="strip-track">
       {[0, 1, 2, 3].map((n) => (
         <ul aria-hidden={n ? 'true' : undefined}>
-          {logos.map(([id, name]) => { const { image } = findMedia(id);
-            return <li>{image ? <img src={image} alt={name} /> : name}</li>; })}
+          {logos.map((l) => (
+            <li><a href={`/work/${l.slug}`} aria-label={l.name} tabindex={n ? -1 : undefined} draggable="false">
+              {l.file
+                ? <img src={l.file} alt="" width={l.w} height={l.h} style={`--size: ${l.size}px`} draggable="false" decoding="async" />
+                : <span>{l.name}</span>}
+            </a></li>
+          ))}
         </ul>
       ))}
     </div>
@@ -17,16 +21,25 @@ import Icon from './Icon.astro';
   <button type="button" aria-label="Pause logo strip"><Icon name="play" /><Icon name="pause" /></button>
 </div>
 <style>
-  .strip { display: flex; align-items: center; height: var(--strip); padding-inline: calc(var(--inset) + var(--gutter) - 8px) calc(var(--inset) + 4px); gap: 12px; }
-  .strip-view { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .strip-track { display: flex; width: max-content; animation: strip 60s linear infinite; }
-  ul { display: flex; align-items: center; }
-  li { padding-right: clamp(40px, 5vw, 72px); font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.25rem); letter-spacing: -0.015em; white-space: nowrap; color: #d6d6dc; }
-  img { height: 28px; width: auto; max-width: none; filter: brightness(0) invert(1); }
+  .strip { --scale: 0.86; display: flex; align-items: center; height: var(--strip); padding-inline: var(--gutter) calc(var(--gutter) - 14px); gap: 12px; }
+  .strip-view { flex: 1; min-width: 0; height: 100%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .strip-track { display: flex; width: max-content; height: 100%; animation: strip 60s linear infinite; }
+  ul { display: flex; }
+  li { display: flex; }
+  /* Half the gap sits on each side of a logo, so the pointer is always on one show or the next. */
+  a { display: flex; align-items: center; height: 100%; padding-inline: clamp(22px, 2.6vw, 38px); scroll-margin-inline: 8vw; -webkit-tap-highlight-color: transparent; }
+  a:focus-visible { outline-offset: -8px; border-radius: 12px; }
+  img, span { opacity: 0.48; transition: opacity 200ms ease, transform 120ms var(--out); }
+  img { height: calc(var(--size) * var(--scale)); width: auto; max-width: none; user-select: none; }
+  span { font-weight: 500; font-size: calc(1.5rem * var(--scale)); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  a:focus-visible > *, a:active > * { opacity: 1; }
+  a:active > * { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { a:hover > * { opacity: 1; transition-duration: 140ms, 120ms; } }
   @keyframes strip { to { transform: translateX(-25%); } }
-  .strip-view:hover .strip-track, .stopped .strip-track { animation-play-state: paused; }
+  .strip-view:hover .strip-track, .strip-view:focus-within .strip-track, .stopped .strip-track { animation-play-state: paused; }
   button { width: 44px; height: 44px; display: grid; place-items: center; color: var(--fog); flex: none; }
   button :global(.i-play), .stopped button :global(.i-pause) { display: none; }
   .stopped button :global(.i-play) { display: block; }
-  @media (prefers-reduced-motion: reduce) { .strip-view { overflow-x: auto; } ul[aria-hidden], button { display: none; } }
+  @media (min-width: 640px) { .strip { --scale: 1; } }
+  @media (prefers-reduced-motion: reduce) { .strip-view { overflow-x: auto; } .strip-track { animation: none; } ul[aria-hidden], button { display: none; } }
 </style>

@@ -124,5 +124,8 @@ export const shows: Show[] = [
   { slug: 'the-breadwinners', name: 'The Breadwinners', host: 'Alexis Contos', kind: 'Podcast' },
 ];
 
+/** Stops a line from breaking inside a hyphenated word such as post-production. */
+export const keep = (s: string) => s.replace(/(\w)-(?=\w)/g, '$1-\u2060');
+
 /** Undefined for shows we only name. */
 export const showUrl = (s: Show) => (s.page || s.caseStudy ? `/work/${s.slug}` : undefined);

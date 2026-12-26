@@ -69,12 +69,17 @@ const list = {
 export type SlotId = keyof typeof list;
 export const slots: Record<string, SlotInfo> = list;
 
-export const logos = [
-  ['LOGO-01', 'Social Currency'],
-  ['LOGO-02', 'Take Your Time'],
-  ['LOGO-05', 'Good Job!'],
-  ['LOGO-04', 'Brydge Club'],
-  ['LOGO-03', 'Social Commerce Network'],
-  ['LOGO-07', 'Just For Today'],
-  ['LOGO-06', 'Nickolas Natali Show'],
-] as const;
+// The bar under the homepage hero, in ranked order. Files are pure white copies made by
+// `npm run logos` and used nowhere else. `size` is the height in px on desktop, set by eye
+// so wide and tall marks carry the same weight. No `file` means the name is set in type.
+export interface Logo { id: string; slug: string; name: string; file?: string; w?: number; h?: number; size?: number }
+const white = (slug: string) => `/logos/marquee-white/${slug}.png`;
+export const logos: Logo[] = [
+  { id: 'LOGO-01', slug: 'social-currency', name: 'Social Currency', file: white('social-currency'), w: 383, h: 200, size: 48 },
+  { id: 'LOGO-02', slug: 'take-your-time', name: 'Take Your Time', file: white('take-your-time'), w: 2000, h: 200, size: 19 },
+  { id: 'LOGO-05', slug: 'good-job', name: 'Good Job!', file: white('good-job'), w: 1097, h: 200, size: 23 },
+  { id: 'LOGO-04', slug: 'brydge-club', name: 'Brydge Club', file: white('brydge-club'), w: 1450, h: 200, size: 22 },
+  { id: 'LOGO-03', slug: 'social-commerce-network', name: 'Social Commerce Network', file: white('social-commerce-network'), w: 799, h: 200, size: 26 },
+  { id: 'LOGO-07', slug: 'just-for-today', name: 'Just For Today', file: white('just-for-today'), w: 515, h: 200, size: 46 },
+  { id: 'LOGO-06', slug: 'nickolas-natali', name: 'Nickolas Natali Show' },
+];

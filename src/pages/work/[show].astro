@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Slot from '../../components/Slot.astro';
 import Button from '../../components/Button.astro';
 import Footer from '../../components/Footer.astro';
-import { shows, type Show, type ShowPage } from '../../data/shows';
+import { keep, shows, type Show, type ShowPage } from '../../data/shows';
 
 export function getStaticPaths() {
   return shows.filter((s) => s.page).map((s) => ({ params: { show: s.slug }, props: { show: s, page: s.page } }));
@@ -18,7 +18,7 @@ const { show, page } = Astro.props;
     <p class="who">Hosted by {show.host} <span class="data">{show.kind}</span></p>
     <div class="intro">
       <div class="txt">
-        <p class="lead">{page.about}</p>
+        <p class="lead">{keep(page.about)}</p>
         {page.links.length > 0 && (
           <div class="out">
             <h2>Watch or listen</h2>
@@ -30,8 +30,8 @@ const { show, page } = Astro.props;
     </div>
   </section>
   <section class="section wrap part">
-    <div><h2>Our part</h2><p class="lead">{page.part}</p></div>
-    <ul>{page.work.map(([title, detail]) => <li><h3>{title}</h3>{detail && <p>{detail}</p>}</li>)}</ul>
+    <div><h2>Our part</h2><p class="lead">{keep(page.part)}</p></div>
+    <ul>{page.work.map(([title, detail]) => <li><h3>{title}</h3>{detail && <p>{keep(detail)}</p>}</li>)}</ul>
   </section>
   <section class="section wrap next">
     <Button href="/work" kind="secondary">See all our work</Button>
@@ -49,12 +49,12 @@ const { show, page } = Astro.props;
   .out a, .book { display: inline-block; padding: 10px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: var(--fog); transition: text-decoration-color 160ms ease; }
   @media (hover: hover) { .out a:hover, .book:hover { text-decoration-color: currentColor; } }
   .part { display: grid; gap: 40px var(--gap); }
-  .part > div { display: grid; gap: 16px; align-content: start; } .part .lead { max-width: 28ch; }
+  .part > div { display: grid; gap: 16px; align-content: start; } .part .lead { max-width: 32ch; }
   .part li { padding: 22px 0; border-top: 1px solid var(--line); display: grid; gap: 4px var(--gap); }
   .part li p { color: var(--fog); }
   .next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   @media (min-width: 900px) {
-    .intro, .part { grid-template-columns: 5fr 7fr; }
-    .part li { grid-template-columns: 3fr 4fr; align-items: baseline; }
+    .intro, .part { grid-template-columns: var(--c5) 1fr; }
+    .part li { grid-template-columns: calc((100% + var(--gap)) * 3 / 7 - var(--gap)) 1fr; align-items: baseline; }
   }
 </style>

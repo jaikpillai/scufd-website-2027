@@ -151,7 +151,7 @@ The homepage headline is long. At 1440px it sits on three lines, with "that need
 
 ## Layout
 
-- **Grid:** 12 columns on desktop, 6 on tablet, 4 on phones. Content stops at 1440px wide. Media can run to the screen edge.
+- **Grid:** 12 columns on desktop, 6 on tablet, 4 on phones. Two-column sections use the shared widths in `global.css` (`--c3`, `--c5`, `--c7`), so edges match on every page. Pictures side by side end on the same line. Content stops at 1440px wide. Media can run to the screen edge.
 - **Spacing:** 96 to 176px between sections. Headings sit closer to their own content than to the section above.
 - **Rhythm:** a full, busy section is followed by a quiet one. No two neighboring sections share a layout.
 - **Breakpoints:** 640, 1024 and 1440px.
@@ -252,7 +252,7 @@ Every silent loop longer than five seconds has a visible pause button. Nothing p
 | Button hover | Slash wipe | 240ms |
 | Questions, menus | Open with a soft stop and close faster | 240ms in, 160ms out |
 | Page to page | Slash wipe, with the S staying still in the header | 420ms. Browsers without support change page normally |
-| Logo strip | Slow drift, pauses on hover | One loop per 60 seconds |
+| Logo strip | Slow drift, pauses on hover or focus. Logos rest at 48% and rise to full white on hover, focus or press, in 140ms. Each opens that show's page | One loop per 60 seconds |
 | Color fields | Barely visible drift, only on screen | 20 seconds |
 
 ### Pacing
@@ -271,7 +271,7 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 | Section | What it looks like | Motion | Slots |
 |---|---|---|---|
 | 1.1 Hero | Full screen. Footage fills an inset rounded panel with a 16px margin. Headline bottom left, text and buttons beneath. On phones the vertical cut fills the screen. | Intro, then Rise | H-01, H-02 |
-| 1.2 Shows | Single strip of white logos under the hero, visible on the first screen | Slow drift | LOGO-01 to 07 |
+| 1.2 Shows | Single strip of white logos under the hero, visible on the first screen. Sized by eye, not to one height, on one centre line. Nickolas Natali Show is set in Geist | Slow drift | LOGO-01 to 07 |
 | 1.3 Teasers | Headline alone in a lot of black space, then the teaser row at full width. Gary Vee first, then two teasers per show taking turns: Social Currency, Take Your Time, Good Job! | Focus, then Cut on the row | T-01, T-06, T-08, T-02, T-07, T-09 |
 | 1.4 Services | Two equal panels, 6 columns each. Podcasts in dusk, Live Shows in indigo. Each has a 16:9 slot along the bottom, the same size and level with the other. | Cut, 110ms apart | S-01, S-02 |
 | 1.5 Case study | Edge-to-edge still. Three very large figures across the bottom. Sammi's video opens from the same still. | Cut | C-01, R-01 |

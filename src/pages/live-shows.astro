@@ -28,7 +28,7 @@ const faq: [string, string][] = [
 
   <section class="section wrap scn">
     <h2 data-rise>Built on a live news schedule.</h2>
-    <p class="lead">SCN is a live business news show. We’ve been its post-production team since launch.</p>
+    <p class="lead">SCN is a live business news show. We’ve been its <span style="white-space:nowrap">post-production</span> team since launch.</p>
     <ul class="figures">
       <li><b>15+</b><span>finished pieces per show day at launch</span></li>
       <li><b>Overnight</b><span>delivery, three show days a week</span></li>
@@ -75,7 +75,7 @@ const faq: [string, string][] = [
   <Close slot="after" title="What did your last show leave unposted?" text="Bring it to the call. We’ll tell you what we’d make from it." />
 </Base>
 <style>
-  .live { position: relative; border-radius: var(--r); overflow: hidden; padding: calc(var(--head) + 28px) calc(var(--gutter) - 8px) 40px; min-height: calc(100svh - 2 * var(--inset)); display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  .live { position: relative; border-radius: var(--r); overflow: hidden; padding: calc(var(--head) + 28px) calc(var(--gutter) - var(--inset)) 40px; min-height: calc(100svh - 2 * var(--inset)); display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
     background: radial-gradient(70% 80% at 62% 105%, #5a4fe0, transparent), radial-gradient(80% 60% at 0% 100%, #1b1a52, transparent), linear-gradient(#23216f, var(--indigo)); }
   .live-text { display: grid; gap: 24px; }
   h1 { max-width: 8.6em; }
@@ -84,7 +84,7 @@ const faq: [string, string][] = [
   .main { position: relative; z-index: 2; }
   @media (min-width: 900px) {
     .live-text { grid-template-columns: 1fr auto; align-items: end; }
-    .stage { --mw: min(48vw, 74svh); height: calc(var(--mw) * 0.5625 + 76px); }
+    .stage { --mw: min(calc((100vw - 2 * var(--gutter)) / 2.02), 74svh); height: calc(var(--mw) * 0.5625 + 76px); }
     .main { position: absolute; width: var(--mw); left: 50%; translate: -50% 0; top: 38px; }
     .p { position: absolute; z-index: 1; width: calc(var(--mw) * 0.235); }
     /* Each step out from the centre also steps along the slash: lower on the left, higher on the right. */
@@ -102,13 +102,13 @@ const faq: [string, string][] = [
   .scn-media { display: grid; gap: var(--gap); margin-top: 32px; }
   .made { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-self: start; }
   figcaption { margin-top: 14px; color: var(--fog); font-size: 1rem; }
-  @media (min-width: 900px) { .scn { grid-template-columns: 7fr 5fr; align-items: end; } .scn .figures, .scn-media, .today { grid-column: 1 / -1; } .scn .figures { grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 96px); } .scn-media { grid-template-columns: 1.053fr 1fr; } }
+  @media (min-width: 900px) { .scn { grid-template-columns: var(--c7) 1fr; align-items: end; } .scn .figures, .scn-media, .today { grid-column: 1 / -1; } .scn .figures { grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 96px); } /* Grow in proportion to shape, so one 16:9 and three 9:16 end at the same height. */ .scn-media { display: flex; } .scn-media figure { flex: 1.7778 1 0; min-width: 0; } .made { flex: 1.6875 1 calc(2 * var(--gap)); } }
 
   .tiles { display: grid; gap: 40px var(--gap); margin-top: 48px; }
   .tiles h3 { margin: 20px 0 6px; } .tiles p { color: var(--fog); max-width: 30ch; }
   @media (max-width: 639px) { .tiles { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; } .tiles > div { flex: 0 0 72vw; scroll-snap-align: start; } }
-  @media (min-width: 640px) { .tiles { grid-template-columns: 4fr 3fr 3fr; align-items: end; } }
-  @media (min-width: 1024px) { .get { display: grid; grid-template-columns: 3fr 9fr; gap: var(--gap); } .get h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); } .tiles { margin-top: 0; } }
+  @media (min-width: 640px) { .tiles { grid-template-columns: 4fr 3fr 3fr; row-gap: 0; } .tiles > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; } .tiles :global(.slot) { align-self: end; } }
+  @media (min-width: 1024px) { .get { display: grid; grid-template-columns: var(--c3) 1fr; gap: var(--gap); } .get h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); } .tiles { margin-top: 0; } }
 
   .off { padding-block: clamp(16px, 4vw, 64px); }
   .night { position: relative; margin-top: clamp(48px, 6vw, 96px); }
@@ -118,10 +118,10 @@ const faq: [string, string][] = [
   .night p { margin-top: 10px; color: var(--fog); max-width: 30ch; }
   @media (min-width: 900px) {
     .track { right: 0; bottom: auto; width: auto; height: 6px; } .track i { background: linear-gradient(to right, #5f5bf0, var(--rose) 60%, var(--daybreak)); }
-    .night ol { grid-template-columns: 5fr 5fr 3fr; padding: 48px 0 0; }
+    .night ol { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 48px 0 0; }
   }
   .vol { display: grid; gap: 28px var(--gap); }
   .vol h2 { font-size: clamp(2.25rem, 4vw, 3.75rem); max-width: 8em; }
-  @media (min-width: 900px) { .vol { grid-template-columns: 7fr 5fr; } .vol .lead { padding-top: 10px; } }
+  @media (min-width: 900px) { .vol { grid-template-columns: var(--c7) 1fr; } .vol .lead { padding-top: 10px; } }
   .weekly h2 { max-width: 9em; } .weekly .lead { margin-top: 32px; max-width: 46ch; }
 </style>

@@ -14,7 +14,7 @@ Drop the file into `Assets/media/` with its slot number first. The site picks it
 | `T-01-gary-vee.mp4` | Fills slot T-01 |
 | `T-01-gary-vee.jpg` | Becomes the still shown before that video plays |
 | `T-01-gary-vee.srt` | Becomes its captions |
-| `LOGO-01-social-currency.svg` | Replaces the show's name in the logo strip, in white |
+| `Assets/Show Logos/LOGO-01.png` | Run `npm run logos` to make the white copy for the logo strip |
 
 - The four clips in slot P-06 are `P-06-1`, `P-06-2`, `P-06-3` and `P-06-4`.
 - Use H.264 `.mp4` files on the site. ProRes and `.mov` files need converting first.

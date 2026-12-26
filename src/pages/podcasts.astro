@@ -109,7 +109,11 @@ const faq: [string, string][] = [
   .inc h3 { margin: 20px 0 6px; } .inc p { color: var(--fog); max-width: 44ch; }
   .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); }
   @media (min-width: 900px) {
-    .inc { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 88px; align-items: end; }
+    .inc { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 0; }
+    /* Picture, title and text share rows, so neighbours always line up. */
+    .inc > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; } .inc > div > div { align-self: end; } .inc > div:nth-child(n + 3) { margin-top: 88px; }
+    /* This gap makes four 9:16 clips exactly as tall as the 16:9 picture beside them. */
+    .four { column-gap: calc(3.1994% + var(--gap) * 0.1205); }
     .t1 { grid-column: span 8; } .t2 { grid-column: span 4; } .t3 { grid-column: span 5; } .t4 { grid-column: span 7; } .t5 { grid-column: span 7; } .t6 { grid-column: span 5; }
   }
   .gj { display: grid; gap: 48px var(--gap); }
@@ -120,11 +124,11 @@ const faq: [string, string][] = [
   .addons > div { display: grid; margin-top: 48px; }
   .addons > div > div { padding: 28px 0; border-top: 1px solid var(--line); }
   .addons p { margin-top: 12px; color: var(--fog); }
-  @media (min-width: 900px) { .addons > div { grid-template-columns: repeat(3, 1fr); } .addons > div > div { border-top: 0; border-left: 1px solid var(--line); padding: 4px 32px 8px; } .addons > div > div:first-child { border-left: 0; padding-left: 0; } }
+  @media (min-width: 900px) { .addons > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .addons > div > div { position: relative; border-top: 0; padding: 4px 16px 8px 0; } .addons > div > div + div::before { content: ''; position: absolute; inset: 0 auto 0 calc(var(--gap) * -1); width: 1px; background: var(--line); } }
   .one h2 { font-size: clamp(3.25rem, 11.4vw, 11rem); line-height: 0.94; letter-spacing: -0.05em; }
   .one > div { display: grid; gap: 56px var(--gap); margin-top: clamp(32px, 4vw, 64px); }
   .one .lead { margin-bottom: 28px; max-width: 44ch; }
-  @media (min-width: 900px) { .one > div { grid-template-columns: 7fr 5fr; } }
+  @media (min-width: 900px) { .one > div { grid-template-columns: var(--c7) 1fr; } }
   .first-ep { color: var(--night); --focus: var(--night); background: radial-gradient(60% 90% at 100% 0%, #ff7a45, transparent), radial-gradient(70% 110% at 0% 100%, #e8648f, transparent), var(--ember); }
   .first-ep .wrap { min-height: min(92svh, 900px); padding-block: clamp(72px, 9vw, 128px); display: flex; flex-direction: column; justify-content: space-between; gap: 56px; }
   .first-ep h2 { max-width: 8.5em; font-size: clamp(2.75rem, 8vw, 8rem); }
@@ -132,14 +136,14 @@ const faq: [string, string][] = [
   .first-ep blockquote p { font-size: clamp(1.25rem, 1.8vw, 1.625rem); max-width: 36ch; }
   .first-ep blockquote footer { color: rgb(10 10 12 / 0.78); }
   .who blockquote { margin-top: clamp(48px, 6vw, 88px); }
-  @media (min-width: 900px) { .who blockquote { margin-left: 41.6%; } }
+  @media (min-width: 900px) { .who blockquote { margin-left: var(--from-6); } }
   .jq { display: grid; gap: 20px var(--gap); margin: 8px 0 16px; color: var(--white); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.4; }
-  .jq p { text-indent: -0.42em; padding-left: 0.42em; max-width: 46ch; }
+  .jq p { text-indent: -0.42em; max-width: 46ch; }
   @media (min-width: 900px) { .jq { grid-template-columns: 1fr 1fr; } }
   .first-ep > .wrap > div p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.4; max-width: 32ch; }
   .who h2 { max-width: 10em; }
   .who ul { margin: 36px 0 28px; display: grid; gap: 10px; color: var(--fog); }
-  @media (min-width: 900px) { .who ul, .who > p { margin-left: 41.6%; } }
+  @media (min-width: 900px) { .who ul, .who > p { margin-left: var(--from-6); } }
   .gj-text .lead a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   .pods { display: grid; gap: 32px var(--gap); }
   .pods h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); max-width: 8em; }
@@ -148,6 +152,6 @@ const faq: [string, string][] = [
   .pods a span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--line); transition: text-decoration-color 160ms ease; }
   .pods .host { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--fog); }
   @media (hover: hover) { .pods a:hover span:first-child { text-decoration-color: currentColor; } }
-  @media (min-width: 900px) { .pods { grid-template-columns: 5fr 7fr; } }
+  @media (min-width: 900px) { .pods { grid-template-columns: var(--c5) 1fr; } }
   figcaption { margin-top: 14px; color: var(--fog); font-size: 1rem; }
 </style>

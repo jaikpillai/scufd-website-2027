@@ -33,7 +33,7 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 |---|---|---|---|---|---|
 | [ ] | H-01 | Hero cut for desktop, opening on Gary Vee | 16:9 | 12 to 15 seconds, works silently, loops cleanly. Use wide episode footage, not a cropped vertical teaser. Keep the lower left calm, because the headline sits there | A |
 | [ ] | H-02 | Hero cut for phones | 9:16 | 12 to 15 seconds. Can come straight from the Gary Vee teaser. Keep the lower half calm | A |
-| [ ] | T-01 | Teaser: Gary Vee, *Social Currency* | 9:16 | Full teaser with sound, 1:05 | A |
+| [x] | T-01 | Teaser: Gary Vee, *Social Currency* | 9:16 | Full teaser with sound, 1:05 | A |
 | [ ] | T-06 | Teaser: Bobbi Brown, *Take Your Time* | 9:16 | Full teaser with sound | A |
 | [ ] | T-08 | Teaser: Anna Mackenzie, *Good Job!* | 9:16 | Full teaser with sound, plus a caption file. Also used on Podcasts | A |
 | [ ] | T-02 | Teaser: Evan Spiegel, *Social Currency* | 9:16 | Full teaser with sound, 1:14 | A |
@@ -52,17 +52,17 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 | [ ] | V-01 | "How we work" video | 16:9 | About 75 seconds. Script is in `WEBSITE-COPY.md`, section 9 | B |
 
 ### Show logos
-SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
+Originals are in `Assets/Show Logos/` and are never changed. `npm run logos` makes the pure white copies in `public/logos/marquee-white/`, used only in the bar under the hero.
 
 | Done | Slot | Show | Priority |
 |---|---|---|---|
-| [ ] | LOGO-01 | Social Currency | A |
-| [ ] | LOGO-02 | Take Your Time | A |
-| [ ] | LOGO-05 | Good Job! | A |
-| [ ] | LOGO-04 | Brydge Club | A |
-| [ ] | LOGO-03 | Social Commerce Network | A |
-| [ ] | LOGO-07 | Just For Today | A |
-| [ ] | LOGO-06 | Nickolas Natali Show | A |
+| [x] | LOGO-01 | Social Currency | A |
+| [x] | LOGO-02 | Take Your Time | A |
+| [x] | LOGO-05 | Good Job! | A |
+| [x] | LOGO-04 | Brydge Club | A |
+| [x] | LOGO-03 | Social Commerce Network | A |
+| [x] | LOGO-07 | Just For Today | A |
+| [x] | LOGO-06 | Nickolas Natali Show | Set in type, no logo needed |
 
 ## Podcasts
 
@@ -98,7 +98,7 @@ W-02 to W-06 appear on the Work page and again on each show's own page, so one f
 | [ ] | W-07 | Creators & Coffee, show page | 16:9 | Still, or a 6 second silent preview | B |
 | [ ] | W-08 | Smart AF, show page | 16:9 | Still, or a 6 second silent preview | B |
 | [ ] | W-09 | hey, wait, show page | 16:9 | Still, or a 6 second silent preview | B |
-| [ ] | N-01, N-02 | Two Nickolas Natali Show clips | 16:9 or 9:16 | From Season 3 | B |
+| [ ] | N-01, N-02 | Two Nickolas Natali Show clips | 9:16 | From Season 3 | B |
 
 ## About
 
@@ -107,6 +107,62 @@ W-02 to W-06 appear on the Work page and again on each show's own page, so one f
 | [ ] | A-01 | The team at work | 16:9 | The photo on your current site works if you have the full-size original | A |
 | [ ] | A-02 | Portrait: Jai | 4:5 | Same light, background, distance and crop as A-03 | A |
 | [ ] | A-03 | Portrait: Hardik | 4:5 | Shoot in the same session as A-02 | A |
+
+## Every video, with its ID
+One row per video slot. This matches `src/data/videos.ts`, where the ID goes. Mux holds ten videos on the free plan, and these ten fill it. For W slots, a still works in place of a video.
+
+**Mux is connected.** Add the Playback ID to `videos.ts` and the video plays, with its first frame as the still picture. **R2 is not connected yet**, so an R2 ID does nothing for now.
+
+Two optional settings sit beside the ID: `end` stops a video early, in seconds, when the file has black or extra footage at the end. `burnedIn: true` starts the CC track switched off when captions are already in the picture.
+
+| Slot | Video | Page | Shape | Host | Sound | ID |
+|---|---|---|---|---|---|---|
+| T-01 | Gary Vee on Social Currency | Home, Social Currency case study | 9:16 | Mux | Yes | `Jd44zWD7vaxxRjUwp6pq8XPpkUG02Ea4CvsWEN3re3J4` |
+| T-06 | Bobbi Brown on Take Your Time | Home | 9:16 | Mux | Yes | |
+| T-08 | Anna Mackenzie on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | |
+| T-02 | Evan Spiegel on Social Currency | Home | 9:16 | Mux | Yes | |
+| T-07 | David and Kavi Moltz on Take Your Time | Home | 9:16 | Mux | Yes | |
+| T-09 | Deepica Mutyala on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | |
+| T-03 | Jim McKelvey on Social Currency | Social Currency case study | 9:16 | R2 | Yes | |
+| T-04 | Dan Clancy on Social Currency | Social Currency case study | 9:16 | R2 | Yes | |
+| T-05 | Dianna Cohen on Social Currency | Social Currency case study | 9:16 | R2 | Yes | |
+| P-05 | A guest intro from Good Job! with Hanna Goefft | Podcasts | 16:9 | R2 | No | |
+| R-01 | Testimonial from Sammi Cohen, host of Social Currency | Home, Social Currency case study | 16:9 | Mux | Yes | |
+| R-02 | Testimonial from Jay Moon Fields, host of hey, wait | Home, Podcasts | 16:9 | Mux | Yes | |
+| R-03 | Testimonial from Seth Kniep, founder of Enduring Legacy Mentors | Home | 16:9 | Mux | Yes | |
+| V-01 | How we work, a short video | Home | 16:9 | Mux | Yes | |
+| H-01 | Hero, desktop | Home | 16:9 | R2 | No | |
+| H-02 | Hero, phones | Home | 9:16 | R2 | No | |
+| S-01 | Panel 01, multicam interview | Home | 16:9 | R2 | No | |
+| S-02 | Panel 02, SCN broadcast | Home | 16:9 | R2 | No | |
+| P-01 | Hero | Podcasts | 16:9 | R2 | No | |
+| P-02 | A teaser | Podcasts | 16:9 | R2 | No | |
+| P-03 | A full edit | Podcasts | 16:9 | R2 | No | |
+| P-04 | Clean audio, before and after | Podcasts | 16:9 | R2 | No | |
+| P-06-1 | Social clip 1 of 4 | Podcasts | 9:16 | R2 | No | |
+| P-06-2 | Social clip 2 of 4 | Podcasts | 9:16 | R2 | No | |
+| P-06-3 | Social clip 3 of 4 | Podcasts | 9:16 | R2 | No | |
+| P-06-4 | Social clip 4 of 4 | Podcasts | 9:16 | R2 | No | |
+| L-01 | SCN broadcast segment | Live Shows | 16:9 | R2 | Yes | |
+| L-02 | Reel | Live Shows | 9:16 | R2 | No | |
+| L-03 | Captioned reel | Live Shows | 9:16 | R2 | No | |
+| L-04 | Short | Live Shows | 9:16 | R2 | No | |
+| L-05 | Short | Live Shows | 9:16 | R2 | No | |
+| L-06 | Reel | Live Shows | 9:16 | R2 | No | |
+| L-07 | Graphic, still or animated | Live Shows | 9:16 | R2 | No | |
+| W-01 | Social Currency | Work | 16:9 | R2 | No | |
+| W-02 | Take Your Time | Work and /work/take-your-time | 16:9 | R2 | No | |
+| W-05 | Good Job! | Work and /work/good-job | 16:9 | R2 | No | |
+| W-04 | Brydge Club | Work and /work/brydge-club | 16:9 | R2 | No | |
+| W-03 | Social Commerce Network | Work and /work/social-commerce-network | 16:9 | R2 | No | |
+| W-06 | Just For Today | Work and /work/just-for-today | 16:9 | R2 | No | |
+| W-07 | Creators & Coffee | /work/creators-and-coffee | 16:9 | R2 | No | |
+| W-08 | Smart AF | /work/smart-af | 16:9 | R2 | No | |
+| W-09 | hey, wait | /work/hey-wait | 16:9 | R2 | No | |
+| N-01 | Season 3 clip | /work/nickolas-natali | 9:16 | R2 | Yes | |
+| N-02 | Season 3 clip | /work/nickolas-natali | 9:16 | R2 | Yes | |
+
+R-04 (Antonio Corsi) is left out because it has no place on a page yet. C-01, P-07 and A-01 to A-03 are stills.
 
 ## Proof to keep on file
 These don't appear on the site, but they back up what it says.
