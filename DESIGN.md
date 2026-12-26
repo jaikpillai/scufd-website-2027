@@ -273,7 +273,7 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 | 1.1 Hero | Full screen. Footage fills an inset rounded panel with a 16px margin. Headline bottom left, text and buttons beneath. On phones the vertical cut fills the screen. | Intro, then Rise | H-01, H-02 |
 | 1.2 Shows | Single strip of white logos under the hero, visible on the first screen | Slow drift | LOGO-01 to 07 |
 | 1.3 Teasers | Headline alone in a lot of black space, then the teaser row at full width. Gary Vee first, then two teasers per show taking turns: Social Currency, Take Your Time, Good Job! | Focus, then Cut on the row | T-01, T-06, T-08, T-02, T-07, T-09 |
-| 1.4 Services | Two tall panels. Podcasts takes 7 columns in dusk color with a 16:9 slot. Live Shows takes 5 in indigo with a 9:16 slot. | Cut, 110ms apart | S-01, S-02 |
+| 1.4 Services | Two equal panels, 6 columns each. Podcasts in dusk, Live Shows in indigo. Each has a 16:9 slot along the bottom, the same size and level with the other. | Cut, 110ms apart | S-01, S-02 |
 | 1.5 Case study | Edge-to-edge still. Three very large figures across the bottom. Sammi's video opens from the same still. | Cut | C-01, R-01 |
 | 1.6 Reviews | Two 16:9 videos of unequal size, each with the client's quote beneath, then three written quotes in a staggered column | None | R-02, R-03 |
 | 1.7 How it works | Process video on the left stays in view while three steps pass on the right. Stacked on phones. | Cut on the video | V-01 |
@@ -306,7 +306,10 @@ Section numbers match `WEBSITE-COPY.md`. Copy there is final and this file doesn
 **Signature of this page:** one broadcast becoming many pieces. It has to use a real broadcast and the real pieces made from it.
 
 ### Work
-Large stills at varied widths in the approved order, each with show, format and one line. Hover or tap plays a preview. "Also worked with" is a plain list of names. Only Nickolas Natali Show links, to its case study. Slots W-01 to W-06.
+Large stills at varied widths in the approved order, each with show, format and one line. Hover or tap plays a preview. "Also worked with" is a plain list of names. Names link to their show page or case study, except JODcast and The Breadwinners, which are plain text. Slots W-01 to W-06.
+
+### Show pages
+One template for eight shows. Not used for the two with case studies, or for JODcast and The Breadwinners. Show name at full size, host beneath. Overview and plain text links on 5 columns, one 16:9 slot on 7. Then "Our part" as a divided list, and a quiet button back to Work. No big closing section and no motion of their own. Slots W-02 to W-09. A page still reads well with its slot hidden.
 
 ### Case studies
 Full-width still with the headline bottom left, figures beneath, then problem, work, result. Social Currency places four teasers beside "What we did" (T-01, T-03, T-04, T-05). Nickolas Natali fits one screen plus two clips (N-01, N-02).

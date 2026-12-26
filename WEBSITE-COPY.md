@@ -107,7 +107,7 @@ Every podcast episode we finish gets its own trailer. We find the moment that ma
 - Deepica Mutyala, founder of Live Tinted, on *Good Job!*
 
 ### 1.4 Services
-**Layout:** Two tall panels, numbered. Podcasts first and wider. Each has a moving still from a real show.
+**Layout:** Two equal panels, numbered, Podcasts first. Each has a 16:9 loop from a real show.
 
 **Copy**
 
@@ -353,6 +353,15 @@ New shows are welcome too.
 
 Jay Moon Fields, host of *hey, wait*
 
+### 2.7b Shows
+**Layout:** A plain list, show name left and host right. Each row links to the show's page, except JODcast and The Breadwinners.
+
+**Copy**
+
+## Podcasts we've worked on
+
+Social Currency (Sammi Cohen), Take Your Time (Dianna Cohen), Good Job! (Hanna Goefft), Brydge Club (Ruffin Mitchener), Just For Today (Adriana Sansam), Nickolas Natali Show (Nickolas Natali), Creators & Coffee (Erica Sietsma), Smart AF (Erica Sietsma), hey, wait (Jay Moon Fields), JODcast (Just One Dime), The Breadwinners (Alexis Contos)
+
 ### 2.8 Questions
 **Copy**
 
@@ -501,7 +510,7 @@ Button: **Book a call**
 300+ podcast episodes, and a live news show three days a week.
 
 ### 4.2 Featured shows
-**Layout:** Large stills at varied sizes, in this order. Show name, one tag and one line each. A click opens the best teaser.
+**Layout:** Large stills at varied sizes, in this order. Show name, one tag and one line each. The name and picture open the show's page.
 
 **Copy**
 
@@ -532,13 +541,13 @@ Podcast
 Adriana Sansam on grief after losing her husband, and on moving forward.
 
 ### 4.3 Also worked with
-**Layout:** A plain list of names. Only Nickolas Natali Show is a link, to its case study.
+**Layout:** A plain list of names. Each links to its page, except JODcast and The Breadwinners.
 
 **Copy**
 
 ## Also worked with
 
-Nickolas Natali Show, Creators & Coffee, SmartAF, hey, wait with Jay Moon Fields, JODcast, The Breadwinners
+Nickolas Natali Show, Creators & Coffee, Smart AF, hey, wait with Jay Moon Fields, JODcast, The Breadwinners
 
 ### 4.4 Final call to action
 **Copy**
@@ -546,6 +555,122 @@ Nickolas Natali Show, Creators & Coffee, SmartAF, hey, wait with Jay Moon Fields
 ## Your show could be next.
 
 Button: **Book a call**
+
+---
+
+# 4b. Show Pages
+
+One light page per show, at `/work/` plus the show's name. Social Currency and Nickolas Natali Show have full case studies instead. JODcast and The Breadwinners are named without a page or links (Hardik, 2026-12-26). The site reads these words from `src/data/shows.ts`, so change them in both places.
+
+**Layout:** Show name and host. The overview and links sit beside one 16:9 slot. Then "Our part" as a plain list, and a quiet way back to Work or to Book a call.
+
+**Same on every page:** Headings **Watch or listen** and **Our part**. Button: **See all our work**. Link: **Book a call**.
+
+### Take Your Time
+`/work/take-your-time` | Hosted by Dianna Cohen | Podcast | Slot W-02
+**Search description:** Take Your Time is hosted by Crown Affair founder Dianna Cohen. Scufd Studio handles all the post-production, plus distribution.
+
+Crown Affair founder Dianna Cohen on making things and defining success for yourself. Guests have included Bobbi Brown, and David and Kavi Moltz of D.S. & Durga.
+
+**Our part:** We handle all the post-production, plus distribution.
+- **Full episodes:** Edited, mixed and sound designed.
+- **Teasers:** A custom trailer for the conversation.
+- **Social cuts:** Short moments, ready to post.
+- **Distribution:** Publishing the finished episodes.
+
+**Links:** [Website](https://www.takeyourtimeuniverse.com/), [YouTube](https://www.youtube.com/@diannacohen), [Spotify](https://open.spotify.com/show/3axzhup3xHnmKDN0RguMWO), [Apple Podcasts](https://podcasts.apple.com/us/podcast/take-your-time/id1896516883)
+
+### Good Job!
+`/work/good-job` | Hosted by Hanna Goefft | Podcast | Slot W-05
+**Search description:** Good Job! is a six-episode series from Hanna Goefft and Robert Half. Scufd Studio did the post-production, from full episodes to guest intros.
+
+Hanna Goefft asks people with unusual careers how they made each decision. Guests include Live Tinted founder Deepica Mutyala and startup advisor Anna Mackenzie. A six-episode series with Robert Half.
+
+**Our part:** We did all the post-production, across all six episodes.
+- **Full episodes:** Edited, mixed and sound designed.
+- **Teasers:** Each cut to its own pace.
+- **Guest intros:** Custom graphics for each guest.
+- **Social cuts:** Short moments, ready to post.
+
+**Links:** [YouTube](https://www.youtube.com/playlist?list=PLRGHFY5WEkH4), [Hanna's newsletter](https://hannagetshired.substack.com/)
+
+### Brydge Club
+`/work/brydge-club` | Hosted by Ruffin Mitchener | Podcast | Slot W-04
+**Search description:** On Brydge Club, Ruffin Mitchener talks to female founders and investors. Scufd Studio handled all the post-production, plus distribution.
+
+Ruffin Mitchener with the female founders and investors behind well-known companies. Episodes have told the stories of Bobbie, Vanta, Figs and Primal Kitchen.
+
+**Our part:** All the post-production, plus distribution.
+- **Full episodes:** Edited, mixed and sound designed.
+- **Teasers:** Widescreen, made to play before the episode starts.
+- **Social cuts:** Short moments, ready to post.
+- **Distribution:** Publishing the finished episodes.
+
+**Links:** [YouTube](https://www.youtube.com/@brydgeclub), [Spotify](https://open.spotify.com/show/0g1GQomnbQUOJtYVBoCDzZ), [Apple Podcasts](https://podcasts.apple.com/us/podcast/brydge-club-by-ruffin-mitchener/id1647851504), [Substack](https://brydgeclub.substack.com/)
+
+### Social Commerce Network
+`/work/social-commerce-network` | Hosted by Sammi Cohen and Alaina Hartley | Live show | Slot W-03
+**Search description:** Social Commerce Network is a live business news show. Scufd Studio turns each broadcast into reels, shorts and graphics overnight.
+
+A live business news show about consumer brands, tech, media and the creator economy. It airs from Los Angeles on Tuesdays, Wednesdays and Thursdays at 11am Pacific.
+
+**Our part:** We've been SCN's post-production team since launch.
+- **Reels and shorts:** Cut from each broadcast and delivered overnight.
+- **Graphics:** Made from the same broadcast.
+
+**Links:** [Website](https://www.scn.live/), [YouTube](https://www.youtube.com/@watchscn_live), [Spotify](https://open.spotify.com/show/5OEZuo7E6l6b7fY8emU0K1), [Apple Podcasts](https://podcasts.apple.com/us/podcast/scn/id6815863554)
+
+### Just For Today
+`/work/just-for-today` | Hosted by Adriana Sansam | Podcast | Slot W-06
+**Search description:** On Just For Today, Adriana Sansam talks about grief and moving forward. Scufd Studio worked on its episodes, intro, clips and distribution.
+
+Adriana Sansam on grief after losing her husband, and on moving forward. Her guests talk about addiction, sobriety and life after loss.
+
+**Our part:** All the post-production, plus distribution.
+- **Full episodes:** The whole edit, from raw recording to finished episode.
+- **Podcast intro:** A custom opening made by our team.
+- **Social clips:** Taken from the episodes.
+- **Distribution:** Publishing the finished episodes.
+
+**Links:** [YouTube](https://www.youtube.com/@justfortodaypodcast), [Spotify](https://open.spotify.com/show/3wnhsRjzEZBXrtmXhL4eYq), [Apple Podcasts](https://podcasts.apple.com/us/podcast/just-for-today-podcast/id1800278399)
+
+### Creators & Coffee
+`/work/creators-and-coffee` | Hosted by Erica Sietsma | Podcast | Slot W-07
+**Search description:** Creators & Coffee is Autofluencer's show for car and motorsport creators. Scufd Studio handled its concept, brand identity, post-production and distribution.
+
+Autofluencer's show for car and motorsport creators. Erica Sietsma asks racers, builders and brands how sponsorships get signed and audiences grow.
+
+**Our part:** We helped launch the series, and handle all its post-production and distribution.
+- **Concept:** From the first idea for the series.
+- **Brand identity:** One look across YouTube and LinkedIn.
+- **Full episodes:** 40+ edited so far.
+- **Distribution:** Publishing the finished episodes.
+
+**Links:** [YouTube](https://www.youtube.com/playlist?list=PL38_59WU2kP41rWMWYVScaXpggers5a4j)
+
+### Smart AF
+`/work/smart-af` | Hosted by Erica Sietsma | Podcast | Slot W-08
+**Search description:** Smart AF is Autofluencer's podcast for automotive, motorsport and outdoor brands, hosted by Erica Sietsma. Episodes edited by Scufd Studio.
+
+Autofluencer's show for automotive, motorsport and outdoor brands. Erica Sietsma asks marketers and founders what is working in affiliate programs, sponsorships and branding.
+
+**Our part:** We edit the show for Autofluencer, who also make Creators & Coffee.
+- **Episodes:** Edited from the raw recordings.
+
+**Links:** [YouTube](https://www.youtube.com/playlist?list=PL38_59WU2kP6XPJFXoK5C3pBDUxBZ13AT), [Spotify](https://open.spotify.com/show/2aZmwq6ex45STAl6JkRqn3), [Apple Podcasts](https://podcasts.apple.com/us/podcast/smart-af-by-autofluencer/id1895386811)
+
+### hey, wait
+`/work/hey-wait` | Hosted by Jay Moon Fields | Podcast | Slot W-09
+**Search description:** hey, wait is Jay Moon Fields' podcast on people-pleasing and how to stop. Scufd Studio worked on episodes, clips and the animated intro.
+
+Somatic coach Jay Moon Fields on people-pleasing: where the habit comes from, and how to stop. Solo episodes run alongside conversations with guests.
+
+**Our part:** We worked on part of the show's run.
+- **Episodes:** Edited, with extra visuals for people watching on YouTube.
+- **Animated intro:** Made for the show.
+- **Social clips:** Picked from each conversation by our team.
+
+**Links:** [Website](https://www.jaymoonfields.com/), [Spotify](https://open.spotify.com/show/4ggpeSHBZ1358MoNXt6tdE), [Apple Podcasts](https://podcasts.apple.com/us/podcast/hey-wait/id1810486310)
 
 ---
 

@@ -3,15 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Slot from '../../components/Slot.astro';
 import Button from '../../components/Button.astro';
 import Close from '../../components/Close.astro';
-const shows = [
-  ['W-01', 'Social Currency', 'Podcast', 'Sammi Cohen on the stories shaping business and culture. 60+ episodes.', 'Read the case study', '/work/social-currency'],
-  ['W-02', 'Take Your Time', 'Podcast', 'Crown Affair founder Dianna Cohen on making things and defining success for yourself.'],
-  ['W-05', 'Good Job! with Hanna Goefft', 'Podcast', 'Hanna Goefft on career decisions, with guests including Live Tinted founder Deepica Mutyala. A six-episode series with Robert Half.'],
-  ['W-04', 'Brydge Club', 'Podcast', 'Ruffin Mitchener with the female founders and investors behind well-known companies.'],
-  ['W-03', 'Social Commerce Network', 'Live show', 'Business news with Sammi Cohen and Alaina Hartley, turned into social content overnight.', 'Explore live shows', '/live-shows'],
-  ['W-06', 'Just For Today', 'Podcast', 'Adriana Sansam on grief after losing her husband, and on moving forward.'],
-];
-const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
+import { shows, showUrl } from '../../data/shows';
+const featured = shows.filter((s) => s.featured), also = shows.filter((s) => !s.featured);
 ---
 <Base title="Our Work: Podcasts and Live Shows | Scufd Studio"
   description="Podcasts and live shows finished by Scufd Studio, including Social Currency, Take Your Time, Good Job! and Brydge Club.">
@@ -20,20 +13,22 @@ const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
     <p class="lead">300+ podcast episodes, and a live news show three days a week.</p>
   </section>
   <section class="wrap shows">
-    {shows.map(([id, name, tag, line, cta, href], i) => (
-      <article class={`s${i}`} id={slug(name)}>
-        <div data-cut={i % 2 ? '0' : '0'}><Slot id={id} mode="hover" eager={i === 0} /></div>
-        <div class="meta"><h2 class="title">{name}</h2><span class="data">{tag}</span></div>
-        <p>{line}</p>
-        {cta && <Button href={href} kind="secondary" small aria-label={`${cta}: ${name}`}>{cta}</Button>}
+    {featured.map((show, i) => (
+      <article class={`s${i}`} id={show.slug}>
+        <div data-cut="0"><Slot id={show.slot!} mode="hover" eager={i === 0}><a class="over" href={showUrl(show)} tabindex="-1" aria-hidden="true"></a></Slot></div>
+        <div class="meta"><h2 class="title"><a href={showUrl(show)}>{show.slug === 'good-job' ? 'Good Job! with Hanna Goefft' : show.name}</a></h2><span class="data">{show.kind}</span></div>
+        <p>{show.featured}</p>
+        {show.cta && <Button href={show.cta[1]} kind="secondary" small aria-label={`${show.cta[0]}: ${show.name}`}>{show.cta[0]}</Button>}
       </article>
     ))}
   </section>
   <section class="section wrap also">
     <h2>Also worked with</h2>
     <ul>
-      <li><a href="/work/nickolas-natali">Nickolas Natali Show <span class="data">Case study</span></a></li>
-      {['Creators & Coffee', 'SmartAF', 'hey, wait with Jay Moon Fields', 'JODcast', 'The Breadwinners'].map((n) => <li>{n}</li>)}
+      {also.map((show) => {
+        const url = showUrl(show), name = show.slug === 'hey-wait' ? 'hey, wait with Jay Moon Fields' : show.name;
+        return <li>{url ? <a href={url}>{name}{show.caseStudy && <span class="data">Case study</span>}</a> : name}</li>;
+      })}
     </ul>
   </section>
   <Close slot="after" title="Your show could be next." />
@@ -45,6 +40,8 @@ const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
   .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 18px; }
   .meta h2 { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.2; letter-spacing: -0.015em; }
   .meta span { white-space: nowrap; }
+  .meta a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: transparent; transition: text-decoration-color 160ms ease; }
+  .over { position: absolute; inset: 0; z-index: 1; }
   article p { color: var(--fog); margin-top: 6px; max-width: 48ch; }
   article :global(.btn) { margin-top: 18px; }
   @media (min-width: 900px) {
@@ -57,6 +54,6 @@ const slug = (s: string) => s.toLowerCase().replace(/\W+/g, '-');
   .also li { font-size: clamp(1.375rem, 2.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.5; color: var(--fog); }
   .also a { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--line); transition: text-decoration-color 160ms ease; }
   .also a .data { font-size: 0.875rem; letter-spacing: 0; vertical-align: middle; margin-left: 8px; color: var(--fog); }
-  @media (hover: hover) { .also a:hover { text-decoration-color: currentColor; } }
+  @media (hover: hover) { .also a:hover, article:has(.over:hover) .meta a, .meta a:hover { text-decoration-color: currentColor; } }
   @media (min-width: 900px) { .also { grid-template-columns: 5fr 7fr; } }
 </style>

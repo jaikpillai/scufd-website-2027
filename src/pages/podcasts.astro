@@ -5,6 +5,8 @@ import Button from '../components/Button.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
 import { homeTeasers } from '../data/videos';
+import { shows, showUrl } from '../data/shows';
+const podcasts = shows.filter((s) => s.kind === 'Podcast');
 const goodJob = homeTeasers.filter((t) => t.show === 'Good Job!');
 const faq: [string, string][] = [
   ['How do packages work?', 'We plan in blocks of four episodes. On a weekly schedule, that’s your whole month.'],
@@ -45,7 +47,7 @@ const faq: [string, string][] = [
   <section class="section wrap gj">
     <div class="gj-text">
       <h2>Six conversations, each cut to its own pace.</h2>
-      <p class="lead">On <em>Good Job!</em>, Hanna Goefft talks to a beauty founder, a chef, an investor and a career coach about how they got there. Each one needed its own rhythm and its own opening minute.</p>
+      <p class="lead">On <a href="/work/good-job"><em>Good Job!</em></a>, Hanna Goefft talks to a beauty founder, a chef, an investor and a career coach about how they got there. Each one needed its own rhythm and its own opening minute.</p>
       <p>A six-episode series with Robert Half.</p>
       <Button href="/work" kind="secondary">See all our work</Button>
     </div>
@@ -88,6 +90,12 @@ const faq: [string, string][] = [
   </section>
 
   <section class="section wrap"><figure><div data-cut><Slot id="R-02" mode="player" /></div><figcaption><div class="jq"><p>“They were able to listen to my episodes and pull out the most interesting or salient parts without me having to coach them at all.”</p><p>“They made a really cool animated intro and they were able to create more interesting visuals during the episodes so that people watching on YouTube had something a lot more compelling to watch.”</p></div>Jay Moon Fields, host of <em>hey, wait</em></figcaption></figure></section>
+
+  <section class="section wrap pods">
+    <h2>Podcasts we’ve worked on</h2>
+    <ul>{podcasts.map((s) => { const url = showUrl(s), Row = url ? 'a' : 'div';
+      return <li><Row class="row" href={url}><span>{s.name}</span> <span class="host">{s.host}</span></Row></li>; })}</ul>
+  </section>
 
   <Faq items={faq} />
   <Close slot="after" title="Got an episode ready to edit?" />
@@ -132,5 +140,14 @@ const faq: [string, string][] = [
   .who h2 { max-width: 10em; }
   .who ul { margin: 36px 0 28px; display: grid; gap: 10px; color: var(--fog); }
   @media (min-width: 900px) { .who ul, .who > p { margin-left: 41.6%; } }
+  .gj-text .lead a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .pods { display: grid; gap: 32px var(--gap); }
+  .pods h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); max-width: 8em; }
+  .pods li { border-top: 1px solid var(--line); } .pods li:last-child { border-bottom: 1px solid var(--line); }
+  .pods .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 24px; padding: 16px 0; font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 500; letter-spacing: -0.015em; }
+  .pods a span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--line); transition: text-decoration-color 160ms ease; }
+  .pods .host { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--fog); }
+  @media (hover: hover) { .pods a:hover span:first-child { text-decoration-color: currentColor; } }
+  @media (min-width: 900px) { .pods { grid-template-columns: 5fr 7fr; } }
   figcaption { margin-top: 14px; color: var(--fog); font-size: 1rem; }
 </style>

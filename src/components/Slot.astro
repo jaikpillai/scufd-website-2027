@@ -49,4 +49,5 @@ const player = mode === 'player';
   {video && mode !== 'player' && (
     <button type="button" class="pause" data-a="play" aria-label="Play"><Icon name="play" /><Icon name="pause" /></button>
   )}
+  <slot />
 </div>

@@ -1,6 +1,7 @@
 ---
 import { EMAIL } from '../data/site';
 import Mark from './Mark.astro';
+import { shows, showUrl } from '../data/shows';
 ---
 <footer class="footer wrap">
   <div class="foot-studio">
@@ -9,9 +10,8 @@ import Mark from './Mark.astro';
   </div>
   <nav aria-label="Services"><strong>Services</strong>
     <a href="/podcasts">Podcasts</a><a href="/live-shows">Live Shows</a></nav>
-  <nav aria-label="Work"><strong>Work</strong>
-    <a href="/work/social-currency">Social Currency</a><a href="/work#take-your-time">Take Your Time</a>
-    <a href="/work#good-job-with-hanna-goefft">Good Job!</a><a href="/work#brydge-club">Brydge Club</a><a href="/work">All work</a></nav>
+  <nav aria-label="Work" ><strong>Work</strong>
+    {shows.slice(0, 4).map((s) => <a href={showUrl(s)}>{s.name}</a>)}<a href="/work">All work</a></nav>
   <nav aria-label="Contact"><strong>Contact</strong>
     <a href="/book">Book a call</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></nav>
   <p class="legal">Scufd Studio Private Limited. All rights reserved.</p>

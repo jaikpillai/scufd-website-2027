@@ -13,6 +13,7 @@ Marketing site for Scufd Studio, a post-production team for podcasts and live sh
 | `.agents/product-marketing.md` | Audience, offer, voice and proof. Use it as the product brief (there is no PRODUCT.md) |
 | `CONTEXT-AND-AUDIT.md` | Background, old-site audit, redirects. **Some facts are out of date** |
 | `src/data/videos.ts` | Teaser order and captions, and where each video is hosted. Mux and R2 aren't connected yet |
+| `src/data/shows.ts` | Every show: page copy, host, links, slot. Feeds Work, Podcasts, the footer and the show pages. JODcast and The Breadwinners are named only, with no page or links. The footer shows the top four. Never add a link without opening it. Never link justonedime.com, it is now a gambling site |
 | `Assets/` | `scufd-mark.svg` is the logo to use. Client media goes in `Assets/media/` |
 | `references/` | Screenshots of the three reference sites, intro keyframes and videos, and `intro/scufd-intro-storyboard.png` |
 

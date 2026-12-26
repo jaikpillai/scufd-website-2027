@@ -5,7 +5,7 @@
 // host 'mux': watched with sound. The free plan holds 10 videos, and the 10 below fill it.
 // host 'r2':  silent loops, plus videos with sound that don't fit in the Mux ten.
 // id stays null until the video is uploaded. The player is not connected to Mux or R2 yet.
-import type { SlotId } from './slots';
+import type { Shape, SlotId } from './slots';
 
 export interface Video {
   slot: SlotId;
@@ -36,6 +36,12 @@ export const caseStudyTeasers: Video[] = [
 
 /** Good Job! guest intro, in the "A guest intro" tile on Podcasts. */
 export const guestIntro: Video = { slot: 'P-05', show: GJ, who: 'Guest intro', host: 'r2', id: null };
+
+/** Silent loops in the two homepage panels, 01 Podcasts and 02 Live shows. Both widescreen, so the panels match. */
+export const panelLoops: (Video & { shape: Shape })[] = [
+  { slot: 'S-01', shape: '16:9', show: 'Podcasts panel', who: 'Multicam interview', host: 'r2', id: null },
+  { slot: 'S-02', shape: '16:9', show: 'Social Commerce Network', who: 'Clip from a broadcast', host: 'r2', id: null },
+];
 
 export const testimonials: Video[] = [
   { slot: 'R-01', show: SC, who: 'Sammi Cohen', host: 'mux', id: null },

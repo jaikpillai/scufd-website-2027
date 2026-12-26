@@ -43,7 +43,7 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 | [ ] | T-04 | Teaser: Dan Clancy, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:08 | A |
 | [ ] | T-05 | Teaser: Dianna Cohen, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:04 | A |
 | [ ] | S-01 | Podcasts panel loop | 16:9 | 6 to 8 seconds, silent, multicam interview | A |
-| [ ] | S-02 | Live Shows panel loop | 9:16 | 6 to 8 seconds, silent, an SCN reel | A |
+| [ ] | S-02 | Live Shows panel loop | 16:9 | 6 to 8 seconds, silent, a widescreen moment from an SCN broadcast. Not a cropped vertical reel | A |
 | [ ] | C-01 | Sammi on the *Social Currency* set | 16:9 | Still, 2400px or wider. Leave space along the bottom for figures | A |
 | [ ] | R-01 | Testimonial: Sammi Cohen | 16:9 | Full video with sound, plus a caption file. Tell me if it was shot vertically | A |
 | [ ] | R-02 | Testimonial: Jay Moon Fields | 16:9 | Full video with sound, plus a caption file. Also used on Podcasts | A |
@@ -84,7 +84,8 @@ SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
 | [ ] | L-02 to L-06 | Five pieces made from that same segment or broadcast | 9:16 | Full pieces. They must really come from L-01's broadcast | A |
 | [ ] | L-07 | One SCN graphic | 9:16 | Still or short animation | B |
 
-## Work and case studies
+## Work, show pages and case studies
+W-02 to W-06 appear on the Work page and again on each show's own page, so one file covers both.
 
 | Done | Slot | What it is | Shape | Details | Priority |
 |---|---|---|---|---|---|
@@ -94,6 +95,9 @@ SVG is best, or a transparent PNG at least 1000px wide. I'll make them white.
 | [ ] | W-04 | Brydge Club | 16:9 | Same | A |
 | [ ] | W-03 | Social Commerce Network | 16:9 | Same | A |
 | [ ] | W-06 | Just For Today | 16:9 | Same | A |
+| [ ] | W-07 | Creators & Coffee, show page | 16:9 | Still, or a 6 second silent preview | B |
+| [ ] | W-08 | Smart AF, show page | 16:9 | Still, or a 6 second silent preview | B |
+| [ ] | W-09 | hey, wait, show page | 16:9 | Still, or a 6 second silent preview | B |
 | [ ] | N-01, N-02 | Two Nickolas Natali Show clips | 16:9 or 9:16 | From Season 3 | B |
 
 ## About

@@ -183,12 +183,11 @@ const faq: [string, string][] = [
   .panel :global(.pause) { z-index: 3; }
   .dusk { color: var(--night); background: radial-gradient(90% 70% at 100% 100%, #7c2f6b, transparent), radial-gradient(90% 80% at 0% 100%, var(--rose), transparent), var(--ember); }
   .indigo { background: radial-gradient(100% 60% at 0% 100%, #1b1a52, transparent), radial-gradient(80% 60% at 100% 60%, #5a4fe0, transparent), var(--indigo); }
-  .indigo :global(.slot) { width: 62%; max-width: 250px; margin-left: auto; }
   @media (hover: hover) {
     .dusk:hover :global(.btn) { background: var(--night); color: var(--white); }
     .indigo:hover :global(.btn) { background: var(--white); color: var(--night); }
   }
-  @media (min-width: 1024px) { .services { grid-template-columns: 7fr 5fr; } .indigo :global(.slot) { margin-top: -84px; } }
+  @media (min-width: 900px) { .services { grid-template-columns: 1fr 1fr; } }
 
   .case { position: relative; }
   .case-still { position: relative; }
