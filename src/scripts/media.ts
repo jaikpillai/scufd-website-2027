@@ -1,9 +1,13 @@
 // Plays, pauses and controls every video slot. Nothing makes sound until it is asked to.
+import { storyboard, type Board } from './storyboard';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 639px)');
 const hover = matchMedia('(hover: hover)');
 const visible = new Map<HTMLElement, number>();
 const held = new WeakSet<Element>(); // paused by the visitor, so leave it alone
+const quiet = new WeakSet<HTMLVideoElement>(); // muted by the visitor with the sound button
+// Playing without sound because the site started it (a loop or a preview), not because the visitor muted it.
+const silent = (v: HTMLVideoElement) => v.muted && !quiet.has(v);
 
 const videoOf = (s: Element) => s.querySelector<HTMLVideoElement>(':scope > video');
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -40,7 +44,10 @@ const fold = (text: string) => {
   }
   return [...out, line].join('\n');
 };
-const start = (v: HTMLVideoElement) => void v.play().catch(() => {});
+const start = (v: HTMLVideoElement) => void v.play().catch((e) => {
+  // A browser that won't start sound without a fresh click: play silently rather than not at all.
+  if (e?.name === 'NotAllowedError' && !v.muted) { v.muted = true; void v.play().catch(() => {}); }
+});
 const play = (v: HTMLVideoElement) => {
   wanted.add(v);
   if (done(v)) v.currentTime = 0;
@@ -70,7 +77,7 @@ export function settle() {
     const v = videoOf(s);
     if (!v) return;
     if (list.includes(s)) { if (v.paused && !done(v)) play(v); }
-    else if (!v.paused && (v.muted || (visible.get(s) ?? 0) < 0.1) && s.dataset.mode !== 'hover') stop(v);
+    else if (!v.paused && (silent(v) || (visible.get(s) ?? 0) < 0.1) && s.dataset.mode !== 'hover') stop(v);
     else if (v.paused && v.muted) wanted.delete(v);
   });
 }
@@ -103,12 +110,73 @@ function hush(except: HTMLVideoElement) {
 document.addEventListener('play', (e) => { const v = e.target as HTMLVideoElement; if (!v.muted) hush(v); }, true);
 document.addEventListener('volumechange', (e) => { const v = e.target as HTMLVideoElement; if (!v.muted && !v.paused) hush(v); }, true);
 
-export function withSound(s: Element) {
+// The visitor chose this video. It plays with sound (unless they muted it themselves) from where they
+// left it, and every other player stops where it is. Only a finished video starts over.
+function listen(s: Element) {
   const v = videoOf(s);
   if (!v) return;
   document.querySelectorAll<HTMLVideoElement>('.slot > video').forEach((o) => { if (o !== v) { o.muted = true; if (o.closest('.slot')?.getAttribute('data-mode') === 'player') stop(o); } });
   held.delete(s);
-  v.currentTime = 0; v.muted = false; play(v);
+  if (!quiet.has(v)) v.muted = false;
+  s.dispatchEvent(new CustomEvent('sound', { bubbles: true, detail: !v.muted }));
+  play(v);
+}
+
+// Clicking the picture. A silent preview carries on with sound; anything else plays or pauses.
+function toggle(s: HTMLElement) {
+  const v = videoOf(s);
+  if (!v) return;
+  if (v.paused || silent(v)) listen(s);
+  else { held.add(s); stop(v); }
+}
+
+// Preview stills above the seek bar, taken from the storyboard Mux makes of every video.
+const THUMB = 12; // width of the seek bar's handle, in px
+function preview(v: HTMLVideoElement, seek: HTMLInputElement, peek: HTMLElement) {
+  const img = peek.querySelector<HTMLElement>('.peek-img')!, label = peek.querySelector<HTMLElement>('.peek-time')!;
+  let board: Board | null = null, over = false, dragging = false, timer = 0;
+  const get = () => storyboard(v.dataset.mux!).then((b) => { board = b; });
+  const along = (e: PointerEvent) => {
+    const r = seek.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (e.clientX - r.left - THUMB / 2) / (r.width - THUMB)));
+  };
+  // p runs from 0 at the start of the bar to 1 at the end.
+  const show = (p: number) => {
+    if (!board) return;
+    const t = p * (length(v) || board.duration);
+    const f = board.frames.find((f) => t < f.to) ?? board.frames[board.frames.length - 1];
+    peek.hidden = false;
+    const k = img.offsetWidth / f.w;
+    img.style.aspectRatio = `${f.w} / ${f.h}`;
+    img.style.backgroundImage = `url("${board.src}")`;
+    img.style.backgroundSize = `${board.width * k}px ${board.height * k}px`;
+    img.style.backgroundPosition = `${-f.x * k}px ${-f.y * k}px`;
+    label.textContent = fmt(t);
+    // Over the same point on the bar, but never past the edge of the player.
+    const bar = seek.getBoundingClientRect(), box = (peek.offsetParent as HTMLElement).getBoundingClientRect();
+    const x = bar.left - box.left + THUMB / 2 + p * (bar.width - THUMB), half = peek.offsetWidth / 2 + 8;
+    peek.style.left = `${Math.min(box.width - half, Math.max(half, x))}px`;
+  };
+  const hideLater = (ms: number) => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { if (!over && !dragging) peek.hidden = true; }, ms);
+  };
+  seek.addEventListener('pointerenter', (e) => { void get(); over = e.pointerType === 'mouse'; });
+  seek.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') show(along(e)); });
+  seek.addEventListener('pointerleave', () => { over = false; hideLater(0); });
+  seek.addEventListener('pointerdown', () => { dragging = true; void get(); });
+  const up = () => { if (dragging) { dragging = false; hideLater(400); } };
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+  // Dragging on a touch screen, or using the arrow keys, moves the still along with the handle.
+  seek.addEventListener('input', () => {
+    if (over) return;
+    void get().then(() => show(+seek.value / 1000));
+    if (!dragging) hideLater(900);
+  });
+  seek.addEventListener('focus', () => void get());
+  seek.addEventListener('blur', () => hideLater(0));
+  v.addEventListener('play', () => void get(), { once: true });
 }
 
 document.querySelectorAll<HTMLElement>('.slot').forEach((s) => {
@@ -118,19 +186,27 @@ document.querySelectorAll<HTMLElement>('.slot').forEach((s) => {
   const btn = (a: string) => s.querySelector<HTMLButtonElement>(`[data-a="${a}"]`);
   const seek = s.querySelector<HTMLInputElement>('.seek');
   const time = s.querySelector('[data-time]');
+  const player = s.dataset.mode === 'player';
+  const hit = s.closest('[data-tile]')?.querySelector<HTMLElement>('[data-hit]');
   const sync = () => {
     s.classList.toggle('playing', !v.paused);
     btn('play')?.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
     btn('mute')?.setAttribute('aria-pressed', String(!v.muted));
+    if (hit) hit.setAttribute('aria-label', `${v.paused || silent(v) ? (quiet.has(v) ? 'Play' : 'Play with sound') : 'Pause'}: ${hit.dataset.name}`);
   };
   ['play', 'pause', 'ended', 'volumechange'].forEach((n) => v.addEventListener(n, sync));
   btn('play')?.addEventListener('click', () => {
-    if (v.paused) {
-      held.delete(s);
-      if (s.dataset.mode === 'player' && !s.closest('[data-tile]') && v.currentTime === 0) withSound(s); else play(v);
-    } else { held.add(s); stop(v); }
+    if (!v.paused) { held.add(s); stop(v); }
+    else if (player) listen(s);
+    else { held.delete(s); play(v); }
   });
-  btn('mute')?.addEventListener('click', () => { v.muted = !v.muted; });
+  btn('mute')?.addEventListener('click', () => {
+    if (v.muted) quiet.delete(v); else quiet.add(v);
+    v.muted = !v.muted;
+    s.dispatchEvent(new CustomEvent('sound', { bubbles: true, detail: !v.muted }));
+  });
+  // Clicking the picture plays or pauses. Teaser tiles have their own button over the picture.
+  if (player && !hit) v.addEventListener('click', () => toggle(s));
   btn('full')?.addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (s.requestFullscreen) s.requestFullscreen();
@@ -172,8 +248,10 @@ document.querySelectorAll<HTMLElement>('.slot').forEach((s) => {
       if (time) time.textContent = `${fmt(v.currentTime)} / ${fmt(length(v))}`;
     });
     seek.addEventListener('input', () => { if (v.duration) v.currentTime = (+seek.value / 1000) * length(v); });
+    const peek = s.querySelector<HTMLElement>('.peek');
+    if (peek && v.dataset.mux) preview(v, seek, peek);
   }
-  s.addEventListener('play-with-sound', () => withSound(s));
+  s.addEventListener('play-with-sound', () => listen(s));
   if (s.dataset.mode === 'hover' && hover.matches) {
     s.addEventListener('pointerenter', () => { if (!reduced.matches && !held.has(s)) play(v); });
     s.addEventListener('pointerleave', () => stop(v));
@@ -187,12 +265,19 @@ document.querySelectorAll<HTMLElement>('[data-teasers]').forEach((row) => {
   const [prev, next] = ['prev', 'next'].map((d) => row.querySelector<HTMLButtonElement>(`[data-${d}]`)!);
   let i = 0;
   let pinned = false; // a chosen tile stays chosen until the visitor scrolls the row
+  // The visitor's sound choice for the row: null until they make one, then on (true) or off (false).
+  // It carries over as they move between teasers, so one they heard with sound comes back with sound.
+  let sound: boolean | null = null;
+  row.addEventListener('sound', (e) => { sound = (e as CustomEvent<boolean>).detail; });
   const set = (n: number) => {
     i = Math.max(0, Math.min(tiles.length - 1, n));
     tiles.forEach((t, k) => {
       t.toggleAttribute('data-active', k === i);
       t.querySelectorAll<HTMLElement>('.ctl button, .ctl input').forEach((b) => (b.tabIndex = k === i ? 0 : -1));
-      if (k !== i) { const v = t.querySelector('video'); if (v) { stop(v); v.muted = true; } }
+      const v = t.querySelector('video');
+      if (!v) return;
+      if (k !== i) stop(v); // paused where it is; it keeps its sound setting
+      else if (sound !== null) { v.muted = !sound; if (sound) quiet.delete(v); else quiet.add(v); }
     });
     prev.disabled = i === 0; next.disabled = i === tiles.length - 1;
     settle();
@@ -217,9 +302,13 @@ document.querySelectorAll<HTMLElement>('[data-teasers]').forEach((row) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
   });
+  // Clicking the active teaser plays or pauses it. Clicking another brings it forward and plays it
+  // with sound, from wherever it was left.
   tiles.forEach((t, k) => t.querySelector('[data-hit]')!.addEventListener('click', () => {
-    if (k !== i) go(k);
-    withSound(t.querySelector('.slot')!);
+    const s = t.querySelector<HTMLElement>('.slot')!;
+    if (k === i) return toggle(s);
+    go(k);
+    listen(s);
   }));
   set(0);
 });
