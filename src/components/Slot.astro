@@ -44,6 +44,7 @@ const player = mode === 'player';
   )}
   {player && (plays || empty) && (
     <div class="ctl">
+      {mux && <div class="peek" aria-hidden="true" hidden><i class="peek-img"></i><span class="data peek-time">0:00</span></div>}
       <input type="range" class="seek" min="0" max="1000" value="0" aria-label="Position" disabled={empty} data-a="seek" />
       <button type="button" data-a="play" aria-label="Play" disabled={empty}><Icon name="play" /><Icon name="pause" /></button>
       <span class="data time" data-time>{info.time ?? '0:00'}</span>

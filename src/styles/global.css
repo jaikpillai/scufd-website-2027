@@ -170,6 +170,15 @@ h3, p, li, figcaption { text-wrap: balance; }
 .playing > .pause .i-pause, .playing > .ctl [data-a='play'] .i-pause { display: block; }
 [data-a='mute'] .i-sound, [data-a='mute'][aria-pressed='true'] .i-muted { display: none; }
 [data-a='mute'][aria-pressed='true'] .i-sound { display: block; }
+.slot[data-mode='player'] > video { cursor: pointer; }
+
+/* Preview still over the seek bar, from the Mux storyboard. Sits just above the bar, centred on the pointer. */
+.peek { position: absolute; left: 0; bottom: calc(100% - 22px); translate: -50% 0; width: clamp(104px, 24cqi, 208px); border: 1px solid rgb(255 255 255 / 0.55); border-radius: 8px; overflow: hidden; background: var(--night); pointer-events: none; }
+.slot[data-shape='9:16'] .peek { width: clamp(68px, 28cqi, 128px); }
+.peek[hidden] { display: none; }
+.peek-img { display: block; aspect-ratio: 16 / 9; background: var(--raised) no-repeat; }
+.slot[data-shape='9:16'] .peek-img { aspect-ratio: 9 / 16; }
+.peek-time { display: block; padding: 5px 0 6px; text-align: center; line-height: 1; }
 
 /* Full-screen hero frame, shared by Home, Podcasts and case studies */
 .hero { position: relative; padding: var(--inset); }
