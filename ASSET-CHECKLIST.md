@@ -34,7 +34,7 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 | [ ] | H-01 | Hero cut for desktop, opening on Gary Vee | 16:9 | 12 to 15 seconds, works silently, loops cleanly. Use wide episode footage, not a cropped vertical teaser. Keep the lower left calm, because the headline sits there | A |
 | [ ] | H-02 | Hero cut for phones | 9:16 | 12 to 15 seconds. Can come straight from the Gary Vee teaser. Keep the lower half calm | A |
 | [x] | T-01 | Teaser: Gary Vee, *Social Currency* | 9:16 | Full teaser with sound, 1:05 | A |
-| [ ] | T-06 | Teaser: Bobbi Brown, *Take Your Time* | 9:16 | Full teaser with sound | A |
+| [x] | T-06 | Teaser: Bobbi Brown, *Take Your Time* | 9:16 | Full teaser with sound, 1:13 | A |
 | [ ] | T-08 | Teaser: Anna Mackenzie, *Good Job!* | 9:16 | Full teaser with sound, plus a caption file. Also used on Podcasts | A |
 | [ ] | T-02 | Teaser: Evan Spiegel, *Social Currency* | 9:16 | Full teaser with sound, 1:14 | A |
 | [ ] | T-07 | Teaser: David and Kavi Moltz, *Take Your Time* | 9:16 | Full teaser with sound | A |
@@ -111,14 +111,14 @@ W-02 to W-06 appear on the Work page and again on each show's own page, so one f
 ## Every video, with its ID
 One row per video slot. This matches `src/data/videos.ts`, where the ID goes. Mux holds ten videos on the free plan, and these ten fill it. For W slots, a still works in place of a video.
 
-**Mux is connected.** Add the Playback ID to `videos.ts` and the video plays, with its first frame as the still picture. **R2 is not connected yet**, so an R2 ID does nothing for now.
+**Mux is connected.** Add the Playback ID to `videos.ts` and the video plays. Its still picture is the thumbnail chosen in Mux, or the middle of the video if none is chosen. **R2 is not connected yet**, so an R2 ID does nothing for now.
 
 Two optional settings sit beside the ID: `end` stops a video early, in seconds, when the file has black or extra footage at the end. `burnedIn: true` starts the CC track switched off when captions are already in the picture.
 
 | Slot | Video | Page | Shape | Host | Sound | ID |
 |---|---|---|---|---|---|---|
 | T-01 | Gary Vee on Social Currency | Home, Social Currency case study | 9:16 | Mux | Yes | `Jd44zWD7vaxxRjUwp6pq8XPpkUG02Ea4CvsWEN3re3J4` |
-| T-06 | Bobbi Brown on Take Your Time | Home | 9:16 | Mux | Yes | |
+| T-06 | Bobbi Brown on Take Your Time | Home | 9:16 | Mux | Yes | `3X87GLCXN7117EfLR7SkWTYkvUZrRMEDfBmriPNOGyk` |
 | T-08 | Anna Mackenzie on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | |
 | T-02 | Evan Spiegel on Social Currency | Home | 9:16 | Mux | Yes | |
 | T-07 | David and Kavi Moltz on Take Your Time | Home | 9:16 | Mux | Yes | |

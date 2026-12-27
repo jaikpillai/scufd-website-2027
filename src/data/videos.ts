@@ -27,7 +27,7 @@ const SC = 'Social Currency', TYT = 'Take Your Time', GJ = 'Good Job!';
 /** Homepage row. Two per show, taking turns in rank order. */
 export const homeTeasers: Video[] = [
   { slot: 'T-01', show: SC, who: 'Gary Vee', host: 'mux', id: 'Jd44zWD7vaxxRjUwp6pq8XPpkUG02Ea4CvsWEN3re3J4', end: 65.8, burnedIn: true },
-  { slot: 'T-06', show: TYT, who: 'Bobbi Brown', host: 'mux', id: null },
+  { slot: 'T-06', show: TYT, who: 'Bobbi Brown', host: 'mux', id: '3X87GLCXN7117EfLR7SkWTYkvUZrRMEDfBmriPNOGyk', burnedIn: true },
   { slot: 'T-08', show: GJ, who: 'Anna Mackenzie, startup advisor,', host: 'mux', id: null },
   { slot: 'T-02', show: SC, who: 'Evan Spiegel, Snap,', host: 'mux', id: null },
   { slot: 'T-07', show: TYT, who: 'David and Kavi Moltz, D.S. & Durga,', host: 'mux', id: null },

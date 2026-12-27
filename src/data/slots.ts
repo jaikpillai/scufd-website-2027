@@ -23,7 +23,7 @@ const list = {
   'T-03': s('9:16', 'video', 'A', 'night', 'Teaser: Jim McKelvey on Social Currency', '0:57'),
   'T-04': s('9:16', 'video', 'A', 'dusk', 'Teaser: Dan Clancy on Social Currency', '1:08'),
   'T-05': s('9:16', 'video', 'A', 'late', 'Teaser: Dianna Cohen on Social Currency', '1:04'),
-  'T-06': s('9:16', 'video', 'A', 'night', 'Teaser: Bobbi Brown on Take Your Time'),
+  'T-06': s('9:16', 'video', 'A', 'night', 'Teaser: Bobbi Brown on Take Your Time', '1:13'),
   'T-07': s('9:16', 'video', 'A', 'dusk', 'Teaser: David and Kavi Moltz on Take Your Time'),
   'T-08': s('9:16', 'video', 'A', 'late', 'Teaser: Anna Mackenzie on Good Job!'),
   'T-09': s('9:16', 'video', 'A', 'dusk', 'Teaser: Deepica Mutyala on Good Job!'),
