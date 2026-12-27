@@ -18,10 +18,11 @@ const { id, mode = 'loop', tone, eager, fill, class: c, ...rest } = Astro.props;
 const info = slots[id];
 if (!info) throw new Error(`Unknown media slot: ${id}`);
 const { video, image, captions } = findMedia(id);
-// A Mux ID in src/data/videos.ts wins over a local file. Its first frame is the still picture.
+// A Mux ID in src/data/videos.ts wins over a local file. The still picture is the thumbnail chosen in
+// Mux (the middle of the video if none is chosen). A picture in Assets/media with the slot number wins over it.
 const hosted = allVideos.find((v) => v.slot === id) as Video | undefined;
 const mux = mode !== 'still' && hosted?.host === 'mux' ? hosted.id : null;
-const poster = image ?? (mux ? `https://image.mux.com/${mux}/thumbnail.webp?width=720&time=0` : undefined);
+const poster = image ?? (mux ? `https://image.mux.com/${mux}/thumbnail.webp?width=720` : undefined);
 const plays = !!(video || mux);
 const empty = !plays && !image;
 const n = [...id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 5;
