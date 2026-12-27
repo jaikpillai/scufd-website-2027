@@ -23,11 +23,12 @@ import Icon from './Icon.astro';
 <style>
   .strip { --scale: 0.86; display: flex; align-items: center; height: var(--strip); padding-inline: var(--gutter) calc(var(--gutter) - 14px); gap: 12px; }
   .strip-view { flex: 1; min-width: 0; height: 100%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .strip-track { display: flex; width: max-content; height: 100%; animation: strip 60s linear infinite; }
+  .strip-track { display: flex; width: max-content; height: 100%; animation: strip 80s linear infinite; }
   ul { display: flex; }
   li { display: flex; }
-  /* Half the gap sits on each side of a logo, so the pointer is always on one show or the next. */
-  a { display: flex; align-items: center; height: 100%; padding-inline: clamp(22px, 2.6vw, 38px); scroll-margin-inline: 8vw; -webkit-tap-highlight-color: transparent; }
+  /* Half the gap sits on each side of a logo, so the pointer is always on one show or the next.
+     It grows with the screen so one full set of logos is wider than the strip, and no show is on screen twice. */
+  a { display: flex; align-items: center; height: 100%; padding-inline: max(28px, 5vw); scroll-margin-inline: 8vw; -webkit-tap-highlight-color: transparent; }
   a:focus-visible { outline-offset: -8px; border-radius: 12px; }
   img, span { opacity: 0.48; transition: opacity 200ms ease, transform 120ms var(--out); }
   img { height: calc(var(--size) * var(--scale)); width: auto; max-width: none; user-select: none; }
