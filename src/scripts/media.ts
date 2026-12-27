@@ -44,7 +44,10 @@ const fold = (text: string) => {
   }
   return [...out, line].join('\n');
 };
-const start = (v: HTMLVideoElement) => void v.play().catch(() => {});
+const start = (v: HTMLVideoElement) => void v.play().catch((e) => {
+  // A browser that won't start sound without a fresh click: play silently rather than not at all.
+  if (e?.name === 'NotAllowedError' && !v.muted) { v.muted = true; void v.play().catch(() => {}); }
+});
 const play = (v: HTMLVideoElement) => {
   wanted.add(v);
   if (done(v)) v.currentTime = 0;
@@ -115,6 +118,7 @@ function listen(s: Element) {
   document.querySelectorAll<HTMLVideoElement>('.slot > video').forEach((o) => { if (o !== v) { o.muted = true; if (o.closest('.slot')?.getAttribute('data-mode') === 'player') stop(o); } });
   held.delete(s);
   if (!quiet.has(v)) v.muted = false;
+  s.dispatchEvent(new CustomEvent('sound', { bubbles: true, detail: !v.muted }));
   play(v);
 }
 
@@ -199,6 +203,7 @@ document.querySelectorAll<HTMLElement>('.slot').forEach((s) => {
   btn('mute')?.addEventListener('click', () => {
     if (v.muted) quiet.delete(v); else quiet.add(v);
     v.muted = !v.muted;
+    s.dispatchEvent(new CustomEvent('sound', { bubbles: true, detail: !v.muted }));
   });
   // Clicking the picture plays or pauses. Teaser tiles have their own button over the picture.
   if (player && !hit) v.addEventListener('click', () => toggle(s));
@@ -260,12 +265,19 @@ document.querySelectorAll<HTMLElement>('[data-teasers]').forEach((row) => {
   const [prev, next] = ['prev', 'next'].map((d) => row.querySelector<HTMLButtonElement>(`[data-${d}]`)!);
   let i = 0;
   let pinned = false; // a chosen tile stays chosen until the visitor scrolls the row
+  // The visitor's sound choice for the row: null until they make one, then on (true) or off (false).
+  // It carries over as they move between teasers, so one they heard with sound comes back with sound.
+  let sound: boolean | null = null;
+  row.addEventListener('sound', (e) => { sound = (e as CustomEvent<boolean>).detail; });
   const set = (n: number) => {
     i = Math.max(0, Math.min(tiles.length - 1, n));
     tiles.forEach((t, k) => {
       t.toggleAttribute('data-active', k === i);
       t.querySelectorAll<HTMLElement>('.ctl button, .ctl input').forEach((b) => (b.tabIndex = k === i ? 0 : -1));
-      if (k !== i) { const v = t.querySelector('video'); if (v) { stop(v); v.muted = true; } }
+      const v = t.querySelector('video');
+      if (!v) return;
+      if (k !== i) stop(v); // paused where it is; it keeps its sound setting
+      else if (sound !== null) { v.muted = !sound; if (sound) quiet.delete(v); else quiet.add(v); }
     });
     prev.disabled = i === 0; next.disabled = i === tiles.length - 1;
     settle();
