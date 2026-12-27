@@ -35,13 +35,13 @@ Every slot number here matches `DESIGN.md`. Tick items off as you add them.
 | [ ] | H-02 | Hero cut for phones | 9:16 | 12 to 15 seconds. Can come straight from the Gary Vee teaser. Keep the lower half calm | A |
 | [x] | T-01 | Teaser: Gary Vee, *Social Currency* | 9:16 | Full teaser with sound, 1:05 | A |
 | [x] | T-06 | Teaser: Bobbi Brown, *Take Your Time* | 9:16 | Full teaser with sound, 1:13 | A |
-| [ ] | T-08 | Teaser: Anna Mackenzie, *Good Job!* | 9:16 | Full teaser with sound, plus a caption file. Also used on Podcasts | A |
-| [ ] | T-02 | Teaser: Evan Spiegel, *Social Currency* | 9:16 | Full teaser with sound, 1:14 | A |
-| [ ] | T-07 | Teaser: David and Kavi Moltz, *Take Your Time* | 9:16 | Full teaser with sound | A |
-| [ ] | T-09 | Teaser: Deepica Mutyala, *Good Job!* | 9:16 | Full teaser with sound, plus a caption file. Also used on Podcasts | A |
-| [ ] | T-03 | Teaser: Jim McKelvey, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 0:57 | A |
-| [ ] | T-04 | Teaser: Dan Clancy, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:08 | A |
-| [ ] | T-05 | Teaser: Dianna Cohen, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:04 | A |
+| [x] | T-08 | Teaser: Anna Mackenzie, *Good Job!* | 9:16 | Full teaser with sound, 0:56. Captions are in the picture. Also used on Podcasts | A |
+| [x] | T-02 | Teaser: Evan Spiegel, *Social Currency* | 9:16 | Full teaser with sound, 1:13 | A |
+| [x] | T-07 | Teaser: David and Kavi Moltz, *Take Your Time* | 9:16 | Full teaser with sound, 1:08 | A |
+| [x] | T-09 | Teaser: Deepica Mutyala, *Good Job!* | 9:16 | Full teaser with sound, 1:12. Captions are in the picture. Also used on Podcasts | A |
+| [x] | T-03 | Teaser: Jim McKelvey, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 0:59 (stops on the end card, before 13 seconds of black) | A |
+| [x] | T-04 | Teaser: Dan Clancy, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:07 | A |
+| [x] | T-05 | Teaser: Dianna Cohen, *Social Currency* | 9:16 | Full teaser with sound. Case study page only, 1:04 | A |
 | [ ] | S-01 | Podcasts panel loop | 16:9 | 6 to 8 seconds, silent, multicam interview | A |
 | [ ] | S-02 | Live Shows panel loop | 16:9 | 6 to 8 seconds, silent, a widescreen moment from an SCN broadcast. Not a cropped vertical reel | A |
 | [ ] | C-01 | Sammi on the *Social Currency* set | 16:9 | Still, 2400px or wider. Leave space along the bottom for figures | A |
@@ -109,7 +109,7 @@ W-02 to W-06 appear on the Work page and again on each show's own page, so one f
 | [ ] | A-03 | Portrait: Hardik | 4:5 | Shoot in the same session as A-02 | A |
 
 ## Every video, with its ID
-One row per video slot. This matches `src/data/videos.ts`, where the ID goes. Mux holds ten videos on the free plan, and these ten fill it. For W slots, a still works in place of a video.
+One row per video slot. This matches `src/data/videos.ts`, where the ID goes. Mux holds ten videos on the free plan. All nine teasers are on Mux, so the testimonials and V-01 need a bigger plan, or a move to R2. For W slots, a still works in place of a video.
 
 **Mux is connected.** Add the Playback ID to `videos.ts` and the video plays. Its still picture is the thumbnail chosen in Mux, or the middle of the video if none is chosen. **R2 is not connected yet**, so an R2 ID does nothing for now.
 
@@ -119,13 +119,13 @@ Two optional settings sit beside the ID: `end` stops a video early, in seconds, 
 |---|---|---|---|---|---|---|
 | T-01 | Gary Vee on Social Currency | Home, Social Currency case study | 9:16 | Mux | Yes | `Jd44zWD7vaxxRjUwp6pq8XPpkUG02Ea4CvsWEN3re3J4` |
 | T-06 | Bobbi Brown on Take Your Time | Home | 9:16 | Mux | Yes | `3X87GLCXN7117EfLR7SkWTYkvUZrRMEDfBmriPNOGyk` |
-| T-08 | Anna Mackenzie on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | |
-| T-02 | Evan Spiegel on Social Currency | Home | 9:16 | Mux | Yes | |
-| T-07 | David and Kavi Moltz on Take Your Time | Home | 9:16 | Mux | Yes | |
-| T-09 | Deepica Mutyala on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | |
-| T-03 | Jim McKelvey on Social Currency | Social Currency case study | 9:16 | R2 | Yes | |
-| T-04 | Dan Clancy on Social Currency | Social Currency case study | 9:16 | R2 | Yes | |
-| T-05 | Dianna Cohen on Social Currency | Social Currency case study | 9:16 | R2 | Yes | |
+| T-08 | Anna Mackenzie on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | `xsVPTe1JNOQjS5sKOSybHf7htrF00poRw1LHwJs601S02k` |
+| T-02 | Evan Spiegel on Social Currency | Home | 9:16 | Mux | Yes | `HVdfNNEFZGpZxj3b4n65Dusil02VqQF019r9v00rGE8K4c` |
+| T-07 | David and Kavi Moltz on Take Your Time | Home | 9:16 | Mux | Yes | `Q02AbZmpYBgvbr4DNvXBYvJVft4Nhq83tDYQHDXOYOmo` |
+| T-09 | Deepica Mutyala on Good Job! | Home, Podcasts | 9:16 | Mux | Yes | `vuiilJphZIdxL3zoMS6fwCg4RmUo4UTLFmdqS1mMMfA` |
+| T-03 | Jim McKelvey on Social Currency | Social Currency case study | 9:16 | Mux | Yes | `SPv3bXknpHVc00axIosiJFz3qQ00FRzyJDdfeT6LQsxnE` |
+| T-04 | Dan Clancy on Social Currency | Social Currency case study | 9:16 | Mux | Yes | `XRQhy02wczZAN6byKcY1WghiGQV4BzzGjQ0201IgFNCmQg` |
+| T-05 | Dianna Cohen on Social Currency | Social Currency case study | 9:16 | Mux | Yes | `asAo6201M4vLA1FP2hCUZUImkekdZ01GDQl900oOcxnsT4` |
 | P-05 | A guest intro from Good Job! with Hanna Goefft | Podcasts | 16:9 | R2 | No | |
 | R-01 | Testimonial from Sammi Cohen, host of Social Currency | Home, Social Currency case study | 16:9 | Mux | Yes | |
 | R-02 | Testimonial from Jay Moon Fields, host of hey, wait | Home, Podcasts | 16:9 | Mux | Yes | |
